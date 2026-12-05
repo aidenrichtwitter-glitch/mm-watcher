@@ -4,7 +4,7 @@ poll_interval_sec: 90
 heartbeat_minutes: 10
 
 thresholds:
-  exchange_flow_usd: 100000          # watched wallet <-> known exchange
+  exchange_flow_usd: 700000          # watched wallet <-> known exchange (single transfer; smaller ones aggregate, see `aggregate`)
   other_transfer_usd: 1000000        # any other wallet-to-wallet transfer of a watched wallet
   binance_btc_move_usd: 5000000      # Binance BTC cold/reserve moves, big withdrawals, big inflows
   binance_btc_hot_internal_alerts: false   # keep Binance hot<->hot churn suppressed
@@ -101,3 +101,10 @@ holdings: {wallets_per_run: 4, min_usd: 10000}
 anomaly: {window_days: 30, min_prior: 10}
 weekly: {weekday_utc: 0, hour_utc: 0}            # Monday 00:00 UTC = Sunday 6 PM CST
 hyperliquid: {list: hyperliquid.csv, change_usd: 10000000, anchor_min: 60}
+
+# Aggregate threshold (feature flag: features.aggregate_flows). Transfers below the single-transfer minimum but >= min_part_usd
+# are summed per (entity, counterparty, token, direction, chain) over a rolling window_min; when the sum reaches the same
+# minimum (exchange_flow_usd for exchange flows, other_transfer_usd for other transfers) ONE line is posted with the count,
+# total and links. Sub-minimum transfers are still recorded for net flow, digests and history but never post alone.
+# window_min and min_part_usd are our defaults, not researched values.
+aggregate: {window_min: 30, min_part_usd: 25000, max_links: 6}

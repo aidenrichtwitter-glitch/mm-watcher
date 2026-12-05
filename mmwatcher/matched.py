@@ -26,7 +26,7 @@ class Matcher:
         a_stable = a.symbol.upper() in st
         opp = "withdrawal" if a.kind == "deposit" else "deposit"
         cands = [c for c in self.state.alerts_where("entity=? AND kind=? AND ts>=? AND ts<=? AND key!=?", (a.entity, opp, a.ts - W, a.ts + 60, a.key))
-                 if c.cp == a.cp and c.symbol and (c.symbol.upper() in st) != a_stable
+                 if c.tier != "sub" and c.cp == a.cp and c.symbol and (c.symbol.upper() in st) != a_stable
                  and min(c.usd, a.usd) / max(c.usd, a.usd) >= m["min_ratio"] and not any(b.startswith("matched:") for b in c.badges)]
         if not cands: return None
         c = min(cands, key=lambda c: abs(a.ts - c.ts))

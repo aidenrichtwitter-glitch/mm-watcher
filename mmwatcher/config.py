@@ -5,9 +5,11 @@ import yaml
 
 DEFAULTS = {
     "poll_interval_sec": 90,
+    "slow_chains": ["solana"],     # polled last (after Hyperliquid); in oneshot runs capped at slow_chain_max_sec, rotating wallets
+    "slow_chain_max_sec": 90,
     "heartbeat_minutes": 10,
     "thresholds": {               # ADJUSTABLE DEFAULTS chosen by us, not researched values
-        "exchange_flow_usd": 100_000,
+        "exchange_flow_usd": 700_000,      # single exchange deposit/withdrawal minimum (Aiden, Dec 5 2026)
         "other_transfer_usd": 1_000_000,
         "binance_btc_move_usd": 5_000_000,
         "binance_btc_hot_internal_alerts": False,   # hot<->hot Binance churn stays suppressed
@@ -49,6 +51,7 @@ DEFAULTS = {
         "anomaly_30d": True,      # 'largest <entity> <kind> in 30d' badge (+ notify tier)
         "weekly_report": True,    # weekly summary with a chart image (sendPhoto)
         "hyperliquid": True,      # positions of publicly attributed Hyperliquid accounts (lists/hyperliquid.csv)
+        "aggregate_flows": True,  # sum sub-minimum transfers per (entity, counterparty, token, direction) over aggregate.window_min
     },
     "tiers": {                    # Telegram best practice: notify only for high-signal messages
         "notify_usd": 5_000_000,          # deposit/withdrawal/swap/transfer at or above this -> notification
@@ -67,6 +70,10 @@ DEFAULTS = {
     "trade_flow": {"symbols": ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "LINK", "UNI", "AAVE", "AVAX", "ARB", "OP", "PEPE", "WIF", "ENA", "SUI", "TRX", "LTC"],
                    "aliases": {"WETH": "ETH", "WBTC": "BTC", "CBBTC": "BTC", "WSOL": "SOL", "STETH": "ETH"}},
     "swaps": {"min_usd": 500_000},
+    # Aggregate threshold: smaller transfers of the same (entity, counterparty, token, direction) are summed over a rolling
+    # window and alert as ONE line once the total reaches the same minimum (exchange_flow_usd / other_transfer_usd).
+    # window_min and min_part_usd are OUR defaults, not researched values.
+    "aggregate": {"window_min": 30, "min_part_usd": 25_000, "max_links": 6},
     "base_rates": {"min_n": 30, "horizon": "24h", "file": "research/track_record.json"},
     "holdings": {"wallets_per_run": 4, "min_usd": 10_000},
     "anomaly": {"window_days": 30, "min_prior": 10},
@@ -118,5 +125,5 @@ def load(path=None) -> Config:
 def formatter_opts(cfg):
     """Flatten the config sections the Formatter needs."""
     o = dict(cfg["format"]); o.update(cfg["features"])
-    o["stablecoins"] = cfg["stablecoins"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
+    o["stablecoins"] = cfg["stablecoins"]; o["agg_max_links"] = cfg["aggregate"]["max_links"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
     return o

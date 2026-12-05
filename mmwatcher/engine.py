@@ -6,6 +6,7 @@ from .batcher import Batcher
 from .context import Enricher
 from .holdings import Holdings
 from .hyperliquid import Hyperliquid
+from .aggregate import Aggregator
 from .matched import Matcher
 from .tiers import tier_of
 from .tradeflow import TradeFlow
@@ -62,39 +63,58 @@ class Engine:
         self.digest = Digest(self.cfg, self.state, self.registry, self.formatter, self.sinks)
         self.weekly = Weekly(self.cfg, self.state, self.registry, self.formatter, self.sinks)
         self.matcher = Matcher(self.cfg, self.state, self.sinks)
+        self.aggregator = Aggregator(self.cfg, self.state)
         self.holdings = Holdings(self.cfg, self.state, self.registry, self.http, self.pricing)
         self.hl = Hyperliquid(self.cfg, self.state, self.http)
         self.batcher = Batcher(self.cfg, self.state, self.formatter, self.sinks, on_posted=self.followups.schedule)
-        self.stop = False; self.reload_flag = False
+        self.stop = False; self.reload_flag = False; self.oneshot_mode = False
         self.cycles = 0; self.last_cycle_ts = 0.0; self.last_cycle_sec = 0.0; self.last_hb = time.time()
         self.health_path = os.path.join(sdir, "health.json")
 
     # ------------------------------------------------------------ one polling cycle
     def cycle(self):
-        t0 = time.time(); n_obs = n_alerts = 0
-        for ch in self.chains:
+        t0 = time.time(); n_obs = n_alerts = 0; hl_done = False
+        slow = set(self.cfg.get("slow_chains", ["solana"]))
+        order = sorted(self.chains, key=lambda c: c.name in slow)          # fast/reliable chains first, rate-limited ones last
+        for ch in order:
             if self.ctx.stopping: break
+            if ch.name in slow and not hl_done:
+                n_alerts += self.poll_hl(); hl_done = True
+            share = self.cfg.get("slow_chain_max_sec", 90) if self.oneshot_mode else 0
+            self.ctx.chain_stop_at = (time.time() + share) if (ch.name in slow and share) else 0.0
             try:
                 obs = ch.poll()
             except Exception:
                 log.exception("chain %s failed", ch.name); continue
+            finally: self.ctx.chain_stop_at = 0.0
             alerts = []
             for o in obs:
                 n_obs += 1
                 try:
                     a = self.rules.evaluate(o)          # baseline observations return None (history only)
-                    if a: alerts.append(self.prepare(a))
+                    if a and a.sub:                     # below the single-transfer minimum: record, maybe aggregate, never post alone
+                        agg = self.record_part(a)
+                        if agg: alerts.append(self.prepare(agg))
+                    elif a: alerts.append(self.prepare(a))
                     self.enricher.record(o)
                 except Exception: log.exception("rules/context error"); continue
             n_alerts += len(alerts)
             self.batcher.queue(alerts)
-        if not self.ctx.stopping:
-            try:
-                hl = [self.prepare(a) for a in self.hl.poll()]
-                n_alerts += len(hl); self.batcher.queue(hl)
-            except Exception: log.exception("hyperliquid error")
+        if not hl_done and not self.ctx.stopping: n_alerts += self.poll_hl()
         self.cycles += 1; self.last_cycle_ts = time.time(); self.last_cycle_sec = self.last_cycle_ts - t0
         log.info("cycle %d done in %.0fs: %d observations, %d alerts queued", self.cycles, self.last_cycle_sec, n_obs, n_alerts)
+
+    def poll_hl(self) -> int:
+        try:
+            hl = [self.prepare(a) for a in self.hl.poll()]
+            self.batcher.queue(hl); return len(hl)
+        except Exception: log.exception("hyperliquid error"); return 0
+
+    def record_part(self, a):
+        """Log a sub-minimum transfer (tier 'sub': counts in net flow / digest, never posted) and feed the aggregate threshold."""
+        if self.state.is_posted(a.key) or self.state.alerts_where("key=?", (a.key,)): return None
+        a.tier = "sub"; self.state.log_alert(a)
+        return self.aggregator.add(a)
 
     def prepare(self, a):
         """Enrich (size/dormancy/anomaly/base rate, BEFORE the move enters history), match flows, set the priority tier, log it."""
@@ -137,6 +157,7 @@ class Engine:
         (older-than-window items are flushed at the start of each run), hourly caps, follow-up schedule, and the daily digest marker.
         settle=True: after the cycle, wait out the batch window (bounded by the deadline and by settle_until_sec after the run start) so new alerts go out in the same run;
         whatever is still inside its window is flushed at the start of the next run."""
+        self.oneshot_mode = True
         t0 = time.time(); deadline = t0 + max_seconds
         def on_term(*_): self.ctx.stopping = True; log.info("stop requested; finishing current step")
         signal.signal(signal.SIGTERM, on_term); signal.signal(signal.SIGINT, on_term)
@@ -152,12 +173,9 @@ class Engine:
             if first_ever:
                 dropped = self.state.pending_keys()
                 if dropped: self.state.pending_remove(list(dropped)); log.warning("first-ever run: dropped %d queued alerts (silent baseline)", len(dropped))
-            elif settle:
-                pend = self.state.pending_all()
-                if pend:
-                    wait = min(self.cfg["batching"]["window_sec"] - (time.time() - min(a.queued_at for a in pend)), deadline - 20 - time.time(), t0 + settle_until_sec - time.time())   # never push the run past ~5 min (the cron interval)
-                    if wait > 0: log.info("settling %.0fs so the batch window closes in this run", wait); time.sleep(wait)
-            sent["alerts"] += self.batcher.flush()
+            # One run = one poll, so everything this cycle found is already in the queue: waiting out the batch window would only
+            # delay it (and could push it to the next run). settle=True flushes it now as one batch (caps still apply).
+            sent["alerts"] += self.batcher.flush(force=bool(settle and not first_ever))
             self.housekeeping()
             sent["digest"] = bool(self.digest.maybe_send())
         finally:

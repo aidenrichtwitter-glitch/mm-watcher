@@ -12,6 +12,17 @@ class Rules:
         self.cfg, self.reg, self.btc_price = cfg, registry, btc_price
     def t(self, k): return self.cfg["thresholds"][k]
 
+    def floor(self) -> float:
+        """Smallest transfer still recorded as an aggregate part (inf when aggregation is off)."""
+        return self.cfg["aggregate"]["min_part_usd"] if self.cfg["features"].get("aggregate_flows") else float("inf")
+
+    def gate(self, a: Optional[Alert], minimum: float) -> Optional[Alert]:
+        """>= minimum: a normal alert. Between the part floor and the minimum: a `sub` alert (recorded + aggregated, never posted alone)."""
+        if a is None or not a.usd: return None
+        if a.usd >= minimum: return a
+        if a.usd >= self.floor(): a.sub = True; return a
+        return None
+
     def evaluate(self, obs) -> Optional[Alert]:
         if getattr(obs, "baseline", False): return None
         if isinstance(obs, Transfer): return self.transfer(obs)
@@ -48,13 +59,12 @@ class Rules:
                          wallet=tr.wallet, symbol=tr.symbol, token=tr.token, amount=tr.amount)
         if exch:
             name = max(exch, key=lambda x: x[1])[0]
-            if tr.usd < self.t("exchange_flow_usd"): return None
-            return mk("deposit" if sent else "withdrawal", name)
-        if not self.t("include_other_large_transfers") or tr.usd < self.t("other_transfer_usd"): return None
+            return self.gate(mk("deposit" if sent else "withdrawal", name), self.t("exchange_flow_usd"))
+        if not self.t("include_other_large_transfers") or tr.usd < min(self.t("other_transfer_usd"), self.floor()): return None
         if best.is_contract: return None            # DEX / router / bridge legs are not wallet-to-wallet transfers
         w = self.reg.watch_row(tr.chain, best.addr)
         if w and w.entity == tr.entity: return None
-        return mk("out" if sent else "in", w.entity if w else (best.label or short(best.addr)))
+        return self.gate(mk("out" if sent else "in", w.entity if w else (best.label or short(best.addr))), self.t("other_transfer_usd"))
 
     # ---------------------------------------------------------------- bitcoin
     def utxo(self, tx: UtxoTx) -> Optional[Alert]:
@@ -82,23 +92,24 @@ class Rules:
             wallet = (mm_in or mm_out)[0]; ent = reg.watch_row("bitcoin", wallet).entity
             if mm_in:
                 ext2 = {a: v for a, v in ext.items() if not is_watch(a)}
-                ex_tot = exch_of(ext2)
+                ex_tot = exch_of(ext2); dep = oth = None
                 if ex_tot:
                     nm = max(ex_tot.items(), key=lambda x: x[1])[0]; btc = sum(ex_tot.values()) / 1e8
-                    if btc * price >= ex_min: return mk("deposit", ent, nm, btc, wallet=wallet)
+                    dep = self.gate(mk("deposit", ent, nm, btc, wallet=wallet), ex_min)
+                    if dep and not dep.sub: return dep
                 non_ex = {a: v for a, v in ext2.items() if not ex_btc(a)}
                 other = sum(non_ex.values()) / 1e8
-                if incl and other * price >= other_min:
-                    return mk("out", ent, short(max(non_ex, key=lambda a: non_ex[a])), other, wallet=wallet)
-                return None
+                if incl and non_ex:
+                    oth = self.gate(mk("out", ent, short(max(non_ex, key=lambda a: non_ex[a])), other, wallet=wallet), other_min)
+                    if oth and not oth.sub: return oth
+                return dep or oth                                   # sub-minimum parts (or None)
             recv = sum(outs[a] for a in mm_out) / 1e8
             ex_in = exch_of(ins)
             if ex_in:
                 nm = max(ex_in.items(), key=lambda x: x[1])[0]
-                if recv * price >= ex_min: return mk("withdrawal", ent, nm, recv, wallet=wallet)
-                return None
-            if incl and recv * price >= other_min:
-                return mk("in", ent, short(max(ins, key=lambda a: ins[a])), recv, wallet=wallet)
+                return self.gate(mk("withdrawal", ent, nm, recv, wallet=wallet), ex_min)
+            if incl:
+                return self.gate(mk("in", ent, short(max(ins, key=lambda a: ins[a])), recv, wallet=wallet), other_min)
             return None
         # ---- Binance standalone rules
         isb = lambda a: (ex_btc(a) or {}).get("exchange") == "Binance"

@@ -77,10 +77,11 @@ class Formatter:
 
     def _core(self, a: Alert) -> str:
         c = CHAIN_NAME[a.chain]
+        matched = (a.side or "").startswith("likely_")           # the matched-flow badge carries the (better) label instead of the guess
         if a.kind == "deposit":
-            return f"🟠 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · deposit, possible sell (guess)"
+            return f"🟠 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · deposit" + ("" if matched else ", possible sell (guess)")
         if a.kind == "withdrawal":
-            return f"🟢 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · withdrawal, possible buy (guess)"
+            return f"🟢 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · withdrawal" + ("" if matched else ", possible buy (guess)")
         if a.kind == "out":
             return f"🔷 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer"
         if a.kind == "in":
@@ -98,18 +99,31 @@ class Formatter:
 
     # ---------------------------------------------------------------- one alert -> one line
     def line(self, a: Alert, html: bool = True) -> str:
+        if a.parts: return self.agg_line(a, html)
         link, chart = tx_link(a.chain, a.tx), self.chart_url(a)
         lab = "acct" if a.kind == "perp" else "tx"
         if html:
             return _html.escape(self.text(a)) + (f' <a href="{chart}">📈</a>' if chart else "") + f' <a href="{link}">{lab}</a>'
         return self.text(a) + (f" 📈 {chart}" if chart else "") + " " + link
 
+    def agg_line(self, a: Alert, html: bool = True) -> str:
+        """Aggregate-threshold alert: one line, count + total + links to the member transfers."""
+        text = self._core(a) + " · sum of smaller transfers" + self._context(a) + self._hash(a)
+        chart = self.chart_url(a)
+        maxn = int(self.o.get("agg_max_links", 6)); shown = a.parts[-maxn:]
+        more = f" +{len(a.parts) - len(shown)} more" if len(a.parts) > len(shown) else ""
+        if html:
+            links = " ".join(f'<a href="{tx_link(p["chain"], p["tx"])}">tx{sup(i)}</a>' for i, p in enumerate(shown, 1))
+            return _html.escape(text) + (f' <a href="{chart}">📈</a>' if chart else "") + " " + links + more
+        links = " ".join(f"tx{sup(i)} {tx_link(p['chain'], p['tx'])}" for i, p in enumerate(shown, 1))
+        return text + (f" 📈 {chart}" if chart else "") + " " + links + more
+
     # ---------------------------------------------------------------- burst grouping
     def groups(self, alerts: List[Alert]) -> List[List[Alert]]:
         if not self.on("group_bursts"): return [[a] for a in alerts]
         out: List[List[Alert]] = []; index: Dict[tuple, int] = {}
         for a in alerts:
-            if a.kind not in GROUPABLE or any(b.startswith(("matched:", "anomaly:")) for b in a.badges or []): out.append([a]); continue
+            if a.kind not in GROUPABLE or a.parts or any(b.startswith(("matched:", "anomaly:")) for b in a.badges or []): out.append([a]); continue
             k = (a.entity, a.cp, a.kind, a.chain)
             if k in index: out[index[k]].append(a)
             else: index[k] = len(out); out.append([a])

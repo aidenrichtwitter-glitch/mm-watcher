@@ -18,7 +18,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 65
     env:
       MMW_STATE_DIR: data
       GITHUB_TOKEN: ${{ github.token }}
@@ -35,7 +35,7 @@ jobs:
       - name: Wallet discovery (candidates for review only)
         run: timeout 660 python -m research.discover --max-minutes 10 || echo "discovery did not finish"
       - name: Track record (pre-registered study)
-        run: timeout 1560 python -m research.track_record --max-minutes 25 || echo "track record did not finish"
+        run: timeout 2820 python -m research.track_record --max-minutes 45 || echo "track record did not finish"
       - name: Save research outputs (research branch)
         if: always()
         run: scripts/state_sync.sh push-research

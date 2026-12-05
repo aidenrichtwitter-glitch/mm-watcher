@@ -47,3 +47,11 @@ lower (or higher) a fixed time later? This is a descriptive base rate. It is not
 - **Threshold:** shown only when the chosen cell has **n ≥ 30**.
 - **Label:** "historical base rate (n, 95% CI), not a prediction". Shown whether or not the cell is significant.
 - **When data is short:** if no cell reaches n ≥ 30, no line is shown and the report says the data is insufficient.
+
+
+## Amendment 1 (Dec 5, 2026, ~10:55 AM CST, written before any results were produced or seen)
+Operational only; the hypotheses, cells, horizons, statistics and display rule are unchanged.
+- Price history is fetched token by token in order of event count (most frequent first). If the job's time budget runs out
+  (less than 60 s left), the remaining tokens are not priced and their events are dropped and counted under
+  `dropped["price fetch skipped (deadline)"]`, with the token list in `tokens_skipped_deadline`. Before this amendment,
+  the price loop had no time check, so a run could be killed by the workflow timeout without writing any result.

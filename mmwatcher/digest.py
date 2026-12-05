@@ -18,13 +18,13 @@ class Digest:
         since = now - 86400; alerts = self.state.alerts_between(since, now)
         per = {}
         for a in alerts:
-            if a.kind in ("bmove", "perp"): continue
+            if a.kind in ("bmove", "perp") or a.key.startswith("agg:"): continue      # aggregate rows: their parts are already counted
             e = per.setdefault(a.entity, {"entity": a.entity, "dep": 0.0, "wd": 0.0, "n": 0, "gross": 0.0, "swaps": 0, "small": 0})
             e["n"] += 1; e["gross"] += a.usd
             if a.kind == "deposit": e["dep"] += a.usd
             elif a.kind == "withdrawal": e["wd"] += a.usd
             elif a.kind == "swap": e["swaps"] += 1
-            if a.tier == "digest": e["small"] += 1
+            if a.tier in ("digest", "sub"): e["small"] += 1
         hold = self.state.holdings_by_entity() if self.cfg["features"].get("holdings") else {}
         for e in per.values():
             d7, w7 = self.state.flow_sums(e["entity"], now - 7 * 86400, now)
@@ -36,7 +36,7 @@ class Digest:
         hr = end_cst.hour % 12 or 12; ap = "AM" if end_cst.hour < 12 else "PM"
         label = f"24h to {hr} {ap} CST · {end_cst.strftime('%b')} {end_cst.day}"
         st = {"label": label, "total": len(alerts), "entities": rows[:top], "more_entities": max(0, len(rows) - top),
-              "largest": sorted([a for a in alerts if a.kind not in ("bmove", "perp")], key=lambda a: -a.usd)[: self.cfg["digest"]["top_flows"]],
+              "largest": sorted([a for a in alerts if a.kind not in ("bmove", "perp") and a.tier != "sub"], key=lambda a: -a.usd)[: self.cfg["digest"]["top_flows"]],
               "holdings_note": ("Holdings = latest balance snapshots of tracked wallets only (not the firms' total books)." if hold else ""),
               "bmoves": [a for a in alerts if a.kind == "bmove"], "quiet": [e for e in watched if e not in per]}
         return self.fmt.digest(st)

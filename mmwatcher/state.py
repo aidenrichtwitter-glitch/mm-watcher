@@ -83,7 +83,7 @@ class State:
     def flow_sums(self, entity, since, until) -> Tuple[float, float]:
         """(deposits_usd, withdrawals_usd) of exchange-flow alerts for an entity."""
         out = {"deposit": 0.0, "withdrawal": 0.0}
-        for kind, usd in self.db.execute("SELECT kind, SUM(usd) FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('deposit','withdrawal') GROUP BY kind", (entity, since, until)):
+        for kind, usd in self.db.execute("SELECT kind, SUM(usd) FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('deposit','withdrawal') AND key NOT LIKE 'agg:%' GROUP BY kind", (entity, since, until)):
             out[kind] = usd or 0.0
         return out["deposit"], out["withdrawal"]
     # --- price follow-ups

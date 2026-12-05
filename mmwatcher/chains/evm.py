@@ -16,6 +16,10 @@ class EvmChain(Chain):
         super().__init__(ctx)
         self.provider = build_provider(name, self.ccfg, ctx.http, ctx.pricing)
 
+    def _contract_check_min(self) -> float:
+        c = self.ctx.cfg; m = c["thresholds"]["other_transfer_usd"]
+        return min(m, c["aggregate"]["min_part_usd"]) if c["features"].get("aggregate_flows") else m
+
     def _transfer(self, ev, w) -> Transfer | None:
         wa = w.address.lower()
         sent, recv = ev.fr.lower() == wa, ev.to.lower() == wa
@@ -23,7 +27,7 @@ class EvmChain(Chain):
         if sent: cp = Counterparty(ev.to, ev.amount, ev.to_exchange, ev.to_contract, ev.to_label)
         else: cp = Counterparty(ev.fr, ev.amount, ev.fr_exchange, ev.fr_contract, ev.fr_label)
         if getattr(self.provider, "name", "") == "etherscan" and not cp.exchange_tag:
-            cp.is_contract = self.provider.is_contract(cp.addr) if ev.usd >= self.ctx.cfg["thresholds"]["other_transfer_usd"] else False
+            cp.is_contract = self.provider.is_contract(cp.addr) if ev.usd >= self._contract_check_min() else False
         return Transfer(self.name, ev.hash, ev.ts, ev.dedupe, w.entity, w.address, "sent" if sent else "recv", ev.symbol, ev.amount, ev.usd, [cp], token=ev.token or "")
 
     def poll(self) -> List[Transfer]:

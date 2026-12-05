@@ -36,10 +36,10 @@ def test_dedupe_and_batch_window_across_runs(tmp_path, monkeypatch, capsys, reg)
     r = make(tmp_path, monkeypatch, reg, ["cc"]).run_once(60, settle=False)               # nothing new
     assert r["sent"]["alerts"] == 0 and "Wintermute" not in capsys.readouterr().out
 
-def test_settle_posts_in_the_same_run(tmp_path, monkeypatch, capsys, reg):
+def test_settle_posts_in_the_same_run_without_waiting(tmp_path, monkeypatch, capsys, reg):
     make(tmp_path, monkeypatch, reg, []).run_once(60, settle=False); capsys.readouterr()
-    t0 = time.time(); r = make(tmp_path, monkeypatch, reg, ["dd"], window=2).run_once(60, settle=True)
-    assert r["sent"]["alerts"] == 1 and time.time() - t0 >= 1.5 and "Wintermute → Binance" in capsys.readouterr().out
+    t0 = time.time(); r = make(tmp_path, monkeypatch, reg, ["dd"], window=60).run_once(60, settle=True)
+    assert r["sent"]["alerts"] == 1 and time.time() - t0 < 10 and "Wintermute → Binance" in capsys.readouterr().out
 
 def test_hourly_cap_persists_across_runs(tmp_path, monkeypatch, capsys, reg):
     make(tmp_path, monkeypatch, reg, []).run_once(60, settle=False)

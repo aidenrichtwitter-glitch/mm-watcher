@@ -31,6 +31,7 @@ class BaseRates:
         if not cells: return None
         h = self.cfg["base_rates"]["horizon"]; mn = self.cfg["base_rates"]["min_n"]
         sym = ALIASES.get(a.symbol.upper(), a.symbol.upper())
+        if sym in {s.upper() for s in self.cfg.get("stablecoins", [])}: return None     # the study excludes stablecoins
         for cell in ((a.entity, sym, a.kind, h), (a.entity, "*", a.kind, h)):
             c = cells.get(cell)
             if c and c["n"] >= mn:

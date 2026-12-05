@@ -88,8 +88,10 @@ def main(argv=None):
     e1, p1 = eth_events(cfg, reg, bs, dl); e2, p2 = btc_events(cfg, reg, http, dl)
     raw = e1 + e2; now = time.time(); resolved_until = now - 25 * 3600
     log.info("raw exchange-flow events: %d (eth %d, btc %d)", len(raw), len(e1), len(e2))
-    prices, no_pair = {}, set()
-    for tok in sorted({e["token"] for e in raw}):
+    prices, no_pair, skipped = {}, set(), set()
+    by_count = collections.Counter(e["token"] for e in raw)
+    for tok, _ in by_count.most_common():                       # most frequent tokens first, so a deadline cut loses the rare ones
+        if dl.left() < 60: skipped.add(tok); continue           # keep a minute for the analysis + writing results
         ts = [e["ts"] for e in raw if e["token"] == tok]
         try: k = klines(http, tok + "USDT", min(ts) - 3600, max(ts) + 26 * 3600)
         except Backoff: k = None
@@ -98,6 +100,7 @@ def main(argv=None):
     # events -> P0, USD filter, collapse by (entity, token, dir, UTC hour)
     coll = collections.OrderedDict(); dropped = collections.Counter()
     for e in sorted(raw, key=lambda e: e["ts"]):
+        if e["token"] in skipped: dropped["price fetch skipped (deadline)"] += 1; continue
         if e["token"] not in prices: dropped["no Binance USDT pair"] += 1; continue
         if e["ts"] > resolved_until: dropped["24h horizon not passed yet"] += 1; continue
         b0 = int(e["ts"] // 3600 * 3600) + 3600; p0 = prices[e["token"]].get(b0)
@@ -137,10 +140,10 @@ def main(argv=None):
                           "ci_lower": list(wilson(c["lower"], n)), "ci_higher": list(wilson(c["higher"], n)), "p_vs_50": p,
                           "significant_bonferroni": p < 0.05 / m, "displayable": n >= DISPLAY_MIN_N,
                           "unconditional": u, "tokens": sorted(c["tokens"])})
-    res = {"generated_utc": datetime.datetime.utcfromtimestamp(now).isoformat() + "Z", "prereg": "docs/PREREG_track_record.md",
+    res = {"generated_utc": datetime.datetime.fromtimestamp(now, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "prereg": "docs/PREREG_track_record.md",
            "horizons": list(HORIZONS), "min_usd": MIN_USD, "display_min_n": DISPLAY_MIN_N, "cells_tested": m,
            "bonferroni_alpha": 0.05 / m if m else None, "raw_events": len(raw), "collapsed_events": len(events), "dropped": dict(dropped),
-           "tokens_without_binance_pair": sorted(no_pair), "span_utc": [datetime.datetime.utcfromtimestamp(x).isoformat() + "Z" if x else None for x in span],
+           "tokens_without_binance_pair": sorted(no_pair), "tokens_skipped_deadline": sorted(skipped), "span_utc": [datetime.datetime.fromtimestamp(x, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if x else None for x in span],
            "history_items_per_wallet": {**p1, **p2}, "runtime_sec": round(time.time() - started), "http": http.stats,
            "cells": out_cells, "displayable_cells": sum(1 for c in out_cells if c["displayable"])}
     d = out_dir(cfg)
@@ -161,7 +164,7 @@ def to_md(r):
         e, t, d, h = c["cell"]; ci = c["ci_lower"] if d == "deposit" else c["ci_higher"]; u = c.get("unconditional") or {}
         uu = f"{u['share_lower'] * 100:.0f}/{u['share_higher'] * 100:.0f}" if u.get("share_lower") is not None else "–"
         L.append(f"| {e} | {t} | {d} | {h} | {c['n']} | {c['share_lower'] * 100:.0f} | {c['share_higher'] * 100:.0f} | {ci[0] * 100:.0f}–{ci[1] * 100:.0f} | "
-                 f"{c['p_vs_50']:.3f} | {'yes' if c['significant_bonferroni'] else 'no'} | {uu} | {'yes' if c['displayable'] else 'no'} |")
+                 f"{c['p_vs_50']:.3g} | {'yes' if c['significant_bonferroni'] else 'no'} | {uu} | {'yes' if c['displayable'] else 'no'} |")
     if not r["cells"]: L.append("| (no resolved events) | | | | | | | | | | | |")
     return "\n".join(L) + "\n"
 

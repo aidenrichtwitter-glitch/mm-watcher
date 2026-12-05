@@ -39,7 +39,8 @@ def analyze_tx(sig, tx, w, pricing, cfg) -> list:
     if not priced: return []
     th = cfg["thresholds"]
     big = max(abs(u) for _, u in priced.values())
-    if big < min(th["exchange_flow_usd"], th["other_transfer_usd"]): return []
+    floor = cfg["aggregate"]["min_part_usd"] if cfg["features"].get("aggregate_flows") else float("inf")
+    if big < min(th["exchange_flow_usd"], th["other_transfer_usd"], floor, cfg["swaps"]["min_usd"]): return []
     sig_assets = [(a, v) for a, v in priced.items() if abs(v[1]) >= max(1000, 0.05 * big)]
     signs = {1 if v[0] > 0 else -1 for _, v in sig_assets}
     unpriced_signs = {1 if d > 0 else -1 for a, d in mine.items() if a not in priced and a != SOL_MINT}
@@ -63,8 +64,13 @@ class SolanaChain(Chain):
 
     def poll(self) -> List[Transfer]:
         out: List[Transfer] = []; st = self.ctx.state
-        for w in self.ctx.registry.watched("solana"):
-            if self.ctx.stopping: break
+        ws = list(self.ctx.registry.watched("solana"))
+        start = int(st.get("solana:rotate") or 0) % max(1, len(ws)); ws = ws[start:] + ws[:start]   # rotate so a cut-short run doesn't starve the tail
+        done = 0
+        for w in ws:
+            if self.ctx.stopping or (self.ctx.chain_stop_at and time.time() > self.ctx.chain_stop_at):
+                log.info("solana: per-run time share used; %d/%d wallets polled, next run continues from there", done, len(ws)); break
+            done += 1; st.set("solana:rotate", (start + done) % max(1, len(ws)))
             a = w.address; cur_key = f"sol_last:{a}"
             try:
                 last = st.get(cur_key)

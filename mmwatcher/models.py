@@ -88,6 +88,9 @@ class Alert:
     tier: str = ""              # notify | silent | digest  (see tiers.py)
     side: str = ""              # swaps: buy | sell | swap ; matched flows: likely_sold | likely_bought
     badges: List[str] = field(default_factory=list)    # short context tags appended to the line (anomaly, matched flow, base rate)
+    # --- aggregate threshold (aggregate.py)
+    sub: bool = False           # below the single-transfer minimum: recorded (net flow, digest) but never posted on its own
+    parts: List[dict] = field(default_factory=list)    # aggregate alerts: the member transfers [{key, ts, tx, chain, usd, amount}]
 
     def to_dict(self): return asdict(self)
     @staticmethod

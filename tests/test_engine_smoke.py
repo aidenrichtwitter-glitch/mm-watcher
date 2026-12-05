@@ -13,7 +13,7 @@ def test_env_overrides(monkeypatch):
 
 def test_defaults_match_v1():
     c = cfgmod.load("/nonexistent"); t = c["thresholds"]
-    assert (c["poll_interval_sec"], t["exchange_flow_usd"], t["other_transfer_usd"], t["binance_btc_move_usd"]) == (90, 100_000, 1_000_000, 5_000_000)
+    assert (c["poll_interval_sec"], t["exchange_flow_usd"], t["other_transfer_usd"], t["binance_btc_move_usd"]) == (90, 700_000, 1_000_000, 5_000_000)
     assert t["binance_btc_hot_internal_alerts"] is False and c["batching"]["window_sec"] == 120 and c["batching"]["max_messages_per_hour"] == 12
 
 def test_engine_cycle_with_fake_chain(tmp_path, monkeypatch, capsys, reg):

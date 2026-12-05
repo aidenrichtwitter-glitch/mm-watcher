@@ -2,7 +2,13 @@
 
 Watches known market-maker wallets (Wintermute, Jump, DWF, GSR, Amber, Cumberland, B2C2 …) on **Ethereum, Solana and Bitcoin** and posts short
 alerts (Telegram by default) when they move funds to/from exchanges or make very large transfers, plus large Binance BTC wallet moves.
-Detection defaults match the live v1 script: **90 s poll, $100K exchange flows / $1M other transfers / $5M Binance BTC moves,
+**Minimums (Dec 5, 2026): $700K exchange flows / $1M other transfers, as an aggregate threshold.** A single transfer at or above
+the minimum alerts immediately. Smaller transfers (≥ $25K) of the same entity, counterparty, token and direction are summed over a
+rolling 30-minute window and post as ONE line (count, total, tx links) once the sum reaches the minimum. Sub-minimum transfers never
+post alone but still count in net flow, digests and history (`features.aggregate_flows`, `aggregate:` in the config; the 30 min and
+$25K values are our defaults).
+
+Other detection defaults match the live v1 script: **90 s poll, $5M Binance BTC moves,
 Binance hot↔hot churn suppressed, 2-minute batching, 12 messages/hour cap, silent baseline on first start.** Differences from v1: the BTC
 "external → Binance wallet" inflow alerts are **muted by default** (`binance_btc_inflow_alerts: false`) and the message features below are on.
 Thresholds are *adjustable defaults*, not researched values.

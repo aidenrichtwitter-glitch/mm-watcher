@@ -14,6 +14,7 @@ class Enricher:
         if not self.cfg["features"].get("anomaly_30d") or a.kind in ("bmove", "perp"): return
         an = self.cfg["anomaly"]
         prev = self.state.alerts_where("entity=? AND kind=? AND ts>=? AND ts<? AND key!=?", (a.entity, a.kind, a.ts - an["window_days"] * 86400, a.ts, a.key))
+        prev = [p for p in prev if p.tier != "sub"]                  # unposted aggregate parts are not "alerted" moves
         if len(prev) >= an["min_prior"] and a.usd > max(p.usd for p in prev):
             a.badges.append(f"anomaly:🚨 largest {a.entity} {a.kind} in {an['window_days']}d (vs {len(prev)} alerted)")
 

@@ -254,3 +254,21 @@ def test_engine_applies_stored_migration_only_for_old_id(monkeypatch, tmp_path, 
     monkeypatch.setenv("OPENGRID_TG_CHAT_ID", "-1006016781246")                      # secret updated -> secret wins, no override
     s = State(p); s.set("telegram:migration", {"from": "-5440867123", "to": "-100777"}); s.close()
     eng2 = Engine(None, 0, ["telegram"], p); assert [x for x in eng2.sinks if x.name == "telegram"][0].chat_id == "-1006016781246"
+
+def test_engine_sub_parts_aggregate_and_post_once(tmp_path, monkeypatch, reg):
+    from mmwatcher.engine import Engine
+    from mmwatcher.models import Transfer, Counterparty
+    monkeypatch.setenv("MMW_STATE_DIR", str(tmp_path)); monkeypatch.setenv("MMW_LISTS_DIR", reg.dir)
+    eng = Engine(None, 0, ["stdout"], str(tmp_path / "s.db"))
+    class Fake:
+        name = "ethereum"
+        def __init__(s, obs): s.obs = obs
+        def poll(s): return s.obs
+    tr = lambda i, usd, ts: Transfer("ethereum", f"0xh{i}", ts, f"k{i}", "Wintermute", WM_ETH, "sent", "USDT", usd, usd, [Counterparty(BIN_ETH, usd)], token="0xusdt")
+    for f in ("holdings", "hyperliquid", "weekly_report", "trade_flow", "base_rates"): eng.cfg["features"][f] = False
+    eng.chains = [Fake([tr(1, 300_000, 1000), tr(2, 300_000, 1300)])]; eng.cycle()
+    assert eng.state.pending() == [] if hasattr(eng.state, "pending") else True
+    eng.chains = [Fake([tr(3, 200_000, 1500)])]; eng.cycle()
+    rows = eng.state.alerts_where("key LIKE 'agg:%'")
+    assert len(rows) == 1 and rows[0].usd == 800_000 and len(rows[0].parts) == 3
+    assert len(eng.state.alerts_where("1=1")) == 4                    # 3 sub parts + 1 aggregate

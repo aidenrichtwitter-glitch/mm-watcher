@@ -27,6 +27,7 @@ Researched 2026-12-05. The current Bot API version is 10.5 (Nov 22, 2026). Each 
 | — Notify tier | | ≥ `tiers.notify_usd` ($5M), plus "largest in 30d" anomalies and matched flows (`tiers.notify_kinds`). Hyperliquid changes ≥ $25M. |
 | — Silent tier | | Everything else is sent with `disable_notification`. |
 | — Digest-only tier | | Exchange flows < `tiers.digest_only_below_usd` ($250K) are logged and counted in the digest but never posted. |
+| **Aggregate minimum** (Aiden, Dec 5) | One line per burst instead of many small posts | Single transfers post only at ≥ $700K for exchange flows (`thresholds.exchange_flow_usd`) or ≥ $1M for other transfers. Smaller ones (≥ $25K) are summed per entity + counterparty + token + direction over a rolling 30 min (`aggregate.window_min`, our default). When the sum reaches the minimum, ONE line goes out with the count, total and tx links. Below that they're only counted in net flow and digests (`features.aggregate_flows`). |
 | A message notifies only if it contains a notify-tier alert | Same as above | `tiers.batch_silent` |
 | Follow-ups and the daily digest are silent; the weekly summary notifies | Low urgency [1] | `Message.silent` |
 | **Quiet hours** (option, off by default) | Per-message `disable_notification` [1] | `quiet_hours: {enabled, start, end, utc_offset_hours}` makes every message silent in the window. |

@@ -14,14 +14,19 @@ sat = lambda btc: int(btc * 1e8)
 # ---- account-style chains
 def test_exchange_deposit_over_threshold(rules):
     a = rules.evaluate(T("sent", 2_500_000, BIN_ETH)); assert a.kind == "deposit" and a.cp == "Binance" and a.usd == 2_500_000
+def fires(a): return a is not None and not a.sub
 def test_exchange_withdrawal(rules):
-    assert rules.evaluate(T("recv", 300_000, BIN_ETH)).kind == "withdrawal"
-def test_exchange_flow_below_100k_ignored_even_if_other_threshold_irrelevant(rules):
-    assert rules.evaluate(T("sent", 99_999, BIN_ETH)) is None
-def test_exchange_flow_exactly_100k_fires(rules):
-    assert rules.evaluate(T("sent", 100_000, BIN_ETH)) is not None
+    assert rules.evaluate(T("recv", 800_000, BIN_ETH)).kind == "withdrawal"
+def test_exchange_flow_below_700k_is_sub_part_not_alert(rules):
+    a = rules.evaluate(T("sent", 699_999, BIN_ETH)); assert a.sub and a.kind == "deposit"     # recorded + aggregated, never posted alone
+    assert rules.evaluate(T("sent", 24_999, BIN_ETH)) is None                                   # below aggregate.min_part_usd: ignored
+def test_exchange_flow_exactly_700k_fires(rules):
+    assert fires(rules.evaluate(T("sent", 700_000, BIN_ETH)))
+def test_sub_parts_off_when_aggregation_disabled(rules, cfg):
+    cfg["features"]["aggregate_flows"] = False
+    assert rules.evaluate(T("sent", 699_999, BIN_ETH)) is None
 def test_other_transfer_threshold_1m(rules):
-    assert rules.evaluate(T("sent", 999_999, "0x" + "22" * 20)) is None
+    assert not fires(rules.evaluate(T("sent", 999_999, "0x" + "22" * 20)))
     a = rules.evaluate(T("sent", 1_000_000, "0x" + "22" * 20)); assert a.kind == "out" and a.cp.startswith("0x2222")
 def test_contract_counterparty_ignored_for_other_transfers(rules):
     assert rules.evaluate(T("sent", 5_000_000, "0x" + "33" * 20, is_contract=True)) is None
@@ -39,7 +44,7 @@ def test_other_transfers_can_be_disabled(rules, cfg):
     assert rules.evaluate(T("sent", 9_000_000, BIN_ETH)) is not None
 def test_thresholds_live_editable(rules, cfg):
     cfg["thresholds"]["exchange_flow_usd"] = 1_000_000
-    assert rules.evaluate(T("sent", 500_000, BIN_ETH)) is None
+    assert not fires(rules.evaluate(T("sent", 900_000, BIN_ETH)))
 def test_solana_multi_counterparty_picks_exchange(reg, rules):
     tr = Transfer("solana", "sig", 1.0, "k", "Wintermute", SOL_WM, "sent", "USDC", 3e6, 3e6, [Counterparty("someone", 1e6), Counterparty(SOL_BIN, 2e6)])
     a = rules.evaluate(tr); assert a.kind == "deposit" and a.cp == "Binance"
@@ -50,8 +55,9 @@ def test_wintermute_to_binance_btc_deposit(rules):
     assert a.kind == "deposit" and a.cp == "Binance" and a.entity == "Wintermute" and a.amt == "60 BTC"      # change excluded
 def test_binance_to_wintermute_btc_withdrawal(rules):
     a = rules.evaluate(UtxoTx("t2", 1.0, {BIN_HOT2: sat(50)}, {WM_BTC: sat(10), BIN_HOT2: sat(39.99)})); assert a.kind == "withdrawal"
-def test_wintermute_btc_small_exchange_flow_below_100k(rules):
-    assert rules.evaluate(UtxoTx("t3", 1.0, {WM_BTC: sat(3)}, {CB_BTC: sat(2)})) is None      # $88k
+def test_wintermute_btc_small_exchange_flow_below_700k(rules):
+    a = rules.evaluate(UtxoTx("t3", 1.0, {WM_BTC: sat(3)}, {CB_BTC: sat(2)})); assert a.sub and a.kind == "deposit"      # $88k part
+    assert rules.evaluate(UtxoTx("t3b", 1.0, {WM_BTC: sat(1)}, {CB_BTC: sat(0.5)})) is None                            # $22k < part floor
 def test_wintermute_btc_large_other(rules):
     a = rules.evaluate(UtxoTx("t4", 1.0, {WM_BTC: sat(30)}, {"bc1qother": sat(29.9)})); assert a.kind == "out"
 # ---- bitcoin: Binance standalone
@@ -98,4 +104,4 @@ def test_baseline_observations_never_alert(rules):
 def test_new_defaults(cfg):
     assert cfg["thresholds"]["binance_btc_inflow_alerts"] is False
     assert all(cfg["features"].values()) and set(cfg["features"]) == {"group_bursts", "chart_links", "net_flow_line", "size_context", "dormancy_context", "followups", "daily_digest",
-        "priority_tiers", "matched_flows", "trade_flow", "dex_swaps", "base_rates", "holdings", "anomaly_30d", "weekly_report", "hyperliquid"}
+        "priority_tiers", "matched_flows", "trade_flow", "dex_swaps", "base_rates", "holdings", "anomaly_30d", "weekly_report", "hyperliquid", "aggregate_flows"}
