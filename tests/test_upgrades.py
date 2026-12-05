@@ -136,7 +136,7 @@ def test_base_rates_only_with_enough_n(cfg, tmp_path):
     cells = [{"cell": ["Wintermute", "ETH", "deposit", "24h"], "n": 12, "share_lower": .7, "share_higher": .3, "ci_lower": [.4, .9], "ci_higher": [.1, .6]},
              {"cell": ["Wintermute", "*", "deposit", "24h"], "n": 41, "share_lower": .56, "share_higher": .44, "ci_lower": [.41, .70], "ci_higher": [.3, .59]}]
     json.dump({"cells": cells}, open(tmp_path / "research" / "track_record.json", "w"))
-    b = BaseRates(cfg).badge(A(1))
+    cfg["features"]["base_rates"] = True; b = BaseRates(cfg).badge(A(1))
     assert b and "all tokens" in b and "56% of 41" in b and "41–70%" in b and "not a prediction" in b
     assert BaseRates(cfg).badge(A(2, kind="withdrawal")) is None
     cfg["features"]["base_rates"] = False; assert BaseRates(cfg).badge(A(3)) is None

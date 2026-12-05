@@ -30,5 +30,5 @@ def test_engine_cycle_with_fake_chain(tmp_path, monkeypatch, capsys, reg):
     eng.cycle(); eng.cycle()                       # same observation twice -> still one alert (dedupe)
     eng.batcher.flush(force=True)
     out = capsys.readouterr().out
-    assert out.count("🐬 $2.5M USDC → Binance · 🧊 Wintermute") == 1
+    assert out.count("🐬 $2.5M USDC deposit\n🧊 Wintermute → Binance") == 1
     assert eng.write_health()["cycles"] == 2

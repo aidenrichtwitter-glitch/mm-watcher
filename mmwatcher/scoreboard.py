@@ -55,13 +55,13 @@ class Scoreboard:
         for r in live:
             em = (emo.get(r["entity"]) if self.fmt.on("entity_emoji") else "") or "•"
             vis.append(f"{em} {_html.escape(r['entity'])}  {flow_bar(r['net'], r['gross'], maxabs)}  <b>{fmt_signed_usd(r['net'])}</b>")
-            det.append(f"{em} {_html.escape(r['entity'])}: deposits ${fmt_num(r['dep'])} · withdrawals ${fmt_num(r['wd'])}")
-        if not live: vis.append("No exchange flows above the alert thresholds in this window.")
+            det.append(f"{em} {_html.escape(r['entity'])}: dep ${fmt_num(r['dep'])} · wd ${fmt_num(r['wd'])}")
+        if not live: vis.append("No flows above the alert\nthresholds in this window.")
         if quiet: vis.append("Quiet: " + ", ".join(_html.escape(q) for q in quiet))
         tot_d, tot_w = sum(r["dep"] for r in rows), sum(r["wd"] for r in rows)
-        vis.append("🟥 net INTO exchanges · 🟩 net OUT of exchanges")
-        det.append(f"All tracked: net {fmt_signed_usd(tot_d - tot_w)} (deposits ${fmt_num(tot_d)} · withdrawals ${fmt_num(tot_w)})")
-        det.append("<i>Tracked wallets only; alerted flows (≥ thresholds). Direction is a guess from on-chain flow, not confirmed trades.</i>")
+        vis.append("🟥 into exchanges · 🟩 out of exchanges")
+        det.append(f"All: net {fmt_signed_usd(tot_d - tot_w)} · dep ${fmt_num(tot_d)} · wd ${fmt_num(tot_w)}")
+        det.append("<i>Tracked wallets, alerted flows only.\nDirection is a guess, not a confirmed trade.</i>")
         body = "\n".join(vis)
         expandable = self.fmt.on("expandable")
         tail_det = ("<blockquote expandable>" + "\n".join(det) + "</blockquote>") if expandable else "\n".join(det)

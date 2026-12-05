@@ -7,14 +7,21 @@ off gives the previous one-line messages. Caps are unchanged: 120 messages/day, 
 ## Card (one per alert / burst)
 
 ```
-🐋 $5.56M BTC → Binance · 🧊 Wintermute                      <- headline (bold): size badge, USD, token, direction, entity
-📥 DEPOSIT · Bitcoin · possible sell (guess) #Wintermute     <- tag line
-🟥🟥🟥⬜⬜ 5.2× wallet median (7d) · 💤 first move in 10d      <- heat bar (only if the wallet has history) + dormancy
-💵 BTC $91,240 (−0.8% 1h)                                    <- price at alert time
-▾ tap to expand: amounts, tx links, 📈 chart, 👛 wallet, net exchange flow, "labels are guesses" footer
+🐋 $5.56M BTC deposit                  <- line 1: badge, bold USD amount, token, direction
+🧊 Wintermute → Binance                <- line 2: entity and counterparty
+📥 Bitcoin · BTC $91,240 (−0.8% 1h)    <- line 3: tag icon, chain, price at alert time
+possible sell · 🟥🟥🟥⬜⬜ 5.2×          <- label guess + heat bar (heat only if the wallet has history)
+▾ tap to expand: native amount, tx · 📈 · 👛 links, dormancy, "+N smaller moves", 1h net flow per firm
+Direction labels are guesses from      <- the ONE disclaimer (italic)
+on-chain flow, not confirmed trades.
+#Wintermute                            <- hashtags: one final line
 [🔎 Tx] [📈 Chart] [👛 Wallet]
 [⚡ Trade on OpenGrid]
 ```
+
+Mobile first: ~35 characters per line, no card line wraps past 2 lines, one blank line between cards, `NBSP` inside "BTC $91,240" and "(−0.8% 1h)" so they never split.
+Only the Telegram HTML subset `b`, `i`, `a`, `blockquote expandable` is used. `tests/test_redesign.py` fails if a rendered line (links reduced to their label) passes 60 characters.
+Net-flow lines are one short line each: `🧊 Wintermute 1h: −$9.73M net (leaving exchanges)`.
 
 | Piece | Rule |
 |---|---|
@@ -24,7 +31,7 @@ off gives the previous one-line messages. Caps are unchanged: 120 messages/day, 
 | Heat bar | one 🟥 per doubling of the move vs the wallet's own 7-day median (1×→1 … 16×+→5 cells). Hidden when there is no history (`history.min_samples`) |
 | Price line | Binance klines (`data-api.binance.vision`, then `api.binance.com`), falling back to Coinbase candles; if none answer, the price implied by the alert itself (USD ÷ amount) without a 1h change; none for stablecoins. Never invented |
 | Matched-flow / 30-day-anomaly badges | stay visible on the collapsed card (they are the high-signal ones) |
-| Base-rate lines | **not shown** (`format.show_base_rate_badge: false`): no historical hit-rate percentage is printed anywhere |
+| Base-rate lines | **never shown**: `features.base_rates` is off (the badge is not even computed) and the card layout ignores any `base:` badge. No hit-rate percentage appears anywhere in posts |
 | Links | shortened (`tx`, `tx¹ tx²`, `📈`, `👛`) inside the expandable part |
 
 **Buttons** are URL buttons only (`inline_keyboard` with `url`). Never callback buttons: those create `callback_query` updates that the other bot sharing this token would

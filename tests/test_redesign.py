@@ -14,6 +14,7 @@ from mmwatcher.scoreboard import Scoreboard, flow_bar, cst_stamp
 from mmwatcher.state import State
 
 CST = datetime.timezone(datetime.timedelta(hours=-6))
+def nb(h): return h.replace("\u00a0", " ")
 MKT = {"BTC": {"price": 91240.0, "pct1h": -0.8}, "ETH": {"price": 3120.5, "pct1h": 0.4}}
 
 def A(i=1, kind="deposit", usd=5_560_000, sym="BTC", **kw):
@@ -36,22 +37,25 @@ class Rec:
 # ------------------------------------------------------------------ 1. card layout
 def test_card_headline_badges_tags_and_heat():
     f = F(); m = f.message([A(size_mult=5.2, dormant_days=10)], None, MKT)
-    lines = m.html.split("\n")
-    assert lines[0] == "🐋 <b>$5.56M BTC → Binance</b> · 🧊 Wintermute"
-    assert lines[1].startswith("📥 <b>DEPOSIT</b> · Bitcoin · possible sell (guess)")
-    assert lines[2] == "🟥🟥🟥⬜⬜ 5.2× wallet median (7d) · 💤 first move in 10d"
-    assert lines[3] == "💵 BTC $91,240 (−0.8% 1h)"
-    assert "🟠" not in m.html and "🟢" not in m.html                              # colored dots are gone
+    lines = nb(m.html).split("\n")
+    assert lines[0] == "🐋 <b>$5.56M BTC deposit</b>"                              # line 1: badge, bold amount, token, direction
+    assert lines[1] == "🧊 Wintermute → Binance"                                   # line 2: entity and counterparty
+    assert lines[2] == "📥 Bitcoin · BTC $91,240 (−0.8% 1h)"                       # line 3: tag icon, chain, price context
+    assert lines[3] == "possible sell · 🟥🟥🟥⬜⬜ 5.2×"                            # label + heat bar
+    assert "💤 first move in 10d" in m.html.split("<blockquote expandable>")[1]    # dormancy lives in the expandable part
+    assert "(guess)" not in m.html and "🟠" not in m.html and "🟢" not in m.html   # no per-line "(guess)", no colored dots
+    assert m.html.count("<i>") == 1 and m.html.rstrip().endswith("#Wintermute")    # one disclaimer, hashtags on the final line
 
 def test_size_badges_and_direction_tags():
     f = F()
     assert [size_badge(f, u) for u in (999_999, 1_000_000, 4_999_999, 5_000_000)] == ["🐟", "🐬", "🐬", "🐋"]
     wd = f.message([A(kind="withdrawal", usd=900_000, sym="ETH")]).html
-    assert "🐟 <b>$900K ETH ← Binance</b>" in wd and "📤 <b>WITHDRAWAL</b>" in wd and "possible buy (guess)" in wd
-    tr = f.message([A(kind="out", usd=2_000_000, sym="ETH", cp="0x2cCb…bde8")]).html
-    assert "🔁 <b>TRANSFER</b>" in tr and "possible" not in tr.split("<blockquote")[0]
-    bm = f.message([A(kind="bmove", entity="Binance internal: cold → hot", cp="", extra="internal reshuffle (not a trade)", wallet="")]).html
-    assert "🟡 <b>INTERNAL</b>" in bm and "internal reshuffle (not a trade)" in bm
+    wd = nb(wd)
+    assert "🐟 <b>$900K ETH withdrawal</b>\n🧊 Wintermute ← Binance\n📤 Ethereum" in wd and "possible buy" in wd
+    tr = nb(f.message([A(kind="out", usd=2_000_000, sym="ETH", cp="0x2cCb…bde8")]).html)
+    assert "<b>$2M ETH transfer</b>\n🧊 Wintermute → 0x2cCb…bde8\n🔁 Ethereum" in tr and "possible" not in tr.split("<blockquote")[0]
+    bm = nb(f.message([A(kind="bmove", entity="Binance internal: cold → hot", cp="", extra="internal reshuffle (not a trade)", wallet="")]).html)
+    assert "<b>$5.56M BTC internal move</b>\nBinance internal: cold → hot\n🟡 Bitcoin" in bm and "internal reshuffle (not a trade)" in bm
 
 def test_heat_bar_scale_and_only_with_history():
     assert [heat_cells(m) for m in (0.5, 1, 1.9, 2, 4, 8, 16, 500)] == [0, 1, 1, 2, 3, 4, 5, 5]
@@ -61,11 +65,12 @@ def test_heat_bar_scale_and_only_with_history():
 
 def test_price_line_flag_fallback_and_stables():
     assert "💵" not in F(price_line=False).message([A()], None, MKT).html
-    ln = [l for l in F().message([A(sym="ETH", usd=1_000_000)], None, {"ETH": {"price": 3000.0, "pct1h": 1.234}}).html.split("\n") if l.startswith("💵")]
-    assert ln == ["💵 ETH $3,000 (+1.2% 1h)"]
-    fb = F().message([A(sym="ETH", usd=1_000_000)]).html                                # no market data: price implied by the alert itself, no 1h change
-    assert "💵 ETH $3,120" in fb and "1h)" not in fb.split("\n")[3]
-    assert "💵" not in F().message([A(sym="USDC", usd=2_000_000, amount=2_000_000)], None, MKT).html     # stablecoins: no price line
+    assert "BTC $91,240" not in nb(F(price_line=False).message([A()], None, MKT).html)
+    ln = nb(F().message([A(sym="ETH", usd=1_000_000)], None, {"ETH": {"price": 3000.0, "pct1h": 1.234}}).html).split("\n")[2]
+    assert ln == "📥 Ethereum · ETH $3,000 (+1.2% 1h)"
+    fb = nb(F().message([A(sym="ETH", usd=1_000_000)]).html).split("\n")[2]           # no market data: price implied by the alert itself, no 1h change
+    assert fb == "📥 Ethereum · ETH $3,120"
+    assert nb(F().message([A(sym="USDC", usd=2_000_000, amount=2_000_000)], None, MKT).html).split("\n")[2] == "📥 Ethereum"     # stablecoins: no price
 
 def test_shortened_links_kept_inside_expandable():
     m = F().message([A()], None, MKT)
@@ -78,9 +83,10 @@ def test_card_layout_off_gives_the_legacy_message():
 
 def test_base_rate_badge_hidden_by_default():
     a = A(badges=["base:📚 past Wintermute deposits (BTC): price lower 24h later in 71% of 40"])
-    for f in (F(), F(card_layout=False)):
-        assert "71%" not in f.message([a]).html
-    assert "71%" in F(card_layout=False, show_base_rate_badge=True).message([a]).html and "71%" in F(show_base_rate_badge=True).message([a]).html     # explicit opt-in only
+    for f in (F(), F(card_layout=False), F(show_base_rate_badge=True)):          # the card layout never shows it, even when opted in
+        assert "71%" not in f.message([a]).html and "📚" not in f.message([a]).html
+    assert "71%" in F(card_layout=False, show_base_rate_badge=True).message([a]).html            # legacy layout: explicit opt-in only
+    assert cfgmod.load("/x")["features"]["base_rates"] is False                                   # and the badge is not even computed by default
 
 def test_matched_badge_stays_visible():
     m = F().message([A(side="likely_sold", badges=["matched:🔗 likely sold BTC (matches 5M USDC withdrawal 2.0h later on Binance)"])], None, MKT)
@@ -106,10 +112,11 @@ def test_buttons_batch_biggest_move_only_and_no_chart_for_stables():
 # ------------------------------------------------------------------ 3/4. expandable + ordering + fold
 def test_expandable_wraps_details_and_footer():
     m = F().message([A()], {"Wintermute": (3e6, 1e6)}, MKT)
-    head, inner = m.html.split("<blockquote expandable>"); assert inner.endswith("</blockquote>")
-    assert "net exchange flow" in inner and "guesses from on-chain flow" in inner and "net exchange flow" not in head
+    head, rest = m.html.split("<blockquote expandable>"); inner, tail = rest.split("</blockquote>")
+    assert "🧊 Wintermute 1h: +$2M net (entering exchanges)" in inner and "net (" not in head and "net (" not in tail       # one short net-flow line, expandable
+    assert "<i>Direction labels are guesses" in tail and "<i>" not in inner                                        # the single disclaimer sits below it
     flat = F(expandable=False).message([A()], {"Wintermute": (3e6, 1e6)}, MKT).html
-    assert "blockquote" not in flat and "net exchange flow" in flat
+    assert "blockquote" not in flat and "Wintermute 1h:" in flat
     assert "▾ (tap to expand)" in m.plain and "<" not in m.plain
 
 def test_sorted_by_usd_and_fold_beyond_top_five():
@@ -117,7 +124,7 @@ def test_sorted_by_usd_and_fold_beyond_top_five():
     m = F().message(al)
     vis = m.html.split("<blockquote")[0]
     heads = [l for l in vis.split("\n") if "<b>$" in l]
-    assert len(heads) == 5 and heads[0].startswith("🐬 <b>$3M ETH") and "$2M ETH" in heads[1] and "$1.2M ETH" in heads[2]
+    assert len(heads) == 5 and nb(heads[0]).startswith("🐬 <b>$3M ETH") and "$2M ETH" in nb(heads[1]) and "$1.2M ETH" in nb(heads[2])
     assert "+3 smaller moves" in m.html.split("<blockquote expandable>")[1] and "+3 smaller moves" not in vis
     assert "Market maker moves (8)" in m.html
     unsorted = F(sort_by_usd=False).message(al).html.split("<blockquote")[0]
@@ -199,7 +206,7 @@ def test_whale_card_gets_chart_caption_and_stored_meta():
     assert b.flush(force=True) == 1
     m = rec.msgs[0]; assert m.photo and m.photo[:4] == b"\x89PNG" and len(m.html) <= 1024 and m.buttons
     meta = s.message_meta("rec", 701); assert meta["photo"] is True and meta["buttons"] == m.buttons
-    assert "💵 BTC $91,240 (−0.8% 1h)" in m.html
+    assert "📥 Bitcoin · BTC $91,240 (−0.8% 1h)" in nb(m.html)
 
 def test_no_chart_for_dolphins_flag_off_or_missing_data():
     cfg = cfgmod.load("/x")
@@ -270,7 +277,7 @@ def test_scoreboard_content_cst_and_expandable():
     m, h = sb.build(now); v = m.html.split("<blockquote")[0]
     assert "📌 <b>MM scoreboard · 24h net exchange flow</b>" in v
     assert "🧊 Wintermute  🟥🟥🟥🟥🟥  <b>+$6.6M</b>" in v and "🦘 Jump Trading  🟩🟩⬜⬜⬜  <b>−$2.1M</b>" in v and "Quiet: GSR" in v
-    assert "deposits $7.8M · withdrawals $1.2M" in m.html.split("<blockquote expandable>")[1] and "$9M" not in m.html
+    assert "dep $7.8M · wd $1.2M" in m.html.split("<blockquote expandable>")[1] and "$9M" not in m.html
     assert m.html.rstrip().endswith("CST") and cst_stamp(1_800_000_000.0) == "Jan 15, 2:00 AM CST"
     assert "%" not in m.html                                                              # no hit-rate style percentages
 
@@ -317,10 +324,11 @@ def test_recap_content_neutral_wording_no_hit_rates():
     cfg, s, rec, rc = recap_env(); now = cst(2026, 12, 6, 8, 2); seed(s, now)
     s.log_alert(A(5, kind="deposit", usd=5_560_000, ts=now - 7200, key="k5"))
     m = rc.build(now); h = m.html
-    assert "🌅 <b>MM daily recap · 24h to Dec 6, 8:02 AM CST</b>" in h and "<b>Top moves</b>" in h and "<b>Net exchange flow by firm</b>" in h
-    assert h.index("$7.8M BTC → Binance") < h.index("$5.56M BTC → Binance")              # sorted by USD
-    assert 'possible sell / possible buy' in h and "BTC $91,240 → $90,000 (▼1.4%)" in h and "not proof" in h
-    assert "%" not in h.replace("▼1.4%", "").replace("▲", "") and "hit rate" not in h.lower() and "of the time" not in h
+    h = nb(h)
+    assert "🌅 <b>MM daily recap</b>\n24h to Dec 6, 8:02 AM CST" in h and "<b>Top moves</b>" in h and "<b>Net exchange flow</b>" in h
+    assert h.index("$7.8M BTC deposit") < h.index("$5.56M BTC deposit")              # sorted by USD
+    assert "deposit = possible sell" in h and "withdrawal = possible buy" in h and "$91,240 → $90,000 ▼1.4%" in h and "not proof" in h
+    assert "%" not in h.replace("▼1.4%", "").replace("▲", "") and "(guess)" not in h and "hit rate" not in h.lower() and "of the time" not in h
     assert m.silent and m.category == "Digest"
 
 def test_recap_fires_once_per_day_first_run_after_8_cst():
@@ -341,11 +349,11 @@ def test_recap_late_run_still_posts_that_day_and_failed_send_retries():
 def test_recap_flag_off_and_empty_day():
     cfg, s, rec, rc = recap_env(); cfg["features"]["daily_recap"] = False; assert rc.maybe_send(cst(2026, 12, 6, 9)) is False and s.get("recap:last") is None
     cfg, s, rec, rc = recap_env(); h = rc.build(cst(2026, 12, 6, 8)).html
-    assert "No market-maker moves above the thresholds" in h and "No priced non-stablecoin" in h
+    assert "No moves above the thresholds" in h and "No priced non-stablecoin" in h
 
 def test_recap_price_unavailable_is_labelled():
     cfg, s, rec, rc = recap_env(); now = cst(2026, 12, 6, 8); s.log_alert(A(1, ts=now - 3600)); rc.pricing = Px(0)
-    assert "BTC price since: n/a" in rc.build(now).html
+    assert "price n/a" in rc.build(now).html
 
 # ------------------------------------------------------------------ engine wiring
 def test_engine_housekeeping_runs_scoreboard_and_recap_but_not_on_first_run(tmp_path, monkeypatch, capsys, reg):
@@ -365,3 +373,49 @@ def test_state_migrates_old_messages_table(tmp_path):
     c.execute("INSERT INTO messages(message_id,sink,kind,ts,html,keys) VALUES(1,'telegram','alert',0,'x','[]')"); c.commit(); c.close()
     s = State(p); assert s.message_meta("telegram", 1) == {}
     s.message_add("telegram", 2, "alert", "y", ["k"], meta={"buttons": [[{"text": "t", "url": "u"}]], "photo": False}); assert s.message_meta("telegram", 2)["buttons"][0][0]["url"] == "u"
+
+
+# ------------------------------------------------------------------ mobile layout (Aiden's phone screenshot)
+def visible_lines(html):
+    """Rendered text lines: tags dropped, links reduced to their label (hrefs do not count)."""
+    import re, html as h
+    t = h.unescape(re.sub(r"<[^>]+>", "", html)).replace("\u00a0", " ")
+    return t.split("\n")
+
+def sample_alerts():
+    return [A(1, usd=5_560_000, size_mult=5.2, dormant_days=10, badges=["matched:🔗 likely sold BTC (matches 5M USDC withdrawal 2.0h later on Binance)"]),
+            A(2, kind="withdrawal", usd=2_100_000, sym="ETH", cp="Coinbase", entity="Jump Trading", size_mult=3.1),
+            A(3, kind="out", usd=1_400_000, sym="ETH", cp="0x2cCb…bde8", entity="GSR"),
+            A(4, usd=1_000_000, sym="USDC", amount=1e6, cp="Binance Smart Chain"),
+            A(5, usd=910_000, sym="ETH", cp="Bybit", entity="DWF Labs"), A(6, usd=760_000, sym="ETH", cp="Kraken", entity="Cumberland"),
+            A(7, usd=720_000, sym="ETH", cp="OKX", entity="B2C2"), A(8, usd=705_000, sym="ETH", cp="Binance", entity="Amber Group")]
+
+def test_no_rendered_line_exceeds_60_chars_and_cards_are_short_blocks():
+    flows = {e_: (6e6, 1e6) for e_ in ("Wintermute", "Jump Trading", "GSR", "DWF Labs", "Cumberland", "B2C2", "Amber Group")}
+    for al in (sample_alerts(), sample_alerts()[:1], sample_alerts()[3:4], [A(9, kind="bmove", entity="Binance cold wallet → Wintermute", cp="", wallet="")]):
+        m = F().message(al, flows, MKT)
+        for ln in visible_lines(m.html): assert len(ln) <= 60, ln
+    m = F().message(sample_alerts(), flows, MKT); vis = nb(m.html.split("<blockquote")[0]).split("\n\n")
+    assert vis[0] == "<b>Market maker moves (8)</b>"
+    for block in vis[1:6]:                                              # every card: 3 core lines (+ label line, + short badge lines), blank line between cards
+        assert 3 <= len(block.strip().split("\n")) <= 6 and block.startswith(("🐋", "🐬", "🐟"))
+    assert all(len(l) <= 36 for l in visible_lines(m.html.split("<blockquote")[0]))        # ~35 chars/line on a phone: no card line wraps to 3 lines
+
+def test_only_telegram_html_subset_and_no_base_rate_text():
+    import re
+    al = sample_alerts(); al[0].badges.append("base:📚 past Wintermute deposits (BTC): price lower 24h later in 71% of 40 (95% CI 55–84%)")
+    m = F().message(al, {"Wintermute": (6e6, 1e6)}, MKT)
+    assert set(re.findall(r"</?([a-z]+)", m.html)) <= {"b", "i", "a", "code", "blockquote"}
+    assert "📚" not in m.html and "95% CI" not in m.html and "71%" not in m.html and "base rate" not in m.html.lower()
+    assert m.html.count("<blockquote expandable>") == 1 and m.html.count("</blockquote>") == 1 and m.html.count("<i>") == m.html.count("</i>") == 1
+    assert nb(m.html).rstrip().split("\n")[-1].startswith("#") and "net (" not in m.html.split("<blockquote")[0]
+
+def test_amounts_and_prices_do_not_split():
+    h = F().message([A(size_mult=2, )], None, {"BTC": {"price": 91240.0, "pct1h": -0.8}}).html
+    assert "$5.56M\u00a0BTC" in h and "BTC\u00a0$91,240\u00a0(−0.8%\u00a01h)" in h
+
+def test_scoreboard_and_recap_lines_are_short_too():
+    cfg, s, rec, sb = sb_env(); now = time.time(); seed(s, now)
+    for ln in visible_lines(sb.build(now)[0].html): assert len(ln) <= 60, ln
+    cfg, s, rec, rc = recap_env(); now = cst(2026, 12, 6, 8, 2); seed(s, now); s.log_alert(A(5, kind="deposit", usd=5_560_000, ts=now - 7200, key="k5"))
+    for ln in visible_lines(rc.build(now).html): assert len(ln) <= 60, ln

@@ -70,7 +70,7 @@ def test_net_flow_appended_once_per_entity_and_uses_sqlite_history(cfg):
     b.queue([A(1, kind="deposit", usd=4e6, ts=now - 600), A(2, kind="withdrawal", usd=1e6, ts=now - 300), A(3, kind="out", usd=2e6, ts=now - 100)])
     assert s.flow_sums("Wintermute", now - 3600, now + 60) == (4e6, 1e6)
     b.flush(force=True); plain = rec.msgs[0].plain
-    assert plain.count("net exchange flow") == 1 and "+$3M" in plain
+    assert plain.count("Wintermute 1h:") == 1 and "+$3M net (entering exchanges)" in plain
 def test_net_flow_ignores_events_older_than_window(cfg):
     s = State(":memory:"); now = time.time()
     s.log_alert(A(1, kind="deposit", usd=9e6, ts=now - 2 * 3600)); assert s.flow_sums("Wintermute", now - 3600, now) == (0.0, 0.0)

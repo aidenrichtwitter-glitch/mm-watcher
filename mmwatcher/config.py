@@ -46,7 +46,7 @@ DEFAULTS = {
         "matched_flows": True,    # deposit token X + withdraw stables from the same exchange (or reverse) -> likely sold / bought
         "trade_flow": True,       # follow-up adds Binance taker buy/sell share after the move (majors only; market-wide)
         "dex_swaps": True,        # decode DEX swaps by watched wallets (EVM transfer legs + Swap events; Solana balance deltas)
-        "base_rates": True,       # historical base-rate line from the offline track-record study (only cells with n >= base_rates.min_n)
+        "base_rates": False,      # OFF: historical hit-rate lines are never shown in posts (none passed strict testing)
         "holdings": True,         # rotate balance snapshots of tracked wallets (feeds digest / weekly)
         "anomaly_30d": True,      # 'largest <entity> <kind> in 30d' badge (+ notify tier)
         "weekly_report": True,    # weekly summary with a chart image (sendPhoto)

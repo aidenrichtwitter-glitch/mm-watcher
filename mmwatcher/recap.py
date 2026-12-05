@@ -14,8 +14,7 @@ from .scoreboard import cst_stamp, flow_bar
 
 log = logging.getLogger("mmw.recap")
 CST = datetime.timezone(datetime.timedelta(hours=-6))
-NOTE = ("Price change since an alert is context only: it is not proof that the flow was a trade or that it moved the price. "
-        "Direction labels are guesses from on-chain flow.")
+NOTE = ("Price change since an alert is context only.\nIt is not proof the flow was a trade or\nthat it moved the price. Labels are guesses.")
 
 class Recap:
     def __init__(self, cfg, state, registry, formatter, sinks, pricing=None, market=None):
@@ -51,36 +50,38 @@ class Recap:
         alerts = self.state.alerts_between(since, now)
         moves = sorted([a for a in alerts if a.kind in ("deposit", "withdrawal", "out", "in", "swap") and a.tier != "sub"], key=lambda a: -a.usd)[: int(self.c["top_moves"])]
         d = datetime.datetime.fromtimestamp(now, CST); label = f"24h to {cst_stamp(now)}"
-        vis = [f"🌅 <b>MM daily recap · {_html.escape(label)}</b>"]
+        vis = [f"🌅 <b>MM daily recap</b>\n{_html.escape(label)}\n"]
         vis.append("<b>Top moves</b>")
-        if not moves: vis.append("No market-maker moves above the thresholds in the last 24h.")
+        if not moves: vis.append("No moves above the thresholds\nin the last 24h.")
         for i, a in enumerate(moves, 1):
-            vis.append(f'{i}. {Group(f, [a]).headline()} <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
+            g = Group(f, [a]); vis.append(f'{i}. {g.headline()}\n    {g.who()} · <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
         emo = f.o.get("entity_emoji_map") or {}
         flows = {}
         for ent in sorted({w.entity for w in self.reg.watch}):
             dep, wd = self.state.flow_sums(ent, since, now)
             if dep + wd > 0: flows[ent] = (dep, wd)
         rows = sorted(flows.items(), key=lambda kv: -abs(kv[1][0] - kv[1][1])); maxabs = max([abs(v[0] - v[1]) for _, v in rows] or [0])
-        vis.append("<b>Net exchange flow by firm</b> (🟥 into · 🟩 out of exchanges)")
+        vis.append("\n<b>Net exchange flow</b>\n🟥 into · 🟩 out of exchanges")
+        det = []
         for ent, (dep, wd) in rows:
             em = (emo.get(ent) if f.on("entity_emoji") else "") or "•"
-            vis.append(f"{em} {_html.escape(ent)}  {flow_bar(dep - wd, dep + wd, maxabs)}  <b>{fmt_signed_usd(dep - wd)}</b> (deposits ${fmt_num(dep)} · withdrawals ${fmt_num(wd)})")
-        if not rows: vis.append("No exchange flows above the thresholds.")
-        det = ['<b>How the "possible sell / possible buy" guesses looked since</b>']
+            vis.append(f"{em} {_html.escape(ent)}  {flow_bar(dep - wd, dep + wd, maxabs)}  <b>{fmt_signed_usd(dep - wd)}</b>")
+            det.append(f"{em} {_html.escape(ent)}: dep ${fmt_num(dep)} · wd ${fmt_num(wd)}")
+        if not rows: vis.append("No flows above the thresholds.")
+        det.append("")
+        det.append('<b>Price since each guess</b>\n📥 deposit = possible sell\n📤 withdrawal = possible buy')
         calls = self.calls(alerts, now)
-        if not calls: det.append("No priced non-stablecoin deposits or withdrawals in the window.")
+        if not calls: det.append("No priced non-stablecoin flows.")
         for a, p0, p1 in calls:
-            word = "possible sell" if a.kind == "deposit" else "possible buy"
             if p1:
                 pct = (p1 / p0 - 1) * 100
                 mv = "flat" if abs(pct) < 0.05 else f"{'▲' if pct > 0 else '▼'}{abs(pct):.1f}%"
-                px = f"{a.symbol} {fmt_price(p0)} → {fmt_price(p1)} ({mv})"
-            else: px = f"{a.symbol} price since: n/a"
+                px = f"{fmt_price(p0)} → {fmt_price(p1)} {mv}"
+            else: px = "price n/a"
             em = (emo.get(a.entity) if f.on("entity_emoji") else "") or ""
             hhmm = datetime.datetime.fromtimestamp(a.ts, CST).strftime("%H:%M")
-            det.append(f'{"📥" if a.kind == "deposit" else "📤"} {em + " " if em else ""}{_html.escape(a.entity)} {a.kind} ${fmt_num(a.usd)} {_html.escape(a.symbol)} '
-                       f'{"→" if a.kind == "deposit" else "←"} {_html.escape(a.cp)} ({word}, {hhmm} CST) · {_html.escape(px)} <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
+            det.append(f'{"📥" if a.kind == "deposit" else "📤"} {em + " " if em else ""}{_html.escape(a.entity)} ${fmt_num(a.usd)} {_html.escape(a.symbol)}\n'
+                       f'    {hhmm} CST · {_html.escape(px)} · <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
         det.append(f"<i>{_html.escape(NOTE)}</i>")
         body = "\n".join(vis); inner = "\n".join(det)
         html = body + ("\n<blockquote expandable>" + inner + "</blockquote>" if f.on("expandable") else "\n\n" + inner)

@@ -22,7 +22,7 @@ def test_first_ever_run_is_silent_then_normal_runs_post_once(tmp_path, monkeypat
     r1 = make(tmp_path, monkeypatch, reg, ["aa"]).run_once(60, settle=False)
     assert r1["first_ever"] and r1["sent"]["alerts"] == 0 and "Wintermute" not in capsys.readouterr().out
     r2 = make(tmp_path, monkeypatch, reg, ["bb"], window=0).run_once(60, settle=False)  # run #2 is a normal run: a new tx IS posted
-    assert not r2["first_ever"] and r2["run"] == 2 and r2["sent"]["alerts"] == 1 and "$2.5M USDC → Binance" in capsys.readouterr().out
+    assert not r2["first_ever"] and r2["run"] == 2 and r2["sent"]["alerts"] == 1 and "$2.5M USDC deposit" in capsys.readouterr().out
 
 def test_dedupe_and_batch_window_across_runs(tmp_path, monkeypatch, capsys, reg):
     make(tmp_path, monkeypatch, reg, []).run_once(60, settle=False)                       # baseline run (run #1)
@@ -32,14 +32,14 @@ def test_dedupe_and_batch_window_across_runs(tmp_path, monkeypatch, capsys, reg)
     st = State(str(tmp_path / "state.db")); [(setattr(a, "queued_at", a.queued_at - 300), st.pending_add(a)) for a in st.pending_all()]; st.close()   # time passes
     r = make(tmp_path, monkeypatch, reg, ["cc"]).run_once(60, settle=False)               # next run flushes carry-over first; same tx not re-queued
     out = capsys.readouterr().out
-    assert r["sent"]["alerts"] == 1 and out.count("$2.5M USDC → Binance") == 1 and r["pending"] == 0
+    assert r["sent"]["alerts"] == 1 and out.count("$2.5M USDC deposit") == 1 and r["pending"] == 0
     r = make(tmp_path, monkeypatch, reg, ["cc"]).run_once(60, settle=False)               # nothing new
     assert r["sent"]["alerts"] == 0 and "Wintermute" not in capsys.readouterr().out
 
 def test_settle_posts_in_the_same_run_without_waiting(tmp_path, monkeypatch, capsys, reg):
     make(tmp_path, monkeypatch, reg, []).run_once(60, settle=False); capsys.readouterr()
     t0 = time.time(); r = make(tmp_path, monkeypatch, reg, ["dd"], window=60).run_once(60, settle=True)
-    assert r["sent"]["alerts"] == 1 and time.time() - t0 < 10 and "$2.5M USDC → Binance" in capsys.readouterr().out
+    assert r["sent"]["alerts"] == 1 and time.time() - t0 < 10 and "$2.5M USDC deposit" in capsys.readouterr().out
 
 def test_hourly_cap_persists_across_runs(tmp_path, monkeypatch, capsys, reg):
     make(tmp_path, monkeypatch, reg, []).run_once(60, settle=False)
