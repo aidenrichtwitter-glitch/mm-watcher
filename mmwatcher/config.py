@@ -1,0 +1,90 @@
+"""Configuration: YAML file + environment overrides. Secrets (tokens, API keys) come ONLY from the environment."""
+from __future__ import annotations
+import copy, os
+import yaml
+
+DEFAULTS = {
+    "poll_interval_sec": 90,
+    "heartbeat_minutes": 10,
+    "thresholds": {               # ADJUSTABLE DEFAULTS chosen by us, not researched values
+        "exchange_flow_usd": 100_000,
+        "other_transfer_usd": 1_000_000,
+        "binance_btc_move_usd": 5_000_000,
+        "binance_btc_hot_internal_alerts": False,   # hot<->hot Binance churn stays suppressed
+        "binance_btc_inflow_alerts": False,         # "external -> Binance wallet" >= $5M; muted by default (these look like Binance deposit-address sweeps)
+        "binance_btc_poll_min_balance_btc": 100,
+        "include_other_large_transfers": True,
+    },
+    "batching": {"window_sec": 120, "max_messages_per_hour": 12, "max_lines_per_message": 8, "stale_alert_max_age_min": 180},
+    "chains": {
+        "ethereum": {"enabled": True, "provider": "auto", "include_internal_txs": True, "token_min_holders": 300, "max_pages": 4,
+                     "blockscout_url": "https://eth.blockscout.com/api/v2", "etherscan_chainid": 1},
+        "solana": {"enabled": True, "rpc_url": "https://api.mainnet-beta.solana.com", "max_tx_per_wallet_cycle": 25},
+        "bitcoin": {"enabled": True, "mempool_url": "https://mempool.space/api", "fallback_url": "https://blockstream.info/api"},
+        # stubs: need watchlist/exchange rows with chain=base|arbitrum|bsc and a reachable API (see README)
+        "base": {"enabled": False, "provider": "blockscout", "blockscout_url": "https://base.blockscout.com/api/v2", "etherscan_chainid": 8453,
+                 "include_internal_txs": False, "token_min_holders": 300, "max_pages": 4},
+        "arbitrum": {"enabled": False, "provider": "blockscout", "blockscout_url": "https://arbitrum.blockscout.com/api/v2", "etherscan_chainid": 42161,
+                     "include_internal_txs": False, "token_min_holders": 300, "max_pages": 4},
+        "bsc": {"enabled": False, "provider": "etherscan", "etherscan_chainid": 56, "include_internal_txs": False, "token_min_holders": 300, "max_pages": 4},
+    },
+    "lists": {"dir": "./lists", "watchlist": "watchlist.csv", "exchanges": ["exchanges.csv", "exchanges_deposit_addrs.csv"]},
+    "state": {"dir": "./data"},
+    "sinks": [{"type": "telegram"}],
+    "features": {                 # message features - each can be switched off independently
+        "group_bursts": True,     # same entity+exchange+direction+chain in one batch -> one line with numbered tx links
+        "chart_links": True,      # 📈 link (DexScreener for tokens, TradingView for BTC/ETH/SOL/BNB)
+        "net_flow_line": True,    # per-entity 1h net exchange flow appended when that entity alerts
+        "size_context": True,     # "14x median (7d)" when the wallet has >= history.min_samples prior transfers
+        "dormancy_context": True, # "first move in 10d"
+        "followups": True,        # ~1h later reply to the original message with the price change
+        "daily_digest": True,     # one summary per day at digest.hour_utc
+    },
+    "history": {"min_usd": 10_000, "window_days": 7, "min_samples": 10, "dormant_days": 7},
+    "net_flow": {"window_min": 60},
+    "followups": {"delay_min": 60, "min_usd": 1_000_000, "max_per_hour": 4, "kinds": ["deposit", "withdrawal"], "max_attempts": 3, "max_lines": 4},
+    "digest": {"hour_utc": 0, "top_entities": 8, "top_flows": 3},      # 00:00 UTC = 6 PM CST (UTC-6)
+    "stablecoins": ["USDC", "USDT", "DAI", "USDS", "FDUSD", "PYUSD", "RLUSD", "USD1", "USDE", "TUSD", "BUSD", "GUSD", "USDP", "LUSD", "FRAX", "USDD", "CRVUSD", "EURC"],
+    "format": {"entity_emoji": True, "hashtags": True, "max_tx_links": 10, "size_min_multiple_to_show": 1.0, "fire_multiple": 10,
+               "entity_emoji_map": {"Wintermute": "🧊", "Jump Trading": "🦘", "DWF Labs": "🐋", "GSR": "📊", "Amber Group": "🟧", "Cumberland": "🏛", "B2C2": "🔁"}},
+}
+
+def _merge(a, b):
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(a.get(k), dict): _merge(a[k], v)
+        else: a[k] = v
+    return a
+
+class Config(dict):
+    def g(self, dotted, default=None):
+        cur = self
+        for p in dotted.split("."):
+            if not isinstance(cur, dict) or p not in cur: return default
+            cur = cur[p]
+        return cur
+    def replace(self, other):
+        self.clear(); self.update(other)
+
+def load(path=None) -> Config:
+    data = copy.deepcopy(DEFAULTS)
+    path = path or os.environ.get("MMW_CONFIG") or ("config.yaml" if os.path.exists("config.yaml") else None)
+    if path and os.path.exists(path):
+        with open(path) as f: _merge(data, yaml.safe_load(f) or {})
+    env = os.environ
+    if env.get("MMW_SINKS"):                         # e.g. MMW_SINKS=stdout  or  telegram,webhook
+        data["sinks"] = [{"type": t.strip()} for t in env["MMW_SINKS"].split(",") if t.strip()]
+    if env.get("MMW_STATE_DIR"): data["state"]["dir"] = env["MMW_STATE_DIR"]
+    if env.get("MMW_LISTS_DIR"): data["lists"]["dir"] = env["MMW_LISTS_DIR"]
+    if env.get("MMW_POLL_INTERVAL_SEC"): data["poll_interval_sec"] = int(env["MMW_POLL_INTERVAL_SEC"])
+    if env.get("SOLANA_RPC_URL"): data["chains"]["solana"]["rpc_url"] = env["SOLANA_RPC_URL"]
+    elif env.get("HELIUS_API_KEY"): data["chains"]["solana"]["rpc_url"] = "https://mainnet.helius-rpc.com/?api-key=" + env["HELIUS_API_KEY"]
+    if env.get("MMW_CHAINS"):                         # e.g. MMW_CHAINS=bitcoin,solana
+        want = {c.strip() for c in env["MMW_CHAINS"].split(",")}
+        for name, c in data["chains"].items(): c["enabled"] = name in want
+    return Config(data)
+
+def formatter_opts(cfg):
+    """Flatten the config sections the Formatter needs."""
+    o = dict(cfg["format"]); o.update(cfg["features"])
+    o["stablecoins"] = cfg["stablecoins"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
+    return o

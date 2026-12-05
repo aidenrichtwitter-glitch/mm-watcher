@@ -1,0 +1,16 @@
+services:
+  mm-watcher:
+    build: .
+    image: opengrid/mm-watcher:2.0.0
+    container_name: mm-watcher
+    restart: unless-stopped
+    env_file: .env                    # secrets live here (never committed): OPENGRID_TG_BOT_TOKEN, OPENGRID_TG_CHAT_ID, optional API keys
+    environment:
+      MMW_CONFIG: /config/config.yaml
+    volumes:
+      - mmw-data:/data                # state.db (dedupe/baseline), watcher.log, health.json
+      - ./config.yaml:/config/config.yaml:ro
+      - ./lists:/app/lists            # edit watchlist.csv / exchanges.csv on the host; re-read every cycle, no restart needed
+    stop_grace_period: 120s           # lets the current wallet/API call finish; state is in SQLite so a hard kill is also safe
+volumes:
+  mmw-data:

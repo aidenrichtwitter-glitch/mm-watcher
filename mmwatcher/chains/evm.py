@@ -1,0 +1,52 @@
+"""Account-style EVM chains (Ethereum live; Base / Arbitrum / BNB Chain are the same class, disabled by default - see README)."""
+from __future__ import annotations
+import logging, time
+from typing import List
+from ..http import Backoff
+from ..models import Counterparty, Transfer
+from .base import Chain
+from .evm_providers import build_provider
+
+log = logging.getLogger("mmw.evm")
+
+class EvmChain(Chain):
+    def __init__(self, ctx, name):
+        self.name = name
+        super().__init__(ctx)
+        self.provider = build_provider(name, self.ccfg, ctx.http, ctx.pricing)
+
+    def _transfer(self, ev, w) -> Transfer | None:
+        wa = w.address.lower()
+        sent, recv = ev.fr.lower() == wa, ev.to.lower() == wa
+        if sent == recv or not ev.usd: return None
+        if sent: cp = Counterparty(ev.to, ev.amount, ev.to_exchange, ev.to_contract, ev.to_label)
+        else: cp = Counterparty(ev.fr, ev.amount, ev.fr_exchange, ev.fr_contract, ev.fr_label)
+        if getattr(self.provider, "name", "") == "etherscan" and not cp.exchange_tag:
+            cp.is_contract = self.provider.is_contract(cp.addr) if ev.usd >= self.ctx.cfg["thresholds"]["other_transfer_usd"] else False
+        return Transfer(self.name, ev.hash, ev.ts, ev.dedupe, w.entity, w.address, "sent" if sent else "recv", ev.symbol, ev.amount, ev.usd, [cp], token=ev.token or "")
+
+    def poll(self) -> List[Transfer]:
+        out: List[Transfer] = []; st = self.ctx.state; cfg = self.ccfg
+        for w in self.ctx.registry.watched(self.name):
+            if self.ctx.stopping: break
+            scope = f"{self.name}:{w.key}"; init = not st.initialized(scope); seen = st.seen_set(scope); new_ids = set()
+            try:
+                for ep in self.provider.endpoints(cfg.get("include_internal_txs", True)):
+                    items = self.provider.fetch_pages(w.address, ep, 1 if init else cfg.get("max_pages", 4),
+                                                      stop=None if init else (lambda evs: any(e.id in seen for e in evs)))
+                    for ev in self.provider.normalize(ep, items):
+                        if ev.id in seen or ev.id in new_ids: continue
+                        new_ids.add(ev.id)
+                        t = self._transfer(ev, w)
+                        if init and not self.ctx.emit_on_baseline(ev.ts):
+                            if t: t.baseline = True          # pre-existing history: feeds size/dormancy context only
+                            else: continue
+                        if t: out.append(t)
+                st.seen_add(scope, new_ids)
+                if init:
+                    st.mark_init(scope); log.info("INIT %s %s (%s): baseline %d ids", self.name, w.entity, w.address[:8], len(seen) + len(new_ids))
+            except Backoff as e:
+                log.warning("%s %s skipped: %s", self.name, w.address[:8], e); self.ctx.health.setdefault("errors", {})[self.name] = self.ctx.health.get("errors", {}).get(self.name, 0) + 1
+            except Exception:
+                log.exception("%s %s error", self.name, w.address[:8])
+        return out

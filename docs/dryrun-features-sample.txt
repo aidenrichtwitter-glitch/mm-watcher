@@ -1,0 +1,122 @@
+[alert #1000]
+Market maker moves (8)
+🟢 Bybit → 🦘 Jump Trading: 2 transfers, 227.63K USD1, $227.32K total (largest $117.83K) on Ethereum · withdrawal, possible buy (guess) · 1.2× median (7d) #JumpTrading tx¹ https://etherscan.io/tx/0xd7bb9bffec8cfec1fdf96cad35c3cdd6398d2a5c653e6bae5d278c38a5586303 tx² https://etherscan.io/tx/0xb4a01c28b7e5bc7de2b27a6d9a510e630906f055aefe7ff54b06f501fde3696e
+🔷 🔁 B2C2 → 0xD731…6b3e: 4.9M USDT ($4.9M) on Ethereum · large transfer · 🔥 89× median (7d) #B2C2 https://etherscan.io/tx/0xbdb04553672e266bcf0e5dc7e93fe5b80cd590d8e3224202220372cb9a0c75cd
+🟠 🦘 Jump Trading → Bitget: 105 ETH ($144.63K) on Ethereum · deposit, possible sell (guess) #JumpTrading 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0x41f112a5948fad356549f89e279c6f0e63f430db1b561bc3b6d1ca9198eb030b
+🟢 Kraken → 🔁 B2C2: 431 ETH ($595K) on Ethereum · withdrawal, possible buy (guess) #B2C2 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0x9374c993870499ddddb3eb697c039c1233f80b33ccd3a13ac1e28c402dbf8a7c
+🟢 OKX → 🧊 Wintermute: 73.76K UNI ($270.71K) on Ethereum · withdrawal, possible buy (guess) #Wintermute 📈 https://dexscreener.com/ethereum/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 https://etherscan.io/tx/0xd45c5678e6b1d9d84d3eba6baf424258e348b119e7fd26abb6ab22d763d08cd6
+🟢 Bitvavo → 🔁 B2C2: 111 ETH ($153.24K) on Ethereum · withdrawal, possible buy (guess) #B2C2 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0xfe42ac39f4720240378037202fe452b2d037b45ddfbfd4774369651b6128e37a
+🟢 Binance → 🦘 Jump Trading: 303.9K USDT ($303.64K) on Ethereum · withdrawal, possible buy (guess) · 3.2× median (7d) #JumpTrading https://etherscan.io/tx/0xca2d5b7e4ab2a0482b879ae035ff4477c561b90f164c98a0888cdeff751b1e5d
+🦘 Jump Trading · 1h net exchange flow: −$769.35K (deposits $0 · withdrawals $769.35K) · coins leaving exchanges (guess: accumulating)
+🔁 B2C2 · 1h net exchange flow: −$888.49K (deposits $0 · withdrawals $888.49K) · coins leaving exchanges (guess: accumulating)
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+----------------------------------------
+[alert #1001]
+Market maker moves (8)
+🟠 🦘 Jump Trading → Bitget: 81.13 ETH ($112K) on Ethereum · deposit, possible sell (guess) #JumpTrading 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0x4e6664c0c90175beec185d160759f4092a04bd1a4d1a1d78f62f730324d55505
+🟢 OKX → 🦘 Jump Trading: 268.55K USDT ($268.32K) on Ethereum · withdrawal, possible buy (guess) · 2.7× median (7d) #JumpTrading https://etherscan.io/tx/0x8f692361ee7830436476c3e189e9abc20a372d6ab0a6933bc658322b4b72c459
+🔷 🧊 Wintermute → bc1pua…5nyw: 2 transfers, 79.9 BTC, $3.53M total (largest $2.39M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ tx¹ https://mempool.space/tx/18f26c8259304cd4497e3ac7134ac8b3d01a3350daf7ebe49ba609ecde984348 tx² https://mempool.space/tx/7464ad5c67fb5f8e51cc147af60f4679d032c0f71036c5a9b09f5cb952eae12d
+🟠 🧊 Wintermute → Binance: 31.3 BTC ($1.38M) on Bitcoin · deposit, possible sell (guess) #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/545c4028374c7533297c60d0b5e920edeffeae6d8a1e6b20f845722dae9d636d
+🔷 15DomY…DmW2 → 🧊 Wintermute: 87.3 BTC ($3.85M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/f2ff19d49b44a18855e92d454a8a7d07e29ca4ccf428a336e89936b8e1752675
+🟢 Bullish → 🔁 B2C2: 594.94K USDT ($594.43K) on Ethereum · withdrawal, possible buy (guess) · 9.0× median (7d) #B2C2 https://etherscan.io/tx/0xfb36a952e0f32b0655fe68882810aea8610a0a7171825102b775713bbee4b761
+🟢 Bitstamp → 🧊 Wintermute: 274.86K RLUSD ($274.86K) on Ethereum · withdrawal, possible buy (guess) #Wintermute https://etherscan.io/tx/0x8884e3a379ba06afd91adfc421ca1444bab38565cb9ddd724bd4a065cc295b4d
+🦘 Jump Trading · 1h net exchange flow: −$769.35K (deposits $0 · withdrawals $769.35K) · coins leaving exchanges (guess: accumulating)
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+🔁 B2C2 · 1h net exchange flow: −$888.49K (deposits $0 · withdrawals $888.49K) · coins leaving exchanges (guess: accumulating)
+----------------------------------------
+[alert #1002]
+Market maker moves (8)
+🟢 Gate.io → 🦘 Jump Trading: 305.18K USDT ($304.92K) on Ethereum · withdrawal, possible buy (guess) · 3.3× median (7d) #JumpTrading https://etherscan.io/tx/0x271d9968318d62f6a5f36e7f3ae1ba7e1eb6d1de54d46393b67ce7b1e2c80acf
+🟢 OKX → 🦘 Jump Trading: 158.41K USDT ($158.28K) on Ethereum · withdrawal, possible buy (guess) · 1.7× median (7d) #JumpTrading https://etherscan.io/tx/0xc4c66799e75c0e34a4063374b582de0502d6f983502a12cc7b82674d62b670d6
+🟢 Coinbase → 🧊 Wintermute: 1.47M USDC ($1.47M) on Ethereum · withdrawal, possible buy (guess) #Wintermute https://etherscan.io/tx/0x219ad31ad3fc0f1674c219443bd6064f7b5b639d57346c7758099b3b0208f1f2
+🟢 Bitvavo → 🔁 B2C2: 112 ETH ($154.62K) on Ethereum · withdrawal, possible buy (guess) #B2C2 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0x563d7051deb763bd8ecc71febd3329768a3092668547d323dd01e1dfe60afbb9
+🔷 bc1qcz…gatt → 🧊 Wintermute: 77.34 BTC ($3.41M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/e9d4d72e3459d95cb789ee5c52584e3e03e265d9ba29b344b39fda71fd6ed8d4
+🟢 Coinbase → 🦘 Jump Trading: 306 ETH ($422.73K) on Ethereum · withdrawal, possible buy (guess) · 3.8× median (7d) #JumpTrading 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0xe06de02820defded449e6e5e695a708106a5362d0550d8826fbc46cabb6ac531
+🟠 🧊 Wintermute → Binance: 6.87 BTC ($303.15K) on Bitcoin · deposit, possible sell (guess) #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/91e64c1a7f07f35a4db44f24ad9457fd0df98ecd7c5d917cc5cc542d183a2212
+🔷 🧊 Wintermute → 1NYWyT…VE8N: 68.1 BTC ($3M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/e3496c77c76b6dfcded111156a97b4624f1f89f8aea8b0bcff7af42a3b123771
+🦘 Jump Trading · 1h net exchange flow: −$769.35K (deposits $0 · withdrawals $769.35K) · coins leaving exchanges (guess: accumulating)
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+🔁 B2C2 · 1h net exchange flow: −$888.49K (deposits $0 · withdrawals $888.49K) · coins leaving exchanges (guess: accumulating)
+----------------------------------------
+[alert #1003]
+Market maker moves (8)
+🔷 bc1q2g…tezv → 🧊 Wintermute: 141 BTC ($6.21M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/2e5dd400e500a3d868c597941c74e0c5a677d162b01a237da9b0bcd4f588df74
+🟢 Kraken → 🔁 B2C2: 191 ETH ($263.68K) on Ethereum · withdrawal, possible buy (guess) #B2C2 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0x825ecfe4594c269803eef1055c1a8bbb69a7f6298dd0052e6481fab0e99d2785
+🔷 0x4634…9758 → 🧊 Wintermute: 865 ETH ($1.19M) on Ethereum · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/ETHUSD/ https://etherscan.io/tx/0xb000189c391058b079e242e06999db1354458b1126bb42440c8190323405a32e
+🔷 bc1qfl…7vyk → 🧊 Wintermute: 100 BTC ($4.41M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/fdc3f034528e8039f8989b8290f730966385bad75a82abb1c7b73d2989a7d804
+🟠 🧊 Wintermute → Binance: 126 BTC ($5.56M) on Bitcoin · deposit, possible sell (guess) #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/9c9402f58fc30595239409f3d116ea466afe4f9558bbf4f6b19caca9c4782b33
+🟢 Bitstamp → 🧊 Wintermute: 250.36K RLUSD ($250.36K) on Ethereum · withdrawal, possible buy (guess) #Wintermute https://etherscan.io/tx/0xab6dfacc9b01276dd0066225b4822d68b555969bad1c5dafa20947dbf7ffe3f0
+🟢 Coinbase → 🧊 Wintermute: 1.52M USDC ($1.52M) on Ethereum · withdrawal, possible buy (guess) #Wintermute https://etherscan.io/tx/0x6920f23abd945d21b9dcae1af80cd6b2bd6252cdd50cfc743e51e1b5bf75463d
+🔷 🧊 Wintermute → 0x32d4…5145: 1.3M USDC ($1.3M) on Ethereum · large transfer #Wintermute https://etherscan.io/tx/0xb10980cd0e3b1b537122dca0b106d0f837976b9a07319a428714b31f8e75b13d
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+🔁 B2C2 · 1h net exchange flow: −$888.49K (deposits $0 · withdrawals $888.49K) · coins leaving exchanges (guess: accumulating)
+----------------------------------------
+[alert #1004]
+Market maker moves (8)
+🟢 Coinbase → 🔁 B2C2: 2 transfers, $470.19K total (largest $364.46K) on Ethereum · withdrawal, possible buy (guess) · 5.2× median (7d) #B2C2 tx¹ https://etherscan.io/tx/0xb809c02f11889bd04005697bcdab9b841b53fb2c80267df37bcd8bb6790b62bc tx² https://etherscan.io/tx/0xb5f601a89d47521ee309506415e90f0ab0c6e7da016db7ee278381fbed25e9c2
+🟢 OKX → 🧊 Wintermute: 195 STETH ($271.17K) on Ethereum · withdrawal, possible buy (guess) #Wintermute 📈 https://dexscreener.com/ethereum/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84 https://etherscan.io/tx/0xa37cbdba6289ada49aaf1b6237a50332ccc269d45208db6676de9ab5c288796c
+🟢 Bybit → 🦘 Jump Trading: 165.86K USD1 ($165.63K) on Ethereum · withdrawal, possible buy (guess) · 1.8× median (7d) #JumpTrading https://etherscan.io/tx/0x5d51952b07b52c95a062fc2343934a58a8d4f1406eff95fd3a106804967f8fc9
+🟢 OKX → 🦘 Jump Trading: 181.15K USDT ($180.99K) on Ethereum · withdrawal, possible buy (guess) · 2.8× median (7d) #JumpTrading https://etherscan.io/tx/0x169c96ed610ee66b933768416f942d6344b498bd480f952c9d2a1425fc413d87
+🟢 Coinbase → 🧊 Wintermute: 5.01M USDT ($5M) on Ethereum · withdrawal, possible buy (guess) · 6.9× median (7d) #Wintermute https://etherscan.io/tx/0x8ed93468e7dbc3f21e99ce60334468eb64b91f96a2551eaa34cd8933a8cdae51
+🟡 Binance internal: hot → cold: 806 BTC ($35.56M) on Bitcoin · internal reshuffle (not a trade) #Binance 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/11da5bdce54af241a0fd70453c4dddb33d860869cb6d21922fbc04bfaa5bb02a
+🟡 Binance internal: hot → cold: 6.65K BTC ($293.61M) on Bitcoin · internal reshuffle (not a trade) #Binance 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/4085f84bce57f7fda72c6fd6ca9d4cc586e0b1171ff2e01e763975d8e82157e4
+🔁 B2C2 · 1h net exchange flow: −$888.49K (deposits $0 · withdrawals $888.49K) · coins leaving exchanges (guess: accumulating)
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+🦘 Jump Trading · 1h net exchange flow: −$769.35K (deposits $0 · withdrawals $769.35K) · coins leaving exchanges (guess: accumulating)
+----------------------------------------
+[alert #1005]
+Market maker moves (3)
+🟡 Binance hot wallet → external address(es): 118 BTC ($5.19M) on Bitcoin · possible large withdrawal/OTC; not necessarily a sale #Binance 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/ddf2ac18a5644fed83961ba380e2946a13759e32e7f86f2db8762443f6167768
+🟠 🧊 Wintermute → Binance: 103 BTC ($4.54M) on Bitcoin · deposit, possible sell (guess) #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/e56693c03c6103cb5d249619b950e8baec9dd94d54d122de2f250028741169fc
+🔷 🧊 Wintermute → 0xEae7…A4F4: 4.53M USDT ($4.53M) on Ethereum · large transfer · 6.2× median (7d) #Wintermute https://etherscan.io/tx/0xc23a453282ba3c2f475212c49d6492770f3aceb8cc67668c5f64cb4f43f59073
+🧊 Wintermute · 1h net exchange flow: +$1.9M (deposits $10.41M · withdrawals $8.51M) · coins entering exchanges (guess: selling pressure)
+----------------------------------------
+[followup #1006 ↩ reply to #1001]
+↩️ 1h later · BTC $44,126 → $44,114 (flat) since 🧊 Wintermute's 31.3 BTC deposit to Binance https://mempool.space/tx/545c4028374c7533297c60d0b5e920edeffeae6d8a1e6b20f845722dae9d636d
+Price move ≠ proof the flow was a trade.
+----------------------------------------
+[followup #1007 ↩ reply to #1003]
+↩️ 1h later · BTC $44,126 → $44,114 (flat) since 🧊 Wintermute's 126 BTC deposit to Binance https://mempool.space/tx/9c9402f58fc30595239409f3d116ea466afe4f9558bbf4f6b19caca9c4782b33
+Price move ≠ proof the flow was a trade.
+----------------------------------------
+[followup #1008 ↩ reply to #1005]
+↩️ 1h later · BTC $44,126 → $44,114 (flat) since 🧊 Wintermute's 103 BTC deposit to Binance https://mempool.space/tx/e56693c03c6103cb5d249619b950e8baec9dd94d54d122de2f250028741169fc
+Price move ≠ proof the flow was a trade.
+----------------------------------------
+[digest #1009]
+📊 MM digest · 24h to 9 PM CST · Dec 4
+🧊 Wintermute: deposits $11.79M · withdrawals $9.06M · net +$2.73M (21 moves)
+🔁 B2C2: deposits $0 · withdrawals $2.23M · net −$2.23M (8 moves)
+🦘 Jump Trading: deposits $256.63K · withdrawals $2.03M · net −$1.78M (11 moves)
+🟡 Binance BTC wallet moves: 3 (largest $293.61M) https://mempool.space/tx/4085f84bce57f7fda72c6fd6ca9d4cc586e0b1171ff2e01e763975d8e82157e4
+Largest:
+🔷 bc1q2g…tezv → 🧊 Wintermute: 141 BTC ($6.21M) on Bitcoin · large transfer #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/2e5dd400e500a3d868c597941c74e0c5a677d162b01a237da9b0bcd4f588df74
+🟠 🧊 Wintermute → Binance: 126 BTC ($5.56M) on Bitcoin · deposit, possible sell (guess) #Wintermute 📈 https://www.tradingview.com/symbols/BTCUSD/ https://mempool.space/tx/9c9402f58fc30595239409f3d116ea466afe4f9558bbf4f6b19caca9c4782b33
+🟢 Coinbase → 🧊 Wintermute: 5.01M USDT ($5M) on Ethereum · withdrawal, possible buy (guess) · 6.9× median (7d) #Wintermute https://etherscan.io/tx/0x8ed93468e7dbc3f21e99ce60334468eb64b91f96a2551eaa34cd8933a8cdae51
+Quiet (no alerts): Amber Group, Cumberland, DWF Labs, GSR
+----------------------------------------
+{
+ "ts": 1796441046.5509117,
+ "pid": 47068,
+ "cycles": 2,
+ "last_cycle_ts": 1796441046.5309076,
+ "last_cycle_sec": 108.9,
+ "pending": 0,
+ "msgs_last_hour": 6,
+ "followups_last_hour": 3,
+ "chains": [
+  "ethereum",
+  "solana",
+  "bitcoin"
+ ],
+ "wallets": {
+  "bitcoin": 2,
+  "ethereum": 12,
+  "solana": 4
+ },
+ "http": {
+  "ok": 222,
+  "fail": 0
+ },
+ "errors": {}
+}

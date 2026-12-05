@@ -1,0 +1,7 @@
+from ..models import Delivery, Message
+
+class Sink:
+    """A destination for messages. send() returns a Delivery (ok, optional message_id) - a plain bool is also accepted.
+    required=True: a failure keeps the alerts queued and retries next cycle. required=False: best-effort."""
+    name = "sink"; required = True
+    def send(self, msg: Message) -> Delivery: raise NotImplementedError

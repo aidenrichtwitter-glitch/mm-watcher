@@ -1,0 +1,94 @@
+"""SQLite state: dedupe ('posted'), per-wallet seen ids / cursors, pending queue, post-rate windows (per kind),
+wallet history (size/dormancy context), alert log (net-flow line + digest), price follow-up schedule."""
+from __future__ import annotations
+import json, os, sqlite3, time
+from typing import Iterable, List, Optional, Set, Tuple
+from .models import Alert
+
+class State:
+    def __init__(self, path: str):
+        if path != ":memory:": os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        self.db = sqlite3.connect(path)
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);
+        CREATE TABLE IF NOT EXISTS seen(scope TEXT, id TEXT, PRIMARY KEY(scope,id));
+        CREATE TABLE IF NOT EXISTS posted(key TEXT PRIMARY KEY, ts REAL);
+        CREATE TABLE IF NOT EXISTS pending(key TEXT PRIMARY KEY, json TEXT, queued_at REAL);
+        CREATE TABLE IF NOT EXISTS post_times(ts REAL, kind TEXT DEFAULT 'alert');
+        CREATE TABLE IF NOT EXISTS history(wallet TEXT, key TEXT, ts REAL, chain TEXT, entity TEXT, usd REAL, PRIMARY KEY(wallet,key));
+        CREATE INDEX IF NOT EXISTS history_w_ts ON history(wallet, ts);
+        CREATE TABLE IF NOT EXISTS alerts_log(key TEXT PRIMARY KEY, ts REAL, entity TEXT, kind TEXT, usd REAL, json TEXT);
+        CREATE INDEX IF NOT EXISTS alerts_log_ts ON alerts_log(ts);
+        CREATE TABLE IF NOT EXISTS followups(key TEXT PRIMARY KEY, due_ts REAL, message_id INTEGER, sink TEXT, json TEXT, attempts INTEGER DEFAULT 0, done INTEGER DEFAULT 0);
+        """)
+        self.db.commit()
+    # --- kv / cursors
+    def get(self, k, default=None):
+        r = self.db.execute("SELECT v FROM kv WHERE k=?", (k,)).fetchone(); return json.loads(r[0]) if r else default
+    def set(self, k, v):
+        self.db.execute("INSERT OR REPLACE INTO kv VALUES(?,?)", (k, json.dumps(v))); self.db.commit()
+    def initialized(self, scope): return self.get("init:" + scope, False)
+    def mark_init(self, scope): self.set("init:" + scope, True)
+    # --- seen ids
+    def seen_set(self, scope) -> Set[str]:
+        return {r[0] for r in self.db.execute("SELECT id FROM seen WHERE scope=?", (scope,))}
+    def seen_add(self, scope, ids: Iterable[str], keep=4000):
+        self.db.executemany("INSERT OR IGNORE INTO seen VALUES(?,?)", [(scope, i) for i in ids])
+        self.db.execute("DELETE FROM seen WHERE scope=? AND rowid NOT IN (SELECT rowid FROM seen WHERE scope=? ORDER BY rowid DESC LIMIT ?)", (scope, scope, keep))
+        self.db.commit()
+    # --- posted / pending
+    def is_posted(self, key): return self.db.execute("SELECT 1 FROM posted WHERE key=?", (key,)).fetchone() is not None
+    def mark_posted(self, keys: Iterable[str]):
+        now = time.time(); self.db.executemany("INSERT OR REPLACE INTO posted VALUES(?,?)", [(k, now) for k in keys]); self.db.commit()
+    def prune(self, max_age=14 * 86400):
+        now = time.time()
+        self.db.execute("DELETE FROM posted WHERE ts<?", (now - max_age,))
+        self.db.execute("DELETE FROM history WHERE ts<?", (now - 30 * 86400,))
+        self.db.execute("DELETE FROM alerts_log WHERE ts<?", (now - 30 * 86400,))
+        self.db.execute("DELETE FROM followups WHERE done=1 AND due_ts<?", (now - 86400,))
+        self.db.commit()
+    def pending_keys(self) -> Set[str]: return {r[0] for r in self.db.execute("SELECT key FROM pending")}
+    def pending_add(self, a: Alert):
+        self.db.execute("INSERT OR REPLACE INTO pending VALUES(?,?,?)", (a.key, json.dumps(a.to_dict()), a.queued_at)); self.db.commit()
+    def pending_all(self) -> List[Alert]:
+        return [Alert.from_dict(json.loads(r[0])) for r in self.db.execute("SELECT json FROM pending")]
+    def pending_remove(self, keys: Iterable[str]):
+        self.db.executemany("DELETE FROM pending WHERE key=?", [(k,) for k in keys]); self.db.commit()
+    # --- post rate windows (alerts, followups and digests are capped separately)
+    def post_times(self, window=3600, kind="alert") -> List[float]:
+        self.db.execute("DELETE FROM post_times WHERE ts<?", (time.time() - max(window, 86400),))
+        return [r[0] for r in self.db.execute("SELECT ts FROM post_times WHERE kind=? AND ts>=?", (kind, time.time() - window))]
+    def add_post_time(self, kind="alert"):
+        self.db.execute("INSERT INTO post_times VALUES(?,?)", (time.time(), kind)); self.db.commit()
+    # --- wallet history (context features)
+    def history_add(self, wallet, key, ts, chain, entity, usd):
+        self.db.execute("INSERT OR IGNORE INTO history VALUES(?,?,?,?,?,?)", (wallet, key, ts, chain, entity, usd)); self.db.commit()
+    def history_values(self, wallet, since, until, exclude_key="") -> List[float]:
+        return [r[0] for r in self.db.execute("SELECT usd FROM history WHERE wallet=? AND ts>=? AND ts<=? AND key!=?", (wallet, since, until, exclude_key))]
+    def history_last_ts(self, wallet, until, exclude_key="") -> Optional[float]:
+        r = self.db.execute("SELECT MAX(ts) FROM history WHERE wallet=? AND ts<=? AND key!=?", (wallet, until, exclude_key)).fetchone()
+        return r[0] if r and r[0] is not None else None
+    # --- alert log (net-flow line, digest)
+    def log_alert(self, a: Alert):
+        self.db.execute("INSERT OR IGNORE INTO alerts_log VALUES(?,?,?,?,?,?)", (a.key, a.ts, a.entity, a.kind, a.usd, json.dumps(a.to_dict()))); self.db.commit()
+    def alerts_between(self, since, until) -> List[Alert]:
+        return [Alert.from_dict(json.loads(r[0])) for r in self.db.execute("SELECT json FROM alerts_log WHERE ts>=? AND ts<=? ORDER BY ts", (since, until))]
+    def flow_sums(self, entity, since, until) -> Tuple[float, float]:
+        """(deposits_usd, withdrawals_usd) of exchange-flow alerts for an entity."""
+        out = {"deposit": 0.0, "withdrawal": 0.0}
+        for kind, usd in self.db.execute("SELECT kind, SUM(usd) FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('deposit','withdrawal') GROUP BY kind", (entity, since, until)):
+            out[kind] = usd or 0.0
+        return out["deposit"], out["withdrawal"]
+    # --- price follow-ups
+    def followup_add(self, a: Alert, due_ts, message_id, sink):
+        self.db.execute("INSERT OR IGNORE INTO followups(key,due_ts,message_id,sink,json) VALUES(?,?,?,?,?)", (a.key, due_ts, message_id, sink, json.dumps(a.to_dict()))); self.db.commit()
+    def followups_due(self, now) -> List[Tuple[Alert, int, str]]:
+        return [(Alert.from_dict(json.loads(j)), mid, sink) for j, mid, sink in
+                self.db.execute("SELECT json,message_id,sink FROM followups WHERE done=0 AND due_ts<=? ORDER BY due_ts", (now,))]
+    def followup_done(self, keys: Iterable[str]):
+        self.db.executemany("UPDATE followups SET done=1 WHERE key=?", [(k,) for k in keys]); self.db.commit()
+    def followup_attempt(self, keys: Iterable[str], delay):
+        self.db.executemany("UPDATE followups SET attempts=attempts+1, due_ts=? WHERE key=?", [(time.time() + delay, k) for k in keys]); self.db.commit()
+    def followup_attempts(self, key) -> int:
+        r = self.db.execute("SELECT attempts FROM followups WHERE key=?", (key,)).fetchone(); return r[0] if r else 0
+    def close(self): self.db.close()

@@ -1,0 +1,14 @@
+from .base import Sink
+from .stdout import StdoutSink
+from .telegram import TelegramSink
+from .webhook import WebhookSink
+
+def build_sinks(cfg):
+    out = []
+    for s in cfg.get("sinks", []):
+        t = s["type"]
+        if t == "stdout": out.append(StdoutSink(**{k: v for k, v in s.items() if k != "type"}))
+        elif t == "telegram": out.append(TelegramSink(**{k: v for k, v in s.items() if k != "type"}))
+        elif t == "webhook": out.append(WebhookSink(**{k: v for k, v in s.items() if k != "type"}))
+        else: raise ValueError(f"unknown sink type {t}")
+    return out

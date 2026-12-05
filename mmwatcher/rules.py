@@ -1,0 +1,123 @@
+"""Rules/filters: turn chain Observations (Transfer, UtxoTx) into Alerts. Thresholds + direction classification live here only."""
+from __future__ import annotations
+import time
+from typing import Optional
+from .formatter import fmt_num, short
+from .models import Alert, Transfer, UtxoTx
+
+class Rules:
+    def __init__(self, cfg, registry, btc_price):
+        """cfg: Config (read live, so edits apply on reload). btc_price: callable -> float|None."""
+        self.cfg, self.reg, self.btc_price = cfg, registry, btc_price
+    def t(self, k): return self.cfg["thresholds"][k]
+
+    def evaluate(self, obs) -> Optional[Alert]:
+        if getattr(obs, "baseline", False): return None
+        if isinstance(obs, Transfer): return self.transfer(obs)
+        if isinstance(obs, UtxoTx): return self.utxo(obs)
+        return None
+
+    # ---------------------------------------------------------------- account-style chains
+    def transfer(self, tr: Transfer) -> Optional[Alert]:
+        if not tr.usd or not tr.counterparties: return None
+        sent = tr.direction == "sent"
+        cps = tr.counterparties
+        best = max(cps, key=lambda c: c.amount)
+        for c in cps:
+            w = self.reg.watch_row(tr.chain, c.addr)
+            if w and w.entity == tr.entity and len(cps) == 1: return None      # internal move between same entity's wallets
+        exch = []
+        for c in cps:
+            n = self.reg.exchange_name(tr.chain, c.addr) or c.exchange_tag
+            if n: exch.append((n, c.amount))
+        amt_txt = f"{fmt_num(tr.amount)} {tr.symbol}"
+        def mk(kind, cp):
+            return Alert(tr.key, tr.ts, tr.chain, kind, tr.entity, cp, tr.usd, amt_txt, tr.tx,
+                         wallet=tr.wallet, symbol=tr.symbol, token=tr.token, amount=tr.amount)
+        if exch:
+            name = max(exch, key=lambda x: x[1])[0]
+            if tr.usd < self.t("exchange_flow_usd"): return None
+            return mk("deposit" if sent else "withdrawal", name)
+        if not self.t("include_other_large_transfers") or tr.usd < self.t("other_transfer_usd"): return None
+        if best.is_contract: return None            # DEX / router / bridge legs are not wallet-to-wallet transfers
+        w = self.reg.watch_row(tr.chain, best.addr)
+        if w and w.entity == tr.entity: return None
+        return mk("out" if sent else "in", w.entity if w else (best.label or short(best.addr)))
+
+    # ---------------------------------------------------------------- bitcoin
+    def utxo(self, tx: UtxoTx) -> Optional[Alert]:
+        price = self.btc_price()
+        if not price: return None
+        reg, ins, outs = self.reg, tx.ins, tx.outs
+        ex_btc = lambda a: reg.exchange_row("bitcoin", a)
+        key = f"btc:{tx.txid}"
+        ext = {a: v for a, v in outs.items() if a not in ins}            # outputs not returned to an input address (i.e. not change)
+        def exch_of(d):
+            tot = {}
+            for a, v in d.items():
+                r = ex_btc(a)
+                if r: tot[r["exchange"]] = tot.get(r["exchange"], 0) + v
+            return tot
+        def mk(kind, entity, cp, btc, extra="", wallet=""):
+            return Alert(key, tx.ts, "bitcoin", kind, entity, cp, btc * price, f"{fmt_num(btc)} BTC", tx.txid, extra,
+                         wallet=wallet, symbol="BTC", amount=btc)
+        is_watch = lambda a: reg.watch_row("bitcoin", a) is not None
+        mm_in = [a for a in ins if is_watch(a)]
+        mm_out = [a for a in outs if is_watch(a)]
+        ex_min, other_min, bmin = self.t("exchange_flow_usd"), self.t("other_transfer_usd"), self.t("binance_btc_move_usd")
+        incl = self.t("include_other_large_transfers")
+        if mm_in or mm_out:
+            wallet = (mm_in or mm_out)[0]; ent = reg.watch_row("bitcoin", wallet).entity
+            if mm_in:
+                ext2 = {a: v for a, v in ext.items() if not is_watch(a)}
+                ex_tot = exch_of(ext2)
+                if ex_tot:
+                    nm = max(ex_tot.items(), key=lambda x: x[1])[0]; btc = sum(ex_tot.values()) / 1e8
+                    if btc * price >= ex_min: return mk("deposit", ent, nm, btc, wallet=wallet)
+                non_ex = {a: v for a, v in ext2.items() if not ex_btc(a)}
+                other = sum(non_ex.values()) / 1e8
+                if incl and other * price >= other_min:
+                    return mk("out", ent, short(max(non_ex, key=lambda a: non_ex[a])), other, wallet=wallet)
+                return None
+            recv = sum(outs[a] for a in mm_out) / 1e8
+            ex_in = exch_of(ins)
+            if ex_in:
+                nm = max(ex_in.items(), key=lambda x: x[1])[0]
+                if recv * price >= ex_min: return mk("withdrawal", ent, nm, recv, wallet=wallet)
+                return None
+            if incl and recv * price >= other_min:
+                return mk("in", ent, short(max(ins, key=lambda a: ins[a])), recv, wallet=wallet)
+            return None
+        # ---- Binance standalone rules
+        isb = lambda a: (ex_btc(a) or {}).get("exchange") == "Binance"
+        b_in = [a for a in ins if isb(a)]
+        if b_in:
+            kinds_in = {ex_btc(a)["kind"] for a in b_in}
+            dest_bin = {a: v for a, v in ext.items() if isb(a)}
+            dest_ext = {a: v for a, v in ext.items() if not isb(a)}
+            kin = "cold" if "cold" in kinds_in else ("reserve" if "reserve" in kinds_in else "hot")
+            if dest_ext:
+                btc = sum(dest_ext.values()) / 1e8
+                if btc * price >= bmin:
+                    names = exch_of(dest_ext)
+                    dst = (max(names.items(), key=lambda x: x[1])[0] + " wallet") if names else "external address(es)"
+                    return mk("bmove", f"Binance {kin} wallet → {dst}", "", btc,
+                              "possible large withdrawal/OTC; not necessarily a sale" if not names else "")
+                return None
+            if dest_bin:
+                btc = sum(dest_bin.values()) / 1e8
+                kout = {ex_btc(a)["kind"] for a in dest_bin}
+                cold_involved = bool(kinds_in & {"cold", "reserve"}) or bool(kout & {"cold", "reserve"})
+                if btc * price < bmin: return None
+                if not cold_involved and not self.t("binance_btc_hot_internal_alerts"): return None      # hot<->hot churn suppressed
+                kd = "cold" if "cold" in kout else ("reserve" if "reserve" in kout else "hot")
+                return mk("bmove", f"Binance internal: {kin} → {kd}", "", btc, "internal reshuffle (not a trade)")
+            return None
+        dest_bin = {a: v for a, v in ext.items() if isb(a)}
+        if dest_bin and self.t("binance_btc_inflow_alerts"):
+            btc = sum(dest_bin.values()) / 1e8
+            if btc * price >= bmin:
+                src_ex = exch_of(ins)
+                src = max(src_ex.items(), key=lambda x: x[1])[0] if src_ex else "external address(es)"
+                return mk("bmove", f"{src} → Binance wallet", "", btc, "large inflow, possible sell (guess)")
+        return None

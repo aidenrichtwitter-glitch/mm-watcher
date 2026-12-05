@@ -1,0 +1,81 @@
+# Copy to config.yaml and edit. Everything is optional; these are the defaults (identical to the live v1 watcher).
+# Thresholds are ADJUSTABLE DEFAULTS chosen by us, not researched values. No secrets belong in this file.
+poll_interval_sec: 90
+heartbeat_minutes: 10
+
+thresholds:
+  exchange_flow_usd: 100000          # watched wallet <-> known exchange
+  other_transfer_usd: 1000000        # any other wallet-to-wallet transfer of a watched wallet
+  binance_btc_move_usd: 5000000      # Binance BTC cold/reserve moves, big withdrawals, big inflows
+  binance_btc_hot_internal_alerts: false   # keep Binance hot<->hot churn suppressed
+  binance_btc_inflow_alerts: false   # 'external -> Binance wallet' alerts; muted by default (they look like Binance's own deposit sweeps)
+  binance_btc_poll_min_balance_btc: 100    # Binance hot wallets below this PoR balance are not polled
+  include_other_large_transfers: true
+
+batching:
+  window_sec: 120                    # combine alerts within ~2 minutes
+  max_messages_per_hour: 12
+  max_lines_per_message: 8
+  stale_alert_max_age_min: 180
+
+chains:
+  ethereum:
+    enabled: true
+    provider: auto                   # auto = etherscan if ETHERSCAN_API_KEY is set, else blockscout
+    include_internal_txs: true
+    token_min_holders: 300           # Blockscout provider: ignore tokens with fewer holders (spam guard)
+  solana:
+    enabled: true
+    max_tx_per_wallet_cycle: 25      # busy bot wallets are sampled; raise this with a keyed RPC (Helius)
+  bitcoin:
+    enabled: true
+    mempool_url: https://mempool.space/api        # point at your own mempool/Esplora instance if you run one
+  base:     {enabled: false}         # see README "Adding chains": needs watchlist/exchange rows with chain=base
+  arbitrum: {enabled: false}
+  bsc:      {enabled: false}
+
+lists:
+  dir: ./lists
+  watchlist: watchlist.csv           # or .json
+  exchanges: [exchanges.csv, exchanges_deposit_addrs.csv]
+
+state:
+  dir: ./data
+
+sinks:                               # all sinks get every message; `required: true` sinks gate dedupe/retry
+  - type: telegram                   # needs env OPENGRID_TG_BOT_TOKEN + OPENGRID_TG_CHAT_ID; only calls sendMessage
+  # - type: webhook                  # needs env MMW_WEBHOOK_URL; POSTs JSON events (required: false by default)
+  # - type: stdout
+
+features:                            # message features, each switchable on its own (all on by default)
+  group_bursts: true                 # same entity+exchange+direction+chain in one batch -> one line, numbered tx links (tx¹ tx² ...)
+  chart_links: true                  # 📈 DexScreener (tokens) / TradingView (BTC, ETH, SOL, BNB); none for stablecoins
+  net_flow_line: true                # "1h net exchange flow" line appended when an entity alerts (from SQLite alert log)
+  size_context: true                 # "14x median (7d)" - needs >= history.min_samples prior transfers, else omitted
+  dormancy_context: true             # "first move in 10d"
+  followups: true                    # reply to the original Telegram message ~1h later with the % price change (sendMessage + reply_parameters)
+  daily_digest: true                 # one summary per day at digest.hour_utc
+
+history:                             # feeds size/dormancy context (every watched-wallet transfer >= min_usd, incl. the baseline page)
+  min_usd: 10000
+  window_days: 7
+  min_samples: 10
+  dormant_days: 7
+net_flow:
+  window_min: 60
+followups:                           # capped separately from alerts; stablecoin moves and small moves are skipped
+  delay_min: 60
+  min_usd: 1000000
+  max_per_hour: 4
+  kinds: [deposit, withdrawal]
+digest:
+  hour_utc: 0                        # 00:00 UTC = 6 PM CST (UTC-6). Fixed UTC time: it will read 7 PM during US daylight time.
+  top_entities: 8
+  top_flows: 3
+
+format:                              # template flags
+  entity_emoji: true                 # 🧊 Wintermute, 🦘 Jump Trading ... (map is editable: format.entity_emoji_map)
+  hashtags: true                     # #Wintermute - Telegram search / mute
+  max_tx_links: 10
+  size_min_multiple_to_show: 1.0     # raise (e.g. 2.0) to only show size context for bigger-than-usual moves
+  fire_multiple: 10                  # 🔥 marker at or above this multiple

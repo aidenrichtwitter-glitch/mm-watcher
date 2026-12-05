@@ -1,0 +1,25 @@
+# Install: sudo cp systemd/mm-watcher.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now mm-watcher
+[Unit]
+Description=OpenGrid market-maker move watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mmw
+WorkingDirectory=/opt/mm-watcher
+EnvironmentFile=/etc/mm-watcher.env
+Environment=MMW_CONFIG=/opt/mm-watcher/config.yaml MMW_STATE_DIR=/var/lib/mm-watcher MMW_LISTS_DIR=/opt/mm-watcher/lists
+ExecStart=/opt/mm-watcher/.venv/bin/python -m mmwatcher run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+TimeoutStopSec=120
+KillSignal=SIGTERM
+StateDirectory=mm-watcher
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
