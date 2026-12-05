@@ -222,5 +222,5 @@ def test_telegram_sink_only_sendmessage_with_reply_parameters(monkeypatch):
     assert calls[0][1]["reply_parameters"] == {"message_id": 99, "allow_sending_without_reply": True} and "reply_parameters" not in calls[1][1]
     src = "".join(p.read_text() for p in pathlib.Path(__file__).parent.parent.joinpath("mmwatcher").rglob("*.py"))
     from mmwatcher.sinks.telegram import ALLOWED_METHODS
-    assert set(ALLOWED_METHODS) == {"sendMessage", "editMessageText", "sendPhoto"}
-    for bad in ("getUpdates", "setWebhook", "deleteWebhook", "getChat", "pinChatMessage"): assert bad not in src.replace("Never getUpdates / setWebhook / deleteWebhook", "")
+    assert set(ALLOWED_METHODS) == {"sendMessage", "editMessageText", "editMessageCaption", "sendPhoto", "pinChatMessage"}
+    for bad in ("getUpdates", "setWebhook", "deleteWebhook", "getChat", "callback_data", "answerCallbackQuery"): assert bad not in src.replace("Never getUpdates / setWebhook / deleteWebhook", "")

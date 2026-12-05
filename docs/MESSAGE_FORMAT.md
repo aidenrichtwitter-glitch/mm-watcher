@@ -1,0 +1,69 @@
+# Message format (redesign, Dec 2026)
+
+Everything below is a feature flag under `features:` (see `config.example.yaml`). All are **on by default except `topics_routing`**. Switching `card_layout`
+off gives the previous one-line messages. Caps are unchanged: 120 messages/day, 12 alert messages/hour, 10 matched-flow edits/hour; the tiers
+(notify only for big/anomalous/matched, everything else silent) are unchanged.
+
+## Card (one per alert / burst)
+
+```
+🐋 $5.56M BTC → Binance · 🧊 Wintermute                      <- headline (bold): size badge, USD, token, direction, entity
+📥 DEPOSIT · Bitcoin · possible sell (guess) #Wintermute     <- tag line
+🟥🟥🟥⬜⬜ 5.2× wallet median (7d) · 💤 first move in 10d      <- heat bar (only if the wallet has history) + dormancy
+💵 BTC $91,240 (−0.8% 1h)                                    <- price at alert time
+▾ tap to expand: amounts, tx links, 📈 chart, 👛 wallet, net exchange flow, "labels are guesses" footer
+[🔎 Tx] [📈 Chart] [👛 Wallet]
+[⚡ Trade on OpenGrid]
+```
+
+| Piece | Rule |
+|---|---|
+| Size badge | 🐟 < $1M · 🐬 $1M–$5M · 🐋 ≥ $5M (`card.dolphin_usd`, `card.whale_usd`; display choices, not researched values) |
+| Direction | `→ Exchange` for deposits/outgoing, `← Exchange` for withdrawals/incoming, `SOLD/BOUGHT X on Venue` for DEX swaps |
+| Tags | 📥 DEPOSIT · 📤 WITHDRAWAL · 🔁 TRANSFER · 🟡 INTERNAL (Binance wallet reshuffles) · 🟣 SWAP · 📐 PERPS |
+| Heat bar | one 🟥 per doubling of the move vs the wallet's own 7-day median (1×→1 … 16×+→5 cells). Hidden when there is no history (`history.min_samples`) |
+| Price line | Binance klines (`data-api.binance.vision`, then `api.binance.com`), falling back to Coinbase candles; if none answer, the price implied by the alert itself (USD ÷ amount) without a 1h change; none for stablecoins. Never invented |
+| Matched-flow / 30-day-anomaly badges | stay visible on the collapsed card (they are the high-signal ones) |
+| Base-rate lines | **not shown** (`format.show_base_rate_badge: false`): no historical hit-rate percentage is printed anywhere |
+| Links | shortened (`tx`, `tx¹ tx²`, `📈`, `👛`) inside the expandable part |
+
+**Buttons** are URL buttons only (`inline_keyboard` with `url`). Never callback buttons: those create `callback_query` updates that the other bot sharing this token would
+have to consume. A batch gets buttons for its single biggest move. Wallet = explorer page of the market-maker address (Etherscan, Solscan, mempool.space, Basescan, Arbiscan, BscScan, Hypurrscan).
+
+**Batches**: header `Market maker moves (N)`, cards sorted by USD (biggest first), top `card.top_n` (5) shown, the rest folded into one
+`➕ +N smaller moves · $X total · largest $Y · tx¹ tx²…` line inside the expandable part, which also holds the net-flow lines and the footer.
+If the HTML would exceed Telegram's 4096 limit, fewer cards are shown.
+
+**Whale chart** (`mini_chart`): a 🐋 card whose asset has candles is sent with `sendPhoto`: ~6h of 5-minute closes (3h before, up to 3h after, clipped to now), the transfer
+marked, the card as the caption. Captions are limited to 1024 characters; a longer card (big batches, long badges) is sent as plain text without the chart. If `sendPhoto` fails for any reason the card is re-sent as text.
+Matched-flow upgrade edits use `editMessageCaption` for photo cards and always re-send the buttons.
+
+## Scoreboard (pinned)
+
+One message: each firm's 24h net exchange flow with a 5-cell bar (🟥 = net into exchanges, 🟩 = net out of exchanges, ⬜ = within 5% of balanced; bar length is relative to the biggest firm),
+quiet firms listed, per-firm deposits/withdrawals + the all-firm total inside the expandable part, and `🕒 Updated Dec 5, 11:35 AM CST`.
+
+* Created once (silent). Its message_id lives in state key `scoreboard`; pinned with `disable_notification`.
+* **Pinning needs the bot to be a group admin with "Pin messages".** If it is not, the scoreboard is still created and edited; the failure is logged
+  (`SCOREBOARD NOT PINNED`) and stored (`scoreboard.pin.err` in state), and pinning is retried every `scoreboard.pin_retry_hours` (6) so it starts working once the right is granted.
+* Edit pace: at most one edit per `scoreboard.min_interval_min` (20 min → ≤ 3/hour), only when the numbers changed, otherwise refreshed hourly so "Updated" stays honest.
+  Counted as kind `scoreboard_edit`: **separate** from `telegram.max_edits_per_hour` (matched-flow edits are never starved) and not part of the 120/day cap (only its one-time creation is).
+* Three failed edits in a row (e.g. the message was deleted) → a new scoreboard is created (and pinned).
+
+## Daily recap (8 AM CST)
+
+Top 5 moves of the last 24h, net exchange flow per firm, and (expandable) how each "possible sell / possible buy" guess looked in price since the alert (largest 6 priced, non-stablecoin flows).
+Worded neutrally with a reminder that price change is not proof of a trade or of cause. **No hit-rate or "played out X of Y" numbers**: none passed strict testing (`PREREG_track_record.md`).
+
+Schedule: with 5-minute one-shot runs the first run at or after 08:00 CST (fixed UTC−6; 9 AM during US daylight time) posts it and sets `recap:last` = that CST date, so it posts once per day. A run that comes late still posts it that day. The very first start only sets the flag (no stale recap).
+The 6 PM CST digest and the Sunday weekly report are unchanged.
+
+## Topics routing (off)
+
+`features.topics_routing: true` plus ids in `telegram.topics` (`BTC`, `ETH`, `Stables`, `Hyperliquid`, `Digest`) route messages by the asset of the biggest move
+(WBTC/cbBTC count as BTC, WETH/stETH as ETH; other tokens go to the general topic). Digest = digest, weekly, scoreboard, recap. Price follow-ups are replies and stay in the topic of the message they answer.
+Unset ids are ignored, so enabling it half-configured never fails. The group must have Topics switched on (Telegram then migrates it again: update `OPENGRID_TG_CHAT_ID`; the bot remembers the new id meanwhile).
+
+## Previewing locally
+
+`python -m mmwatcher demo --samples [--png-dir DIR]` prints a whale card, a batch, the scoreboard and the recap with made-up data through the stdout sink (no network, nothing posted) and can write a sample chart PNG.

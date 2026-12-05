@@ -52,6 +52,17 @@ DEFAULTS = {
         "weekly_report": True,    # weekly summary with a chart image (sendPhoto)
         "hyperliquid": True,      # positions of publicly attributed Hyperliquid accounts (lists/hyperliquid.csv)
         "aggregate_flows": True,  # sum sub-minimum transfers per (entity, counterparty, token, direction) over aggregate.window_min
+        # --- message redesign (Dec 2026, docs/MESSAGE_FORMAT.md); each switch is independent, all on by default except topics_routing
+        "card_layout": True,      # bold headline card: size badge, amount, token, direction, entity + DEPOSIT/WITHDRAWAL/TRANSFER/INTERNAL tag
+        "heat_bar": True,         # 5-cell 🟥/⬜ bar: size vs the wallet's own 7d median (only when that history exists)
+        "price_line": True,       # "BTC $91,240 (−0.8% 1h)" at alert time
+        "url_buttons": True,      # inline URL buttons: Tx / Chart / Wallet / Trade on OpenGrid (biggest move of a batch)
+        "expandable": True,       # tx lists, stats, net-flow and footer inside <blockquote expandable>
+        "sort_by_usd": True,      # biggest first; beyond card.top_n -> one "+N smaller moves" line inside the expandable part
+        "scoreboard": True,       # one pinned message with each firm's 24h net exchange flow, edited every ~20 min
+        "mini_chart": True,       # whale (>= card.whale_usd) cards: ~6h price chart with the transfer marked (sendPhoto)
+        "daily_recap": True,      # 8 AM CST: top moves, net flow per firm, how the guesses looked since
+        "topics_routing": False,  # forum topics per category (telegram.topics); OFF until the group has Topics + ids are set
     },
     "tiers": {                    # Telegram best practice: notify only for high-signal messages
         "notify_usd": 5_000_000,          # deposit/withdrawal/swap/transfer at or above this -> notification
@@ -61,11 +72,16 @@ DEFAULTS = {
     },
     "quiet_hours": {"enabled": False, "start": "22:00", "end": "07:00", "utc_offset_hours": -6},   # all messages silent in this window
     "telegram": {
+        "topics": {"BTC": None, "ETH": None, "Stables": None, "Hyperliquid": None, "Digest": None},   # category -> message_thread_id; used only if features.topics_routing and the id is set
         "threads": {},            # forum groups only: {alert: 12, swap: 34, followup: 12, digest: 56, weekly: 56, perp: 78} (message_thread_id)
         "max_messages_per_day": 120,      # all kinds together; per-hour caps live in batching/followups
         "max_edits_per_hour": 10,
         "min_gap_sec": 1.1,               # never more than ~1 msg/s per chat (Bot FAQ)
     },
+    "card": {"top_n": 5, "dolphin_usd": 1_000_000, "whale_usd": 5_000_000, "opengrid_url": "https://opengrid.us"},     # badge sizes: <1M 🐟, 1-5M 🐬, 5M+ 🐋
+    "scoreboard": {"window_hours": 24, "min_interval_min": 20, "refresh_unchanged_min": 60, "pin": True, "pin_retry_hours": 6, "max_resend": 1},
+    "recap": {"hour_cst": 8, "top_moves": 5, "max_calls": 6},
+    "market": {"timeout_sec": 8, "chart_hours": 6},
     "matched_flows": {"window_hours": 12, "min_ratio": 0.5, "edit_original": True},     # 12h / 50% are OUR defaults, not researched values
     "trade_flow": {"symbols": ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "LINK", "UNI", "AAVE", "AVAX", "ARB", "OP", "PEPE", "WIF", "ENA", "SUI", "TRX", "LTC"],
                    "aliases": {"WETH": "ETH", "WBTC": "BTC", "CBBTC": "BTC", "WSOL": "SOL", "STETH": "ETH"}},
@@ -84,7 +100,8 @@ DEFAULTS = {
     "followups": {"delay_min": 60, "min_usd": 1_000_000, "max_per_hour": 4, "kinds": ["deposit", "withdrawal"], "max_attempts": 3, "max_lines": 4},
     "digest": {"hour_utc": 0, "top_entities": 8, "top_flows": 3},      # 00:00 UTC = 6 PM CST (UTC-6)
     "stablecoins": ["USDC", "USDT", "DAI", "USDS", "FDUSD", "PYUSD", "RLUSD", "USD1", "USDE", "TUSD", "BUSD", "GUSD", "USDP", "LUSD", "FRAX", "USDD", "CRVUSD", "EURC"],
-    "format": {"entity_emoji": True, "hashtags": True, "max_tx_links": 10, "size_min_multiple_to_show": 1.0, "fire_multiple": 10,
+    "format": {"show_base_rate_badge": False,      # historical hit-rate lines stay OFF: none passed strict testing (docs/PREREG_track_record.md)
+               "entity_emoji": True, "hashtags": True, "max_tx_links": 10, "size_min_multiple_to_show": 1.0, "fire_multiple": 10,
                "entity_emoji_map": {"Wintermute": "🧊", "Jump Trading": "🦘", "DWF Labs": "🐋", "GSR": "📊", "Amber Group": "🟧", "Cumberland": "🏛", "B2C2": "🔁"}},
 }
 
@@ -125,5 +142,6 @@ def load(path=None) -> Config:
 def formatter_opts(cfg):
     """Flatten the config sections the Formatter needs."""
     o = dict(cfg["format"]); o.update(cfg["features"])
+    o["card"] = cfg["card"]; o["show_base_rate_badge"] = bool(cfg["format"].get("show_base_rate_badge", False))
     o["stablecoins"] = cfg["stablecoins"]; o["agg_max_links"] = cfg["aggregate"]["max_links"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
     return o

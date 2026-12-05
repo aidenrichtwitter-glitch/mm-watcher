@@ -8,6 +8,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="mmwatcher")
     ap.add_argument("cmd", choices=["run", "once", "oneshot", "health", "status", "demo"])
     ap.add_argument("--config"); ap.add_argument("--sink", help="override sinks, e.g. stdout or telegram,webhook")
+    ap.add_argument("--samples", action="store_true", help="demo: render the redesigned message types (card, batch, scoreboard, recap) with made-up data")
+    ap.add_argument("--png-dir", help="demo --samples: also write a sample mini chart PNG here")
     ap.add_argument("--cycles", type=int, default=1, help="once: number of polling cycles")
     ap.add_argument("--lookback-minutes", type=float, default=0, help="once (dry mode only): treat events newer than this as new even on the baseline cycle")
     ap.add_argument("--force-followups", action="store_true", help="once (stdout only): treat all scheduled price follow-ups as due now")
@@ -22,7 +24,8 @@ def main(argv=None):
     if a.cmd == "status":
         p = os.path.join(sdir, "health.json"); print(open(p).read() if os.path.exists(p) else "no health file"); return
     if a.cmd == "demo":
-        from .demo import run_demo; run_demo(); return
+        from .demo import run_demo, run_samples
+        (run_samples(a.png_dir) if a.samples else run_demo()); return
     setup_logging(sdir)
     sinks = a.sink.split(",") if a.sink else None
     if a.cmd == "oneshot":      # scheduler mode (GitHub Actions): real sinks from config, persistent state, one cycle, exit

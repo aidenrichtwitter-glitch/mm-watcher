@@ -48,6 +48,17 @@ sinks:                               # all sinks get every message; `required: t
   # - type: stdout
 
 features:                            # message features, each switchable on its own (all on by default)
+  # --- message redesign (docs/MESSAGE_FORMAT.md)
+  card_layout: true                  # bold headline card: 🐟/🐬/🐋 badge, amount, token, direction, entity + DEPOSIT/WITHDRAWAL/TRANSFER/INTERNAL tag
+  heat_bar: true                     # 🟥🟥🟥⬜⬜ size vs the wallet's own 7d median (only when that history exists)
+  price_line: true                   # "BTC $91,240 (−0.8% 1h)" (Binance/Coinbase candles, free)
+  url_buttons: true                  # inline URL buttons: Tx / Chart / Wallet / Trade on OpenGrid
+  expandable: true                   # details + net flow + footer inside <blockquote expandable>
+  sort_by_usd: true                  # biggest first; beyond card.top_n -> "+N smaller moves"
+  scoreboard: true                   # pinned live scoreboard (scoreboard: section)
+  mini_chart: true                   # ~6h price chart on 🐋 cards (matplotlib, sendPhoto)
+  daily_recap: true                  # 8 AM CST recap (recap: section)
+  topics_routing: false              # forum topics per category; set telegram.topics ids first
   group_bursts: true                 # same entity+exchange+direction+chain in one batch -> one line, numbered tx links (tx¹ tx² ...)
   chart_links: true                  # 📈 DexScreener (tokens) / TradingView (BTC, ETH, SOL, BNB); none for stablecoins
   net_flow_line: true                # "1h net exchange flow" line appended when an entity alerts (from SQLite alert log)
@@ -90,6 +101,7 @@ tiers:
   perp_notify_usd: 25000000
 quiet_hours: {enabled: false, start: "22:00", end: "07:00", utc_offset_hours: -6}   # all messages silent in this window
 telegram:
+  topics: {BTC: null, ETH: null, Stables: null, Hyperliquid: null, Digest: null}   # category -> message_thread_id; only used if features.topics_routing is true
   threads: {}                        # forum groups only, e.g. {alert: 12, swap: 34, perp: 34, followup: 12, digest: 56, weekly: 56}
   max_messages_per_day: 120
   max_edits_per_hour: 10
@@ -108,3 +120,8 @@ hyperliquid: {list: hyperliquid.csv, change_usd: 10000000, anchor_min: 60}
 # total and links. Sub-minimum transfers are still recorded for net flow, digests and history but never post alone.
 # window_min and min_part_usd are our defaults, not researched values.
 aggregate: {window_min: 30, min_part_usd: 25000, max_links: 6}
+
+# Message redesign settings (defaults shown). Badge sizes: < dolphin_usd 🐟, dolphin..whale 🐬, >= whale_usd 🐋 (display choices, not researched values)
+# card:        {top_n: 5, dolphin_usd: 1000000, whale_usd: 5000000, opengrid_url: "https://opengrid.us"}
+# scoreboard:  {window_hours: 24, min_interval_min: 20, refresh_unchanged_min: 60, pin: true, pin_retry_hours: 6}
+# recap:       {hour_cst: 8, top_moves: 5, max_calls: 6}

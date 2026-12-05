@@ -49,3 +49,9 @@ Researched 2026-12-05. The current Bot API version is 10.5 (Nov 22, 2026). Each 
   4. Update the `OPENGRID_TG_CHAT_ID` secret to the new `-100…` id. The watcher also detects the migration and keeps posting, but the secret should match.
   - Members can then mute or unmute each topic separately.
 - **Admin rights:** not needed. The bot only sends and edits its own messages.
+
+## Redesign additions (see MESSAGE_FORMAT.md)
+- Expandable blockquotes keep the group scannable: one collapsed card per alert, details one tap away.
+- Inline **URL** buttons only (no callback buttons, which would create updates for the bot that shares this token); no getUpdates / webhooks, ever.
+- Pinned scoreboard is *edited* (separate `scoreboard_edit` budget, ≤ 3/hour) instead of posting new messages; pin is silent; missing admin right degrades to "unpinned", never to an error loop.
+- Photos only for ≥ $5M cards and only when the caption fits 1024 characters; otherwise plain text.

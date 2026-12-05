@@ -29,6 +29,7 @@ mmwatcher/
   context.py       size-vs-median and dormancy context from SQLite history
   followups.py     ~1h price follow-up as a Telegram reply to the original alert
   digest.py        daily digest at 00:00 UTC (6 PM CST)
+  cards.py         card layout (headline, tags, heat bar, buttons, expandable) · scoreboard.py pinned board · recap.py 8 AM CST recap · marketdata.py + minichart.py price line / chart
   formatter.py     message templates (+ optional flags)                           (pure; unit-tested)
   sinks/           telegram (sendMessage only), webhook (JSON events for OpenGrid systems), stdout
   engine.py cli.py poll loop, heartbeat, health file, SIGTERM graceful stop, SIGHUP reload
@@ -92,6 +93,11 @@ sudo systemctl restart mm-watcher    # graceful (SIGTERM, up to 120 s)
 | `weekly_report` | Monday 00:00 UTC (Sunday 6 PM CST): chart image (`sendPhoto`) of per-entity daily net exchange flow + holdings w/w; first start waits a week |
 | `hyperliquid` | positions of **publicly attributed** Hyperliquid accounts in `lists/hyperliquid.csv` (each row cites its source; Wintermute, Cumberland, Jump, B2C2 as of Dec 2026, medium/low confidence); one public `clearinghouseState` call per account per run; per-coin notional change ≥ $10M vs a ≥ 1h-old anchor → one 📐 line per account |
 | `daily_digest` | one message per day at 00:00 UTC (= 6 PM CST): per-entity deposits/withdrawals/net, Binance BTC moves, largest flows, quiet entities. Not sent on the first start (waits for the next boundary). Fixed UTC time, so it reads 7 PM during US daylight time |
+| `card_layout` + `heat_bar`, `price_line`, `url_buttons`, `expandable`, `sort_by_usd` | the card redesign: headline with size badge, DEPOSIT/WITHDRAWAL/TRANSFER/INTERNAL tag, heat bar, price line, inline URL buttons, tap-to-expand details, biggest first. See `docs/MESSAGE_FORMAT.md` |
+| `scoreboard` | one pinned message with each firm's 24h net exchange flow, edited about every 20 min (needs the bot's **Pin messages** admin right to pin) |
+| `mini_chart` | 🐋 ($5M+) cards go out as a photo: ~6h price chart with the transfer marked, the card as caption |
+| `daily_recap` | 8 AM CST: top moves, net flow per firm, price since each "possible sell/buy" guess (neutral, not proof) |
+| `topics_routing` | **off by default**: route BTC / ETH / Stables / Hyperliquid / Digest to forum topics (`telegram.topics`) |
 `format.entity_emoji` / `format.hashtags` (also on) add 🧊/🦘… per firm and `#Wintermute`. `python -m mmwatcher once --sink stdout --force-followups --digest-now` previews follow-ups and the digest without waiting.
 
 ## Research jobs (separate daily workflow, never in the 5-minute run)

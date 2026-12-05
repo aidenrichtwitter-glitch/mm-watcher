@@ -109,6 +109,9 @@ class Message:
     topic: str = ""                     # thread key -> telegram.threads[topic] (forum groups only); default = kind
     photo: Optional[bytes] = None       # PNG for sendPhoto (weekly chart); html is then the caption
     edit_of: Optional[int] = None       # editMessageText target message_id (matched-flow upgrade)
+    buttons: Optional[List[List[dict]]] = None   # inline URL keyboard rows [[{"text":..,"url":..}]] (Telegram reply_markup)
+    category: str = ""                  # BTC | ETH | Stables | Hyperliquid | Digest | "" -> telegram.topics routing (only when features.topics_routing)
+    chart_req: Optional[dict] = None    # whale card: {symbol, ts, label} -> the batcher may attach a mini chart (photo)
 
 @dataclass
 class Delivery:

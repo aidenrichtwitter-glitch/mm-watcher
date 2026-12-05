@@ -36,18 +36,25 @@ class Http:
             try:
                 r = requests.request(method, url, params=params, json=body, headers=hdr, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
-                    last = f"HTTP {r.status_code}"; time.sleep(min(20, 2 ** (i + 1) + random.random())); continue
+                    last = f"HTTP {r.status_code}"
+                    if i < retries: time.sleep(min(20, 2 ** (i + 1) + random.random()))
+                    continue
                 if r.status_code != 200: raise Backoff(f"{src} HTTP {r.status_code}")
                 d = r.json()
                 if isinstance(d, dict) and "error" in d and method == "POST":      # JSON-RPC error
                     code = d["error"].get("code") if isinstance(d["error"], dict) else None
-                    if code in (-32005, 429): last = "rpc rate limit"; time.sleep(3 * 2 ** i); continue
+                    if code in (-32005, 429):
+                        last = "rpc rate limit"
+                        if i < retries: time.sleep(3 * 2 ** i)
+                        continue
                     raise Backoff(f"{src} rpc error {str(d['error'])[:120]}")
                 self._ok(src); return d
             except requests.RequestException as e:
-                last = type(e).__name__; time.sleep(2 + i * 2)
+                last = type(e).__name__
+                if i < retries: time.sleep(2 + i * 2)
             except ValueError:
-                last = "bad json"; time.sleep(2)
+                last = "bad json"
+                if i < retries: time.sleep(2)
         self._fail(src, bo_base)
         raise Backoff(f"{src}: {last}")
 

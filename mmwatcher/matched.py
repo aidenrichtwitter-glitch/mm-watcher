@@ -57,8 +57,13 @@ class Matcher:
             add = (f"\n🔗 <b>Update:</b> {_html.escape(label)} · matched by {_html.escape(a.amt)} {a.kind} "
                    f"({'from' if a.kind == 'withdrawal' else 'to'} {_html.escape(a.cp)}) <a href=\"{tx_link(a.chain, a.tx)}\">tx</a>")
             new = html + add
+            meta = self.state.message_meta(sink_name, mid); extra = {}
+            if meta.get("buttons"): extra["buttons"] = meta["buttons"]          # keep the URL buttons (an edit without reply_markup drops them)
+            if meta.get("photo"):
+                extra["photo"] = True
+                if len(new) > 1024: log.info("edit skipped (caption would exceed 1024 chars)"); continue
             for s in self.sinks:
-                if s.name == sink_name and s.edit(mid, new):
+                if s.name == sink_name and s.edit(mid, new, **extra):
                     self.state.message_update(sink_name, mid, new); self.state.add_post_time("edit"); done += 1
         self.todo = []
         return done

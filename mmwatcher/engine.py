@@ -12,6 +12,9 @@ from .tiers import tier_of
 from .tradeflow import TradeFlow
 from .weekly import Weekly
 from .digest import Digest
+from .marketdata import MarketData
+from .recap import Recap
+from .scoreboard import Scoreboard
 from .followups import FollowUps
 from .chains import build_chains
 from .chains.base import Context
@@ -62,11 +65,14 @@ class Engine:
         self.followups = FollowUps(self.cfg, self.state, self.pricing, self.formatter, self.sinks, self.tradeflow)
         self.digest = Digest(self.cfg, self.state, self.registry, self.formatter, self.sinks)
         self.weekly = Weekly(self.cfg, self.state, self.registry, self.formatter, self.sinks)
+        self.market = MarketData(self.http, self.cfg)
+        self.recap = Recap(self.cfg, self.state, self.registry, self.formatter, self.sinks, self.pricing, self.market)
+        self.scoreboard = Scoreboard(self.cfg, self.state, self.registry, self.formatter, self.sinks)
         self.matcher = Matcher(self.cfg, self.state, self.sinks)
         self.aggregator = Aggregator(self.cfg, self.state)
         self.holdings = Holdings(self.cfg, self.state, self.registry, self.http, self.pricing)
         self.hl = Hyperliquid(self.cfg, self.state, self.http)
-        self.batcher = Batcher(self.cfg, self.state, self.formatter, self.sinks, on_posted=self.followups.schedule)
+        self.batcher = Batcher(self.cfg, self.state, self.formatter, self.sinks, on_posted=self.followups.schedule, market=self.market)
         self.stop = False; self.reload_flag = False; self.oneshot_mode = False
         self.cycles = 0; self.last_cycle_ts = 0.0; self.last_cycle_sec = 0.0; self.last_hb = time.time()
         self.health_path = os.path.join(sdir, "health.json")
@@ -126,10 +132,12 @@ class Engine:
         self.state.log_alert(a)
         return a
 
-    def housekeeping(self):
+    def housekeeping(self, first_ever: bool = False):
         """Lower-priority extras that run after alerts went out: message edits, holdings rotation, weekly report."""
-        for name, fn in (("edits", self.matcher.apply_edits), ("holdings", self.holdings.run), ("weekly", self.weekly.maybe_send)):
+        for name, fn in (("edits", self.matcher.apply_edits), ("scoreboard", self.scoreboard.maybe_update), ("recap", self.recap.maybe_send),
+                         ("holdings", self.holdings.run), ("weekly", self.weekly.maybe_send)):
             if self.ctx.stopping and name == "holdings": continue
+            if first_ever and name == "scoreboard": continue            # silent baseline run: nothing is posted yet
             try: fn()
             except Exception: log.exception("%s failed", name)
 
@@ -176,7 +184,7 @@ class Engine:
             # One run = one poll, so everything this cycle found is already in the queue: waiting out the batch window would only
             # delay it (and could push it to the next run). settle=True flushes it now as one batch (caps still apply).
             sent["alerts"] += self.batcher.flush(force=bool(settle and not first_ever))
-            self.housekeeping()
+            self.housekeeping(first_ever)
             sent["digest"] = bool(self.digest.maybe_send())
         finally:
             timer.cancel()

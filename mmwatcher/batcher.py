@@ -6,6 +6,7 @@ from typing import Callable, List, Optional
 from .formatter import Formatter
 from .models import Alert, Delivery, Message
 from .state import State
+from . import minichart
 from .tiers import batch_silent, tier_of
 
 log = logging.getLogger("mmw.batcher")
@@ -26,8 +27,8 @@ def deliver(sinks, msg: Message):
     return ok, ids
 
 class Batcher:
-    def __init__(self, cfg, state: State, formatter: Formatter, sinks: list, on_posted: Optional[Callable] = None):
-        self.cfg, self.state, self.fmt, self.sinks, self.on_posted = cfg, state, formatter, sinks, on_posted
+    def __init__(self, cfg, state: State, formatter: Formatter, sinks: list, on_posted: Optional[Callable] = None, market=None):
+        self.cfg, self.state, self.fmt, self.sinks, self.on_posted, self.market = cfg, state, formatter, sinks, on_posted, market
     def b(self, k): return self.cfg["batching"][k]
 
     def queue(self, alerts: List[Alert]):
@@ -46,6 +47,24 @@ class Batcher:
         if not self.fmt.on("net_flow_line"): return None
         now = time.time(); since = now - self.cfg["net_flow"]["window_min"] * 60
         return {e: self.state.flow_sums(e, since, now + 60) for e in {a.entity for a in batch if a.kind != "bmove"}}
+
+    def market_ctx(self, batch: List[Alert]):
+        """Price at alert time + 1h change for the assets of the biggest cards (free candle sources; {} when unavailable)."""
+        if not self.market or not self.fmt.on("card_layout") or not (self.fmt.on("price_line") or self.fmt.on("mini_chart")): return None
+        top_n = int((self.cfg.get("card") or {}).get("top_n", 5)); pairs = []; seen = set()
+        for a in sorted(batch, key=lambda a: -a.usd):
+            if not a.symbol or a.kind == "perp" or a.symbol.upper() in seen: continue
+            seen.add(a.symbol.upper()); pairs.append((a.symbol, a.ts))
+            if len(pairs) >= top_n: break
+        try: return self.market.context(pairs)
+        except Exception: log.exception("market context failed"); return None
+
+    def attach_chart(self, msg: Message):
+        """Whale card: render the mini chart and send the card as its caption (only if it fits 1024 chars; otherwise the card stays text)."""
+        if not (msg.chart_req and self.market and self.fmt.on("mini_chart")): return
+        if len(msg.html) > 1024: log.info("whale card too long for a caption (%d chars): text only", len(msg.html)); return
+        png = minichart.make(self.market, msg.chart_req)
+        if png: msg.photo = png
 
     def flush(self, force: bool = False) -> int:
         """Send due batches; returns number of messages sent."""
@@ -66,12 +85,16 @@ class Batcher:
             # notify-tier alerts first, then oldest first
             batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, a.ts))[: self.b("max_lines_per_message")]
             batch.sort(key=lambda a: a.ts)
-            msg = self.fmt.message(batch, self.netflows(batch))
+            msg = self.fmt.message(batch, self.netflows(batch), self.market_ctx(batch))
             msg.silent = batch_silent(batch, self.cfg, now)
+            self.attach_chart(msg)
             ok, ids = deliver(self.sinks, msg)
             if not ok: break
             keys = [a.key for a in batch]
-            for sink_name, mid in ids: self.state.message_add(sink_name, mid, "alert", msg.html, keys)
+            for sink_name, mid in ids:
+                snk = next((x for x in self.sinks if x.name == sink_name), None)
+                photo = bool(msg.photo) and bool(getattr(snk, "last_photo", True))
+                self.state.message_add(sink_name, mid, "alert", msg.html, keys, meta=({"buttons": msg.buttons, "photo": photo} if (msg.buttons or photo) else None))
             self.state.mark_posted(keys); self.state.pending_remove(keys); self.state.add_post_time("alert"); sent += 1
             log.info("POSTED message with %d alerts (%d still pending)", len(batch), len(pend) - len(batch))
             if self.on_posted and ids:

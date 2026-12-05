@@ -1,0 +1,101 @@
+"""Daily recap at 8 AM CST (feature `daily_recap`): top moves, net exchange flow per firm, and how the last 24h of 'possible sell / possible buy'
+guesses looked in price since. Works with 5-minute one-shot runs: the first run at or after recap.hour_cst (CST = UTC-6) posts it and sets the state
+flag `recap:last` = that CST date, so it posts once per day (a run that comes late, e.g. after a dropped cron, still posts it that day).
+First start never posts a stale recap: the flag is set and the first one goes out at the next 08:00 CST.
+The 'since' part is deliberately neutral: price change since the alert, a reminder that it is not proof, NO hit-rate percentages (none passed strict testing)."""
+from __future__ import annotations
+import datetime, html as _html, logging, time
+from .batcher import daily_cap_ok, deliver
+from .cards import Group, esc_attr, to_plain
+from .formatter import CHAIN_NAME, fmt_num, fmt_price, fmt_signed_usd, tx_link
+from .marketdata import base_symbol
+from .models import Message
+from .scoreboard import cst_stamp, flow_bar
+
+log = logging.getLogger("mmw.recap")
+CST = datetime.timezone(datetime.timedelta(hours=-6))
+NOTE = ("Price change since an alert is context only: it is not proof that the flow was a trade or that it moved the price. "
+        "Direction labels are guesses from on-chain flow.")
+
+class Recap:
+    def __init__(self, cfg, state, registry, formatter, sinks, pricing=None, market=None):
+        self.cfg, self.state, self.reg, self.fmt, self.sinks, self.pricing, self.market = cfg, state, registry, formatter, sinks, pricing, market
+    def enabled(self): return bool(self.cfg["features"].get("daily_recap"))
+    @property
+    def c(self): return self.cfg["recap"]
+
+    # ------------------------------------------------------------------ data
+    def price_now(self, a):
+        p = None
+        if self.pricing:
+            try: p = self.pricing.unit_price_now(a.chain, a.symbol, a.token)
+            except Exception: p = None
+        if not p and self.market:
+            try:
+                ctx = self.market.price_ctx(base_symbol(a.symbol), time.time()); p = ctx["price"] if ctx else None
+            except Exception: p = None
+        return p
+
+    def calls(self, alerts, now):
+        stables = {s.upper() for s in self.cfg.get("stablecoins", [])}
+        cands = [a for a in alerts if a.kind in ("deposit", "withdrawal") and a.tier in ("notify", "silent", "") and a.amount > 0
+                 and a.symbol and a.symbol.upper() not in stables and not a.parts]
+        out = []
+        for a in sorted(cands, key=lambda a: -a.usd)[: int(self.c["max_calls"])]:
+            p1 = self.price_now(a)
+            out.append((a, a.usd / a.amount, p1))
+        return out
+
+    def build(self, now: float) -> Message:
+        f = self.fmt; since = now - 86400
+        alerts = self.state.alerts_between(since, now)
+        moves = sorted([a for a in alerts if a.kind in ("deposit", "withdrawal", "out", "in", "swap") and a.tier != "sub"], key=lambda a: -a.usd)[: int(self.c["top_moves"])]
+        d = datetime.datetime.fromtimestamp(now, CST); label = f"24h to {cst_stamp(now)}"
+        vis = [f"🌅 <b>MM daily recap · {_html.escape(label)}</b>"]
+        vis.append("<b>Top moves</b>")
+        if not moves: vis.append("No market-maker moves above the thresholds in the last 24h.")
+        for i, a in enumerate(moves, 1):
+            vis.append(f'{i}. {Group(f, [a]).headline()} <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
+        emo = f.o.get("entity_emoji_map") or {}
+        flows = {}
+        for ent in sorted({w.entity for w in self.reg.watch}):
+            dep, wd = self.state.flow_sums(ent, since, now)
+            if dep + wd > 0: flows[ent] = (dep, wd)
+        rows = sorted(flows.items(), key=lambda kv: -abs(kv[1][0] - kv[1][1])); maxabs = max([abs(v[0] - v[1]) for _, v in rows] or [0])
+        vis.append("<b>Net exchange flow by firm</b> (🟥 into · 🟩 out of exchanges)")
+        for ent, (dep, wd) in rows:
+            em = (emo.get(ent) if f.on("entity_emoji") else "") or "•"
+            vis.append(f"{em} {_html.escape(ent)}  {flow_bar(dep - wd, dep + wd, maxabs)}  <b>{fmt_signed_usd(dep - wd)}</b> (deposits ${fmt_num(dep)} · withdrawals ${fmt_num(wd)})")
+        if not rows: vis.append("No exchange flows above the thresholds.")
+        det = ['<b>How the "possible sell / possible buy" guesses looked since</b>']
+        calls = self.calls(alerts, now)
+        if not calls: det.append("No priced non-stablecoin deposits or withdrawals in the window.")
+        for a, p0, p1 in calls:
+            word = "possible sell" if a.kind == "deposit" else "possible buy"
+            if p1:
+                pct = (p1 / p0 - 1) * 100
+                mv = "flat" if abs(pct) < 0.05 else f"{'▲' if pct > 0 else '▼'}{abs(pct):.1f}%"
+                px = f"{a.symbol} {fmt_price(p0)} → {fmt_price(p1)} ({mv})"
+            else: px = f"{a.symbol} price since: n/a"
+            em = (emo.get(a.entity) if f.on("entity_emoji") else "") or ""
+            hhmm = datetime.datetime.fromtimestamp(a.ts, CST).strftime("%H:%M")
+            det.append(f'{"📥" if a.kind == "deposit" else "📤"} {em + " " if em else ""}{_html.escape(a.entity)} {a.kind} ${fmt_num(a.usd)} {_html.escape(a.symbol)} '
+                       f'{"→" if a.kind == "deposit" else "←"} {_html.escape(a.cp)} ({word}, {hhmm} CST) · {_html.escape(px)} <a href="{esc_attr(tx_link(a.chain, a.tx))}">tx</a>')
+        det.append(f"<i>{_html.escape(NOTE)}</i>")
+        body = "\n".join(vis); inner = "\n".join(det)
+        html = body + ("\n<blockquote expandable>" + inner + "</blockquote>" if f.on("expandable") else "\n\n" + inner)
+        return Message(html=html, plain=to_plain(html), alerts=[], kind="recap", silent=True, category="Digest")
+
+    # ------------------------------------------------------------------ schedule
+    def maybe_send(self, now=None) -> bool:
+        if not self.enabled(): return False
+        now = now or time.time(); cst = datetime.datetime.fromtimestamp(now, CST); today = cst.date().isoformat()
+        last = self.state.get("recap:last"); due = cst.hour >= int(self.c["hour_cst"])
+        if last is None:                                           # first start: never post a stale recap
+            self.state.set("recap:last", today if due else (cst.date() - datetime.timedelta(days=1)).isoformat()); return False
+        if not due or last == today: return False
+        if not daily_cap_ok(self.state, self.cfg): log.warning("daily cap reached: recap held for the next run"); return False
+        ok, _ = deliver(self.sinks, self.build(now))
+        if ok:
+            self.state.set("recap:last", today); self.state.add_post_time("recap"); log.info("RECAP sent"); return True
+        return False

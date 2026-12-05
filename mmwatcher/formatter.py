@@ -31,7 +31,8 @@ def fmt_usd(x: float) -> str: return "$" + fmt_num(x)
 def fmt_price(p: float) -> str:
     if p >= 1000: return f"${p:,.0f}"
     if p >= 1: return f"${p:,.2f}"
-    return f"${p:.4g}"
+    if p >= 0.01: return f"${p:.4g}"
+    return "$" + (f"{p:.8f}".rstrip("0") if p >= 1e-8 else f"{p:.2e}")       # tiny prices: 0.000003 instead of 3e-06
 def fmt_signed_usd(x: float) -> str: return ("+" if x >= 0 else "−") + "$" + fmt_num(abs(x))
 def short(a: str) -> str: return a if len(a) <= 14 else a[:6] + "…" + a[-4:]
 def tx_link(chain: str, h: str) -> str: return TX_URL[chain].format(h)
@@ -72,6 +73,7 @@ class Formatter:
         if self.on("dormancy_context") and a.dormant_days:
             out += f" · 💤 first move in {int(a.dormant_days)}d"
         for b in a.badges or []:                    # matched flow / anomaly / base rate (each feature-flagged where it is computed)
+            if b.startswith("base:") and self.o.get("show_base_rate_badge") is False: continue     # historical hit-rate lines are off by default
             out += " · " + b.split(":", 1)[1]
         return out
 
@@ -162,7 +164,10 @@ class Formatter:
         return _html.escape(s) if html else s
 
     # ---------------------------------------------------------------- whole message
-    def message(self, alerts: List[Alert], netflows: Optional[Dict[str, Tuple[float, float]]] = None) -> Message:
+    def message(self, alerts: List[Alert], netflows: Optional[Dict[str, Tuple[float, float]]] = None, market: Optional[Dict[str, dict]] = None) -> Message:
+        if self.on("card_layout"):
+            from .cards import card_message
+            return card_message(self, alerts, netflows, market)
         gs = self.groups(alerts)
         head = "" if len(alerts) == 1 else f"<b>Market maker moves ({len(alerts)})</b>\n"
         lines_h = [self.group_line(g, True) for g in gs]; lines_p = [self.group_line(g, False) for g in gs]
@@ -177,7 +182,8 @@ class Formatter:
         foot = ("\n" + GUESS_FOOTER) if any(a.kind in ("deposit", "withdrawal") for a in alerts) else ""
         html = head + "\n".join(lines_h + nf_h) + foot
         plain = (f"Market maker moves ({len(alerts)})\n" if len(alerts) > 1 else "") + "\n".join(lines_p + nf_p)
-        return Message(html=html, plain=plain, alerts=alerts)
+        from .cards import category_of
+        return Message(html=html, plain=plain, alerts=alerts, category=category_of(self, max(alerts, key=lambda a: a.usd)))
 
     # ---------------------------------------------------------------- follow-up reply + daily digest templates
     def followup(self, entries: List[dict], delay_min: int, reply_to: Optional[int]) -> Message:
@@ -229,7 +235,7 @@ class Formatter:
                 h.append(self.line(a, True)); p.append(self.line(a, False))
         if st["quiet"]:
             s = "Quiet (no alerts): " + ", ".join(st["quiet"]); h.append(_html.escape(s)); p.append(s)
-        return Message(html="\n".join(h), plain="\n".join(p), alerts=[], kind="digest", silent=True)
+        return Message(html="\n".join(h), plain="\n".join(p), alerts=[], kind="digest", silent=True, category="Digest")
 
     def weekly(self, st: dict, png: Optional[bytes]) -> Message:
         """st: label, rows[{entity, net7, dep7, wd7, hold, hold_chg}], largest[Alert], swaps, note. Caption <= 1024 chars (sendPhoto)."""
@@ -245,4 +251,4 @@ class Formatter:
         plain = "\n".join(p)
         while len(plain) > 1000 and len(p) > 3: p.pop(-3); plain = "\n".join(p)
         html = _html.escape(plain).replace(p[0], f"<b>{_html.escape(p[0])}</b>", 1)
-        return Message(html=html, plain=plain, alerts=[], kind="weekly", photo=png)
+        return Message(html=html, plain=plain, alerts=[], kind="weekly", photo=png, category="Digest")

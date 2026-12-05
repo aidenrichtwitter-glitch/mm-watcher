@@ -25,6 +25,8 @@ class State:
         CREATE TABLE IF NOT EXISTS holdings_daily(day TEXT, entity TEXT, usd REAL, PRIMARY KEY(day, entity));
         CREATE TABLE IF NOT EXISTS followups(key TEXT PRIMARY KEY, due_ts REAL, message_id INTEGER, sink TEXT, json TEXT, attempts INTEGER DEFAULT 0, done INTEGER DEFAULT 0);
         """)
+        try: self.db.execute("ALTER TABLE messages ADD COLUMN meta TEXT")      # older state.db files (state branch) lack it
+        except sqlite3.OperationalError: pass
         self.db.commit()
     # --- kv / cursors
     def get(self, k, default=None):
@@ -62,7 +64,7 @@ class State:
     def post_times(self, window=3600, kind="alert") -> List[float]:
         self.db.execute("DELETE FROM post_times WHERE ts<?", (time.time() - max(window, 86400),))
         return [r[0] for r in self.db.execute("SELECT ts FROM post_times WHERE kind=? AND ts>=?", (kind, time.time() - window))]
-    def post_count(self, window=86400, exclude=("edit",)) -> int:
+    def post_count(self, window=86400, exclude=("edit", "scoreboard_edit")) -> int:
         q = "SELECT COUNT(*) FROM post_times WHERE ts>=?" + "".join(" AND kind!=?" for _ in exclude)
         return self.db.execute(q, (time.time() - window, *exclude)).fetchone()[0]
     def add_post_time(self, kind="alert"):
@@ -99,12 +101,17 @@ class State:
     def followup_attempts(self, key) -> int:
         r = self.db.execute("SELECT attempts FROM followups WHERE key=?", (key,)).fetchone(); return r[0] if r else 0
     # --- posted messages (for editMessageText upgrades)
-    def message_add(self, sink, message_id, kind, html, keys):
-        self.db.execute("INSERT OR REPLACE INTO messages(message_id,sink,kind,ts,html,keys) VALUES(?,?,?,?,?,?)", (message_id, sink, kind, time.time(), html, json.dumps(list(keys))))
+    def message_add(self, sink, message_id, kind, html, keys, meta=None):
+        self.db.execute("INSERT OR REPLACE INTO messages(message_id,sink,kind,ts,html,keys,meta) VALUES(?,?,?,?,?,?,?)",
+                        (message_id, sink, kind, time.time(), html, json.dumps(list(keys)), json.dumps(meta) if meta else None))
         self.db.executemany("INSERT OR REPLACE INTO alert_msg VALUES(?,?,?)", [(k, sink, message_id) for k in keys]); self.db.commit()
     def message_for_alert(self, key) -> Optional[Tuple[str, int, str, int]]:
         r = self.db.execute("SELECT m.sink, m.message_id, m.html, m.edits FROM alert_msg a JOIN messages m ON m.sink=a.sink AND m.message_id=a.message_id WHERE a.key=?", (key,)).fetchone()
         return tuple(r) if r else None
+    def message_meta(self, sink, message_id) -> dict:
+        """{'buttons': [[...]], 'photo': bool} stored with a posted card, so an edit can keep the keyboard / use editMessageCaption."""
+        r = self.db.execute("SELECT meta FROM messages WHERE sink=? AND message_id=?", (sink, message_id)).fetchone()
+        return json.loads(r[0]) if r and r[0] else {}
     def message_update(self, sink, message_id, html):
         self.db.execute("UPDATE messages SET html=?, edits=edits+1 WHERE sink=? AND message_id=?", (html, sink, message_id)); self.db.commit()
     def alerts_where(self, sql, args=()) -> List[Alert]:
