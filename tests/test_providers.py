@@ -53,7 +53,11 @@ def test_solana_transfer_to_exchange_detected(cfg):
 def test_solana_swap_is_not_a_transfer(cfg):
     tx = sol_tx([tb(SOL_WM, 5_000_000)], [tb(SOL_WM, 1_000_000), tb(SOL_WM, 2_000_000, 0, "OTHER")])
     tx["meta"]["preTokenBalances"].append(tb(SOL_WM, 0, 0, "OTHER"))
-    assert analyze_tx("sig2", tx, W, FakePricing(), cfg) == []
+    cfg["features"]["dex_swaps"] = False
+    assert analyze_tx("sig2", tx, W, FakePricing(), cfg) == []                   # flag off: swaps are ignored (old behaviour)
+    cfg["features"]["dex_swaps"] = True
+    (sw,) = analyze_tx("sig2", tx, W, FakePricing(), cfg)                         # flag on: one definite swap, never a transfer
+    assert (sw.sold_symbol, sw.sold_amount, sw.bought_token, sw.bought_amount, sw.usd) == ("USDC", 4_000_000, "OTHER", 2_000_000, 4_000_000)
 def test_solana_failed_tx_ignored(cfg):
     tx = sol_tx([tb(SOL_WM, 5_000_000)], [tb(SOL_WM, 1_000_000)]); tx["meta"]["err"] = {"x": 1}
     assert analyze_tx("sig3", tx, W, FakePricing(), cfg) == []

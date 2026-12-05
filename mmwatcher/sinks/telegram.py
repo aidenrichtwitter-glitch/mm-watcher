@@ -1,34 +1,89 @@
-"""Telegram sink. Calls ONLY the sendMessage endpoint. Never getUpdates / setWebhook / deleteWebhook
-(another bot process may own the update stream). Token and chat id come from the environment."""
-import logging, os, time
+"""Telegram sink. Uses ONLY these Bot API methods: sendMessage, editMessageText, sendPhoto.
+Never getUpdates / setWebhook / deleteWebhook (another bot process owns the update stream). Token and chat id come from the environment.
+
+Best practices applied (docs/BOT_PRACTICES.md): disable_notification for low-priority messages, link previews off,
+message_thread_id per message type for forum groups, >= ~1 s between messages to the chat, 429 retry_after respected
+(short waits are retried once; long waits leave the message queued for the next run), group->supergroup migration
+handled via migrate_to_chat_id (the new id is remembered in state; update the secret too)."""
+import json, logging, os, time
 import requests
 from ..models import Delivery
 from .base import Sink
 
 log = logging.getLogger("mmw.telegram")
+ALLOWED_METHODS = ("sendMessage", "editMessageText", "sendPhoto")
 
 class TelegramSink(Sink):
     name = "telegram"
-    def __init__(self, required=True, token_env="OPENGRID_TG_BOT_TOKEN", chat_env="OPENGRID_TG_CHAT_ID", **_):
+    _last_send = 0.0
+    def __init__(self, required=True, token_env="OPENGRID_TG_BOT_TOKEN", chat_env="OPENGRID_TG_CHAT_ID", threads=None, min_gap_sec=1.1, **_):
         self.required = required
         self.token = os.environ.get(token_env, ""); self.chat_id = os.environ.get(chat_env, "")
         if not self.token or not self.chat_id:
             raise RuntimeError(f"telegram sink needs env {token_env} and {chat_env}")
-    def send(self, msg) -> Delivery:
-        url = f"https://api.telegram.org/bot{self.token}/sendMessage"          # the ONLY Telegram method used
-        body = {"chat_id": self.chat_id, "text": msg.html, "parse_mode": "HTML", "disable_web_page_preview": True}
-        if msg.reply_to:                                                         # price follow-ups reply to the original alert
-            body["reply_parameters"] = {"message_id": msg.reply_to, "allow_sending_without_reply": True}
+        self.threads = threads or {}; self.min_gap = min_gap_sec
+        self.on_migrate = None                  # engine hook: persist a migrated chat id
+
+    def _url(self, method):
+        assert method in ALLOWED_METHODS
+        return f"https://api.telegram.org/bot{self.token}/{method}"
+
+    def _thread(self, msg):
+        t = self.threads.get(msg.topic or msg.kind) or self.threads.get("default")
+        return int(t) if t else None
+
+    def _call(self, method, body=None, files=None, data=None, _retry=True):
+        gap = self.min_gap - (time.time() - TelegramSink._last_send)
+        if gap > 0: time.sleep(gap)
         try:
-            r = requests.post(url, json=body, timeout=20)
+            if files: r = requests.post(self._url(method), data=data, files=files, timeout=40)
+            else: r = requests.post(self._url(method), json=body, timeout=20)
         except requests.RequestException as e:
-            log.error("telegram error: %s", type(e).__name__); return Delivery(False)
-        if r.status_code == 200:
-            try: return Delivery(True, int(r.json()["result"]["message_id"]))
-            except Exception: return Delivery(True, None)
+            log.error("telegram %s error: %s", method, type(e).__name__); return None, None
+        finally:
+            TelegramSink._last_send = time.time()
+        try: j = r.json()
+        except ValueError: j = {}
+        if r.status_code == 200 and j.get("ok"): return True, j.get("result")
+        params = j.get("parameters") or {}
         if r.status_code == 429:
-            ra = 10
-            try: ra = int(r.json().get("parameters", {}).get("retry_after", 10))
-            except Exception: pass
-            log.warning("telegram 429, retry_after %ss", ra); time.sleep(min(ra, 60)); return Delivery(False)
-        log.error("telegram HTTP %s: %s", r.status_code, r.text[:200].replace(self.token, "***")); return Delivery(False)
+            ra = int(params.get("retry_after", 10))
+            log.warning("telegram 429 on %s, retry_after %ss", method, ra)
+            if ra <= 10 and _retry:
+                time.sleep(ra + 0.5); return self._call(method, body, files, data, _retry=False)
+            return None, None                        # leave it queued; the next run retries
+        if params.get("migrate_to_chat_id") and _retry:  # group was upgraded to a supergroup (e.g. Topics enabled)
+            new = str(params["migrate_to_chat_id"])
+            log.error("TELEGRAM GROUP MIGRATED to a supergroup: chat %s -> %s. Using the new id for the rest of this run (and later runs while the secret still has the old id). Update the OPENGRID_TG_CHAT_ID secret.", self.chat_id, new)
+            self.chat_id = new
+            if self.on_migrate:
+                try: self.on_migrate(new)
+                except Exception: pass
+            if body is not None: body = {**body, "chat_id": new}
+            if data is not None: data = {**data, "chat_id": new}
+            return self._call(method, body, files, data, _retry=False)
+        desc = str(j.get("description", ""))[:200].replace(self.token, "***")
+        if method == "editMessageText" and "not modified" in desc: return True, None
+        log.error("telegram %s HTTP %s: %s", method, r.status_code, desc); return False, None
+
+    def send(self, msg) -> Delivery:
+        th = self._thread(msg)
+        if msg.photo:
+            data = {"chat_id": self.chat_id, "caption": msg.html[:1024], "parse_mode": "HTML", "disable_notification": json.dumps(bool(msg.silent))}
+            if th: data["message_thread_id"] = th
+            ok, res = self._call("sendPhoto", data=data, files={"photo": ("chart.png", msg.photo, "image/png")})
+        else:
+            body = {"chat_id": self.chat_id, "text": msg.html, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}
+            if msg.silent: body["disable_notification"] = True
+            if th: body["message_thread_id"] = th
+            if msg.reply_to: body["reply_parameters"] = {"message_id": msg.reply_to, "allow_sending_without_reply": True}
+            ok, res = self._call("sendMessage", body)
+        if ok:
+            try: return Delivery(True, int(res["message_id"]))
+            except Exception: return Delivery(True, None)
+        return Delivery(False)
+
+    def edit(self, message_id: int, html: str) -> bool:
+        ok, _ = self._call("editMessageText", {"chat_id": self.chat_id, "message_id": message_id, "text": html, "parse_mode": "HTML",
+                                               "link_preview_options": {"is_disabled": True}})
+        return bool(ok)

@@ -13,7 +13,7 @@ class Rec(Sink):
         return self.ok
 
 def al(i, ts=None, **kw):
-    d = dict(key=f"k{i}", ts=ts or time.time(), chain="ethereum", kind="deposit", entity="Wintermute", cp="Binance", usd=2e5, amt="1 ETH", tx=f"0x{i}")
+    d = dict(key=f"k{i}", ts=ts or time.time(), chain="ethereum", kind="deposit", entity="Wintermute", cp="Binance", usd=3e5, amt="1 ETH", tx=f"0x{i}")
     d.update(kw); return Alert(**d)
 
 def mk(cfg, ok=True):

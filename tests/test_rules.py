@@ -97,4 +97,5 @@ def test_baseline_observations_never_alert(rules):
     assert rules.evaluate(tr) is None
 def test_new_defaults(cfg):
     assert cfg["thresholds"]["binance_btc_inflow_alerts"] is False
-    assert all(cfg["features"].values()) and set(cfg["features"]) == {"group_bursts", "chart_links", "net_flow_line", "size_context", "dormancy_context", "followups", "daily_digest"}
+    assert all(cfg["features"].values()) and set(cfg["features"]) == {"group_bursts", "chart_links", "net_flow_line", "size_context", "dormancy_context", "followups", "daily_digest",
+        "priority_tiers", "matched_flows", "trade_flow", "dex_swaps", "base_rates", "holdings", "anomaly_30d", "weekly_report", "hyperliquid"}

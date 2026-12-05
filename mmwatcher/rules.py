@@ -3,7 +3,8 @@ from __future__ import annotations
 import time
 from typing import Optional
 from .formatter import fmt_num, short
-from .models import Alert, Transfer, UtxoTx
+from .models import Alert, Swap, Transfer, UtxoTx
+from .swaps import side_of
 
 class Rules:
     def __init__(self, cfg, registry, btc_price):
@@ -15,7 +16,18 @@ class Rules:
         if getattr(obs, "baseline", False): return None
         if isinstance(obs, Transfer): return self.transfer(obs)
         if isinstance(obs, UtxoTx): return self.utxo(obs)
+        if isinstance(obs, Swap): return self.swap(obs)
         return None
+
+    # ---------------------------------------------------------------- DEX swaps (definite trades by the watched wallet)
+    def swap(self, sw: Swap) -> Optional[Alert]:
+        if not self.cfg["features"].get("dex_swaps") or not sw.usd or sw.usd < self.cfg["swaps"]["min_usd"]: return None
+        stables = {x.upper() for x in self.cfg.get("stablecoins", [])}
+        side = side_of(sw.sold_symbol, sw.bought_symbol, stables)
+        sym, tok, amt = (sw.bought_symbol, sw.bought_token, sw.bought_amount) if side != "sell" else (sw.sold_symbol, sw.sold_token, sw.sold_amount)
+        txt = f"{fmt_num(sw.sold_amount)} {sw.sold_symbol} → {fmt_num(sw.bought_amount)} {sw.bought_symbol}"
+        return Alert(sw.key, sw.ts, sw.chain, "swap", sw.entity, sw.venue or "a DEX", sw.usd, txt, sw.tx,
+                     "Swap event in tx" if sw.confirmed_event else "", wallet=sw.wallet, symbol=sym, token=tok, amount=amt, side=side)
 
     # ---------------------------------------------------------------- account-style chains
     def transfer(self, tr: Transfer) -> Optional[Alert]:

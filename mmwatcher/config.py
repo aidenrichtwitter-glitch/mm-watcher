@@ -39,7 +39,39 @@ DEFAULTS = {
         "dormancy_context": True, # "first move in 10d"
         "followups": True,        # ~1h later reply to the original message with the price change
         "daily_digest": True,     # one summary per day at digest.hour_utc
+        # --- upgrades (Dec 2026); each can be switched off independently
+        "priority_tiers": True,   # only high-signal alerts notify; the rest are silent messages or digest-only (tiers:)
+        "matched_flows": True,    # deposit token X + withdraw stables from the same exchange (or reverse) -> likely sold / bought
+        "trade_flow": True,       # follow-up adds Binance taker buy/sell share after the move (majors only; market-wide)
+        "dex_swaps": True,        # decode DEX swaps by watched wallets (EVM transfer legs + Swap events; Solana balance deltas)
+        "base_rates": True,       # historical base-rate line from the offline track-record study (only cells with n >= base_rates.min_n)
+        "holdings": True,         # rotate balance snapshots of tracked wallets (feeds digest / weekly)
+        "anomaly_30d": True,      # 'largest <entity> <kind> in 30d' badge (+ notify tier)
+        "weekly_report": True,    # weekly summary with a chart image (sendPhoto)
+        "hyperliquid": True,      # positions of publicly attributed Hyperliquid accounts (lists/hyperliquid.csv)
     },
+    "tiers": {                    # Telegram best practice: notify only for high-signal messages
+        "notify_usd": 5_000_000,          # deposit/withdrawal/swap/transfer at or above this -> notification
+        "digest_only_below_usd": 250_000, # exchange flows below this skip the chat and only appear in the digest (0 = off)
+        "notify_kinds": ["matched", "anomaly"],   # badges that always notify
+        "perp_notify_usd": 25_000_000,    # Hyperliquid position change that notifies
+    },
+    "quiet_hours": {"enabled": False, "start": "22:00", "end": "07:00", "utc_offset_hours": -6},   # all messages silent in this window
+    "telegram": {
+        "threads": {},            # forum groups only: {alert: 12, swap: 34, followup: 12, digest: 56, weekly: 56, perp: 78} (message_thread_id)
+        "max_messages_per_day": 120,      # all kinds together; per-hour caps live in batching/followups
+        "max_edits_per_hour": 10,
+        "min_gap_sec": 1.1,               # never more than ~1 msg/s per chat (Bot FAQ)
+    },
+    "matched_flows": {"window_hours": 12, "min_ratio": 0.5, "edit_original": True},     # 12h / 50% are OUR defaults, not researched values
+    "trade_flow": {"symbols": ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "LINK", "UNI", "AAVE", "AVAX", "ARB", "OP", "PEPE", "WIF", "ENA", "SUI", "TRX", "LTC"],
+                   "aliases": {"WETH": "ETH", "WBTC": "BTC", "CBBTC": "BTC", "WSOL": "SOL", "STETH": "ETH"}},
+    "swaps": {"min_usd": 500_000},
+    "base_rates": {"min_n": 30, "horizon": "24h", "file": "research/track_record.json"},
+    "holdings": {"wallets_per_run": 4, "min_usd": 10_000},
+    "anomaly": {"window_days": 30, "min_prior": 10},
+    "weekly": {"weekday_utc": 0, "hour_utc": 0},      # Monday 00:00 UTC = Sunday 6 PM CST
+    "hyperliquid": {"list": "hyperliquid.csv", "change_usd": 10_000_000, "anchor_min": 60, "api": "https://api.hyperliquid.xyz/info"},
     "history": {"min_usd": 10_000, "window_days": 7, "min_samples": 10, "dormant_days": 7},
     "net_flow": {"window_min": 60},
     "followups": {"delay_min": 60, "min_usd": 1_000_000, "max_per_hour": 4, "kinds": ["deposit", "withdrawal"], "max_attempts": 3, "max_lines": 4},

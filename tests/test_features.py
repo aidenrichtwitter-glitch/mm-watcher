@@ -213,12 +213,14 @@ def test_telegram_sink_only_sendmessage_with_reply_parameters(monkeypatch):
     class R:
         status_code = 200
         def json(self): return {"ok": True, "result": {"message_id": 4242}}
-    monkeypatch.setattr("requests.post", lambda url, json=None, timeout=0: (calls.append((url, json)), R())[1])
-    sink = TelegramSink()
+    monkeypatch.setattr("requests.post", lambda url, json=None, timeout=0, **kw: (calls.append((url, json)), R())[1])
+    sink = TelegramSink(min_gap_sec=0)
     from mmwatcher.models import Message
     d = sink.send(Message("<b>x</b>", "x", [], reply_to=99)); d2 = sink.send(Message("y", "y", []))
     assert d.ok and d.message_id == 4242
     assert all(u.endswith("/sendMessage") for u, _ in calls)
     assert calls[0][1]["reply_parameters"] == {"message_id": 99, "allow_sending_without_reply": True} and "reply_parameters" not in calls[1][1]
     src = "".join(p.read_text() for p in pathlib.Path(__file__).parent.parent.joinpath("mmwatcher").rglob("*.py"))
-    methods = set(re.findall(r"bot\{[^}]*\}/(\w+)", src)); assert methods == {"sendMessage"}
+    from mmwatcher.sinks.telegram import ALLOWED_METHODS
+    assert set(ALLOWED_METHODS) == {"sendMessage", "editMessageText", "sendPhoto"}
+    for bad in ("getUpdates", "setWebhook", "deleteWebhook", "getChat", "pinChatMessage"): assert bad not in src.replace("Never getUpdates / setWebhook / deleteWebhook", "")

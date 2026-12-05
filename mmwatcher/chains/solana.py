@@ -7,11 +7,12 @@ from ..models import Counterparty, Transfer
 from ..pricing import SOL_MINT, STABLE_SOL
 from ..formatter import short
 from .base import Chain
+from ..swaps import solana_swap
 
 log = logging.getLogger("mmw.solana")
 
-def analyze_tx(sig, tx, w, pricing, cfg) -> List[Transfer]:
-    """Parsed Solana tx -> Transfers for watched wallet `w`. Swaps (assets moving in both directions) are skipped."""
+def analyze_tx(sig, tx, w, pricing, cfg) -> list:
+    """Parsed Solana tx -> Transfers for watched wallet `w`; assets moving in both directions -> one Swap (feature dex_swaps) or nothing."""
     if not tx or tx.get("meta") is None or tx["meta"].get("err"): return []
     wa = w.address; meta = tx["meta"]; ts = tx.get("blockTime") or time.time()
     keys = [k["pubkey"] if isinstance(k, dict) else k for k in tx["transaction"]["message"]["accountKeys"]]
@@ -40,7 +41,13 @@ def analyze_tx(sig, tx, w, pricing, cfg) -> List[Transfer]:
     big = max(abs(u) for _, u in priced.values())
     if big < min(th["exchange_flow_usd"], th["other_transfer_usd"]): return []
     sig_assets = [(a, v) for a, v in priced.items() if abs(v[1]) >= max(1000, 0.05 * big)]
-    if len({1 if v[0] > 0 else -1 for _, v in sig_assets}) > 1: return []      # swap, not a transfer
+    signs = {1 if v[0] > 0 else -1 for _, v in sig_assets}
+    unpriced_signs = {1 if d > 0 else -1 for a, d in mine.items() if a not in priced and a != SOL_MINT}
+    if len(signs) > 1 or (unpriced_signs - signs):                              # assets moved both ways: a swap, not a transfer
+        if cfg["features"].get("dex_swaps"):
+            sw = solana_swap(sig, ts, w, mine, priced, keys, pricing, cfg["swaps"]["min_usd"])
+            return [sw] if sw else []
+        return []
     out = []
     for a, (d, usd) in sig_assets:
         sent = d < 0

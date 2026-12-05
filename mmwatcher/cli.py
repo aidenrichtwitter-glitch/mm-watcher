@@ -13,7 +13,7 @@ def main(argv=None):
     ap.add_argument("--force-followups", action="store_true", help="once (stdout only): treat all scheduled price follow-ups as due now")
     ap.add_argument("--digest-now", action="store_true", help="once (stdout only): print today's digest now")
     ap.add_argument("--state", help="once: sqlite path (default: a throwaway file in the state dir)")
-    ap.add_argument("--max-seconds", type=float, default=420, help="oneshot: hard time budget for the whole run")
+    ap.add_argument("--max-seconds", type=float, default=270, help="oneshot: hard time budget for the whole run")
     ap.add_argument("--no-settle", action="store_true", help="oneshot: do not wait for the batch window to close inside this run")
     a = ap.parse_args(argv)
     cfg = cfgmod.load(a.config)

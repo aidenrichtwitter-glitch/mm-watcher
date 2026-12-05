@@ -6,8 +6,13 @@ from typing import Callable, List, Optional
 from .formatter import Formatter
 from .models import Alert, Delivery, Message
 from .state import State
+from .tiers import batch_silent, tier_of
 
 log = logging.getLogger("mmw.batcher")
+
+def daily_cap_ok(state, cfg) -> bool:
+    cap = (cfg.get("telegram") or {}).get("max_messages_per_day")
+    return not cap or state.post_count(86400) < cap
 
 def deliver(sinks, msg: Message):
     """Send to every sink. Returns (all_required_ok, [(sink_name, message_id)])."""
@@ -30,8 +35,12 @@ class Batcher:
         for a in alerts:
             if a.key in known or self.state.is_posted(a.key): continue
             if now - a.ts > self.b("stale_alert_max_age_min") * 60: continue
-            a.queued_at = now; self.state.pending_add(a); self.state.log_alert(a); known.add(a.key)
-            log.info("QUEUED %s", self.fmt.line(a, False))
+            if not a.tier: a.tier = tier_of(a, self.cfg)
+            self.state.log_alert(a)
+            if a.tier == "digest":                       # low-priority: logged for net flows + digest, never posted to the chat
+                self.state.mark_posted([a.key]); log.info("DIGEST-ONLY %s", self.fmt.line(a, False)); continue
+            a.queued_at = now; self.state.pending_add(a); known.add(a.key)
+            log.info("QUEUED [%s] %s", a.tier, self.fmt.line(a, False))
 
     def netflows(self, batch: List[Alert]):
         if not self.fmt.on("net_flow_line"): return None
@@ -46,15 +55,23 @@ class Batcher:
         while True:
             pend = self.state.pending_all()
             if not pend: break
+            for a in pend:
+                if not a.tier: a.tier = tier_of(a, self.cfg)        # alerts queued by an older version
             now = time.time()
             if not force and now - min(a.queued_at for a in pend) < self.b("window_sec"): break
             if len(self.state.post_times(3600, "alert")) >= self.b("max_messages_per_hour"):
                 log.warning("hourly cap reached (%d); holding %d alerts", self.b("max_messages_per_hour"), len(pend)); break
-            batch = sorted(pend, key=lambda a: a.ts)[: self.b("max_lines_per_message")]
+            if not daily_cap_ok(self.state, self.cfg):
+                log.warning("daily message cap reached; holding %d alerts", len(pend)); break
+            # notify-tier alerts first, then oldest first
+            batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, a.ts))[: self.b("max_lines_per_message")]
+            batch.sort(key=lambda a: a.ts)
             msg = self.fmt.message(batch, self.netflows(batch))
+            msg.silent = batch_silent(batch, self.cfg, now)
             ok, ids = deliver(self.sinks, msg)
             if not ok: break
             keys = [a.key for a in batch]
+            for sink_name, mid in ids: self.state.message_add(sink_name, mid, "alert", msg.html, keys)
             self.state.mark_posted(keys); self.state.pending_remove(keys); self.state.add_post_time("alert"); sent += 1
             log.info("POSTED message with %d alerts (%d still pending)", len(batch), len(pend) - len(batch))
             if self.on_posted and ids:

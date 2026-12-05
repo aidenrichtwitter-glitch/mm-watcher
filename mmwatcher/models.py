@@ -45,6 +45,26 @@ class UtxoTx:
     baseline: bool = False
 
 @dataclass
+class Swap:
+    """An on-chain DEX swap by ONE watched wallet: in one atomic tx it gave `sold` and got `bought`. A definite trade (not a guess)."""
+    chain: str
+    tx: str
+    ts: float
+    key: str
+    entity: str
+    wallet: str
+    sold_symbol: str
+    sold_amount: float
+    sold_token: str
+    bought_symbol: str
+    bought_amount: float
+    bought_token: str
+    usd: Optional[float]                # USD value of the swap (the priced side; the larger one if both are priced)
+    venue: str = ""                     # e.g. "Uniswap", "Jupiter" ("" if unknown)
+    confirmed_event: bool = False       # True = a DEX Swap event/program was seen in the tx (not just two transfer legs)
+    baseline: bool = False
+
+@dataclass
 class Alert:
     key: str
     ts: float
@@ -64,10 +84,16 @@ class Alert:
     amount: float = 0.0         # numeric amount of `symbol`
     size_mult: float = 0.0      # usd / median transfer of this wallet over the last 7d (0 = not enough history)
     dormant_days: float = 0.0   # days since this wallet's previous >= history.min_usd move (0 = not dormant / unknown)
+    # --- bot-practice / upgrade fields
+    tier: str = ""              # notify | silent | digest  (see tiers.py)
+    side: str = ""              # swaps: buy | sell | swap ; matched flows: likely_sold | likely_bought
+    badges: List[str] = field(default_factory=list)    # short context tags appended to the line (anomaly, matched flow, base rate)
 
     def to_dict(self): return asdict(self)
     @staticmethod
-    def from_dict(d): return Alert(**d)
+    def from_dict(d):
+        known = Alert.__dataclass_fields__
+        return Alert(**{k: v for k, v in d.items() if k in known})
 
 @dataclass
 class Message:
@@ -75,7 +101,11 @@ class Message:
     plain: str
     alerts: List[Alert]
     reply_to: Optional[int] = None      # Telegram message_id to reply to (price follow-ups)
-    kind: str = "alert"                 # alert | followup | digest
+    kind: str = "alert"                 # alert | followup | digest | weekly | perp | edit
+    silent: bool = False                # Telegram disable_notification
+    topic: str = ""                     # thread key -> telegram.threads[topic] (forum groups only); default = kind
+    photo: Optional[bytes] = None       # PNG for sendPhoto (weekly chart); html is then the caption
+    edit_of: Optional[int] = None       # editMessageText target message_id (matched-flow upgrade)
 
 @dataclass
 class Delivery:

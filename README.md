@@ -76,8 +76,25 @@ sudo systemctl restart mm-watcher    # graceful (SIGTERM, up to 120 s)
 | `size_context` | `14× median (7d)` vs that wallet's median transfer (≥ `history.min_usd`) over 7 days; omitted unless ≥ `history.min_samples` (10) prior transfers exist. 🔥 at ≥ 10× |
 | `dormancy_context` | `💤 first move in 10d` when the wallet's previous ≥ $10K move was ≥ 7 days ago (needs a prior record; Ethereum/Bitcoin pre-load history from the baseline poll, Solana builds it over time) |
 | `followups` | ~1h after an alert is posted, one reply to the **original Telegram message** with the % price change since the alert. Uses `sendMessage` + `reply_parameters` only (message_id stored in SQLite). Only deposits/withdrawals ≥ $1M, non-stablecoin, max 4 per hour (own cap, separate from the alert cap); several alerts of one message/asset are merged into one reply |
+| `priority_tiers` | only high-signal alerts notify (≥ `tiers.notify_usd` $5M, 30-day anomalies, matched flows); the rest are sent silently (`disable_notification`); exchange flows < `tiers.digest_only_below_usd` ($250K) are never posted, only counted in the digest. Optional `quiet_hours`. See `docs/BOT_PRACTICES.md` |
+| `matched_flows` | deposit token X to exchange E and withdraw stables from E within `matched_flows.window_hours` (**12h, our default**) at ≥ 50% of the size (or the reverse) → `🔗 likely sold X` / `likely bought X`; the original Telegram message is **edited** (editMessageText) with an update line, the later alert notifies. Still an inference |
+| `trade_flow` | the 1h follow-up adds Binance spot taker-buy share for the pair since the move vs the prior 24h (public `data-api.binance.vision` klines, majors in `trade_flow.symbols`). Market-wide: it cannot attribute volume to the wallet, and says so |
+| `dex_swaps` | decodes DEX swaps by watched wallets: EVM = the wallet sent asset A and received asset B in one tx (no exchange leg), confirmed against Uniswap V2/V3/V4, Balancer, Curve Swap events in the tx logs when possible; Solana = balance deltas inside one tx + DEX program id (Jupiter, Raydium, Orca, Meteora, Pump). `🟣 Wintermute BOUGHT ETH on Uniswap V3-style … on-chain swap (definite)` ≥ `swaps.min_usd` ($500K) |
+| `base_rates` | `📚 past Wintermute deposits (ETH): price lower 24h later in 58% of 41 (95% CI 43–72%) · historical base rate, not a prediction` – only for cells with n ≥ 30 from the pre-registered offline study (`research/track_record.py`, `docs/PREREG_track_record.md`) |
+| `holdings` | balance snapshots of tracked wallets, `holdings.wallets_per_run` (4) per run round-robin; shown in the digest and weekly report. **Covers tracked wallets only** |
+| `anomaly_30d` | `🚨 largest Wintermute deposit in 30d` when an alert beats every alerted move of that entity+kind in 30 days (needs ≥ 10 prior) → notify tier |
+| `weekly_report` | Monday 00:00 UTC (Sunday 6 PM CST): chart image (`sendPhoto`) of per-entity daily net exchange flow + holdings w/w; first start waits a week |
+| `hyperliquid` | positions of **publicly attributed** Hyperliquid accounts in `lists/hyperliquid.csv` (each row cites its source; Wintermute, Cumberland, Jump, B2C2 as of Dec 2026, medium/low confidence); one public `clearinghouseState` call per account per run; per-coin notional change ≥ $10M vs a ≥ 1h-old anchor → one 📐 line per account |
 | `daily_digest` | one message per day at 00:00 UTC (= 6 PM CST): per-entity deposits/withdrawals/net, Binance BTC moves, largest flows, quiet entities. Not sent on the first start (waits for the next boundary). Fixed UTC time, so it reads 7 PM during US daylight time |
 `format.entity_emoji` / `format.hashtags` (also on) add 🧊/🦘… per firm and `#Wintermute`. `python -m mmwatcher once --sink stdout --force-followups --digest-now` previews follow-ups and the digest without waiting.
+
+## Research jobs (separate daily workflow, never in the 5-minute run)
+`.github/workflows/research.yml` (daily 09:17 UTC + manual) runs, with its own concurrency group so alerts keep flowing:
+- `python -m research.discover` – **wallet auto-discovery**: addresses that received ≥ $100K from a tracked MM wallet (Ethereum) and then sent funds to a known exchange → `research/candidates.csv` on the `research` branch. **For review only; nothing is auto-added.**
+- `python -m research.track_record` – the **pre-registered** track-record study (`docs/PREREG_track_record.md`) → `research/track_record.json` + `.md` on the `research` branch. The cron run reads the JSON (read-only) for the `base_rates` line.
+
+## Telegram practices
+See `docs/BOT_PRACTICES.md` (sources + how each practice is applied) – tiers, silent messages, quiet hours, caps, 429 handling, edits, forum threads (`telegram.threads`), and what to change in Telegram to use Topics.
 
 ## Health / heartbeat
 * `watcher.log` (rotating) gets `cycle N done in Xs …` every poll and a `HEARTBEAT cycles=… pending=… msgs_1h=… wallets=… http_ok/http_fail` line every `heartbeat_minutes` (10).

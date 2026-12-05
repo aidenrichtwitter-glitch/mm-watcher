@@ -4,6 +4,12 @@ import fcntl, json, logging, logging.handlers, os, random, signal, sys, threadin
 from . import config as cfgmod
 from .batcher import Batcher
 from .context import Enricher
+from .holdings import Holdings
+from .hyperliquid import Hyperliquid
+from .matched import Matcher
+from .tiers import tier_of
+from .tradeflow import TradeFlow
+from .weekly import Weekly
 from .digest import Digest
 from .followups import FollowUps
 from .chains import build_chains
@@ -43,8 +49,21 @@ class Engine:
         self.formatter = Formatter(cfgmod.formatter_opts(self.cfg))
         self.sinks = build_sinks(self.cfg)
         self.enricher = Enricher(self.cfg, self.state, self.registry, self.pricing.btc)
-        self.followups = FollowUps(self.cfg, self.state, self.pricing, self.formatter, self.sinks)
+        mig = self.state.get("telegram:migration")        # {"from": old_id, "to": new_id}; only applied while the configured id is still the old one
+        for s in self.sinks:
+            if s.name == "telegram":
+                old_id = str(s.chat_id)                       # the configured id (secret)
+                if isinstance(mig, dict) and str(mig.get("from")) == old_id:
+                    log.warning("telegram: configured chat id is the pre-migration id; using the migrated id (update OPENGRID_TG_CHAT_ID)")
+                    s.chat_id = str(mig["to"])
+                s.on_migrate = lambda new, old_id=old_id: self.state.set("telegram:migration", {"from": old_id, "to": str(new)})
+        self.tradeflow = TradeFlow(self.cfg, self.http)
+        self.followups = FollowUps(self.cfg, self.state, self.pricing, self.formatter, self.sinks, self.tradeflow)
         self.digest = Digest(self.cfg, self.state, self.registry, self.formatter, self.sinks)
+        self.weekly = Weekly(self.cfg, self.state, self.registry, self.formatter, self.sinks)
+        self.matcher = Matcher(self.cfg, self.state, self.sinks)
+        self.holdings = Holdings(self.cfg, self.state, self.registry, self.http, self.pricing)
+        self.hl = Hyperliquid(self.cfg, self.state, self.http)
         self.batcher = Batcher(self.cfg, self.state, self.formatter, self.sinks, on_posted=self.followups.schedule)
         self.stop = False; self.reload_flag = False
         self.cycles = 0; self.last_cycle_ts = 0.0; self.last_cycle_sec = 0.0; self.last_hb = time.time()
@@ -64,15 +83,35 @@ class Engine:
                 n_obs += 1
                 try:
                     a = self.rules.evaluate(o)          # baseline observations return None (history only)
-                    if a:
-                        self.enricher.enrich(a)         # size vs median / dormancy, BEFORE this transfer enters history
-                        alerts.append(a)
+                    if a: alerts.append(self.prepare(a))
                     self.enricher.record(o)
                 except Exception: log.exception("rules/context error"); continue
             n_alerts += len(alerts)
             self.batcher.queue(alerts)
+        if not self.ctx.stopping:
+            try:
+                hl = [self.prepare(a) for a in self.hl.poll()]
+                n_alerts += len(hl); self.batcher.queue(hl)
+            except Exception: log.exception("hyperliquid error")
         self.cycles += 1; self.last_cycle_ts = time.time(); self.last_cycle_sec = self.last_cycle_ts - t0
         log.info("cycle %d done in %.0fs: %d observations, %d alerts queued", self.cycles, self.last_cycle_sec, n_obs, n_alerts)
+
+    def prepare(self, a):
+        """Enrich (size/dormancy/anomaly/base rate, BEFORE the move enters history), match flows, set the priority tier, log it."""
+        if self.state.is_posted(a.key): return a
+        self.enricher.enrich(a)
+        try: self.matcher.check(a)
+        except Exception: log.exception("matched-flow check failed")
+        a.tier = tier_of(a, self.cfg)
+        self.state.log_alert(a)
+        return a
+
+    def housekeeping(self):
+        """Lower-priority extras that run after alerts went out: message edits, holdings rotation, weekly report."""
+        for name, fn in (("edits", self.matcher.apply_edits), ("holdings", self.holdings.run), ("weekly", self.weekly.maybe_send)):
+            if self.ctx.stopping and name == "holdings": continue
+            try: fn()
+            except Exception: log.exception("%s failed", name)
 
     def reload(self):
         new = cfgmod.load(self.config_path)
@@ -92,7 +131,7 @@ class Engine:
                  h["msgs_last_hour"], h["wallets"], h["http"]["ok"], h["http"]["fail"])
 
     # ------------------------------------------------------------ one-shot mode (GitHub Actions / cron / any scheduler)
-    def run_once(self, max_seconds: float = 420, settle: bool = True, settle_until_sec: float = 300) -> dict:
+    def run_once(self, max_seconds: float = 270, settle: bool = True, settle_until_sec: float = 210) -> dict:
         """ONE poll cycle, then exit. Everything that spans runs lives in the persisted state (SQLite):
         dedupe (posted/seen), per-wallet baselines (silent only the very first time a wallet is ever seen), the pending batch queue
         (older-than-window items are flushed at the start of each run), hourly caps, follow-up schedule, and the daily digest marker.
@@ -119,6 +158,7 @@ class Engine:
                     wait = min(self.cfg["batching"]["window_sec"] - (time.time() - min(a.queued_at for a in pend)), deadline - 20 - time.time(), t0 + settle_until_sec - time.time())   # never push the run past ~5 min (the cron interval)
                     if wait > 0: log.info("settling %.0fs so the batch window closes in this run", wait); time.sleep(wait)
             sent["alerts"] += self.batcher.flush()
+            self.housekeeping()
             sent["digest"] = bool(self.digest.maybe_send())
         finally:
             timer.cancel()
@@ -147,7 +187,9 @@ class Engine:
                     next_poll = time.time() + self.cfg["poll_interval_sec"] + random.uniform(-5, 5)
                 self.batcher.flush()
                 self.followups.run()
+                self.matcher.apply_edits()
                 self.digest.maybe_send()
+                if time.time() - getattr(self, "_last_house", 0) > 300: self._last_house = time.time(); self.housekeeping()
                 if time.time() - self.last_hb >= self.cfg["heartbeat_minutes"] * 60: self.last_hb = time.time(); self.heartbeat()
                 else: self.write_health()
             except Exception:

@@ -79,3 +79,25 @@ format:                              # template flags
   max_tx_links: 10
   size_min_multiple_to_show: 1.0     # raise (e.g. 2.0) to only show size context for bigger-than-usual moves
   fire_multiple: 10                  # 🔥 marker at or above this multiple
+
+# ---- Dec 2026 upgrades (all on by default; see README "Message features" and docs/BOT_PRACTICES.md)
+# features: {priority_tiers: true, matched_flows: true, trade_flow: true, dex_swaps: true, base_rates: true,
+#            holdings: true, anomaly_30d: true, weekly_report: true, hyperliquid: true}
+tiers:
+  notify_usd: 5000000                # alerts at/above this make a sound; everything else is sent silently
+  digest_only_below_usd: 250000      # exchange flows below this are only counted in the digest (0 = post everything)
+  notify_kinds: [matched, anomaly]   # badges that always notify
+  perp_notify_usd: 25000000
+quiet_hours: {enabled: false, start: "22:00", end: "07:00", utc_offset_hours: -6}   # all messages silent in this window
+telegram:
+  threads: {}                        # forum groups only, e.g. {alert: 12, swap: 34, perp: 34, followup: 12, digest: 56, weekly: 56}
+  max_messages_per_day: 120
+  max_edits_per_hour: 10
+  min_gap_sec: 1.1
+matched_flows: {window_hours: 12, min_ratio: 0.5, edit_original: true}   # our defaults, not researched values
+swaps: {min_usd: 500000}
+base_rates: {min_n: 30, horizon: 24h, file: research/track_record.json}
+holdings: {wallets_per_run: 4, min_usd: 10000}
+anomaly: {window_days: 30, min_prior: 10}
+weekly: {weekday_utc: 0, hour_utc: 0}            # Monday 00:00 UTC = Sunday 6 PM CST
+hyperliquid: {list: hyperliquid.csv, change_usd: 10000000, anchor_min: 60}

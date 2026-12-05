@@ -1,0 +1,5 @@
+enabled,entity,address,confidence,source,source_url,notes
+1,Wintermute,0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00,medium,Arkham entity attribution + Hyperwatcher + Loris Tools,https://arkm.com/explorer/address/0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00,"Widely labelled; Wintermute has not publicly confirmed it (see capwolf.com Sep 2026). Also: https://hyperwatcher.xyz/wallet/0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00"
+1,Cumberland,0xfc667adba8d4837586078f4fdcdc29804337ca06,medium,Hyperwatcher directory ("Verified. Press coverage") + Cryexc community directory,https://hyperwatcher.xyz/wallet/0xfc667adba8d4837586078f4fdcdc29804337ca06,"Also https://cryexc.josedonato.com/hl-addresses"
+1,Jump Trading,0xc3b27ceb4c7fb1bcd98a58d25e1153642eb4d01e,low,Cryexc community directory + Hyperwatcher label,https://cryexc.josedonato.com/hl-addresses,"Community label only. Account nearly empty on 2026-12-05."
+1,B2C2,0x9657aa2cd45f2cfe77bef47f026bd835edcd165c,low,Cryexc community directory + Hyperwatcher label,https://cryexc.josedonato.com/hl-addresses,"Community label only. Account empty on 2026-12-05."

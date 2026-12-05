@@ -7,9 +7,10 @@ import datetime, html as _html
 from typing import Dict, List, Optional, Tuple
 from .models import Alert, Message
 
-CHAIN_NAME = {"ethereum": "Ethereum", "solana": "Solana", "bitcoin": "Bitcoin", "base": "Base", "arbitrum": "Arbitrum", "bsc": "BNB Chain"}
+CHAIN_NAME = {"ethereum": "Ethereum", "solana": "Solana", "bitcoin": "Bitcoin", "base": "Base", "arbitrum": "Arbitrum", "bsc": "BNB Chain", "hyperliquid": "Hyperliquid"}
 TX_URL = {"ethereum": "https://etherscan.io/tx/{}", "base": "https://basescan.org/tx/{}", "arbitrum": "https://arbiscan.io/tx/{}",
-          "bsc": "https://bscscan.com/tx/{}", "solana": "https://solscan.io/tx/{}", "bitcoin": "https://mempool.space/tx/{}"}
+          "bsc": "https://bscscan.com/tx/{}", "solana": "https://solscan.io/tx/{}", "bitcoin": "https://mempool.space/tx/{}",
+          "hyperliquid": "https://hypurrscan.io/address/{}"}
 MAJOR_CHART = {"BTC": "https://www.tradingview.com/symbols/BTCUSD/", "ETH": "https://www.tradingview.com/symbols/ETHUSD/",
                "SOL": "https://www.tradingview.com/symbols/SOLUSD/", "BNB": "https://www.tradingview.com/symbols/BNBUSD/"}
 DEX_SLUG = {"ethereum": "ethereum", "solana": "solana", "base": "base", "arbitrum": "arbitrum", "bsc": "bsc"}
@@ -55,7 +56,7 @@ class Formatter:
 
     def chart_url(self, a: Alert) -> Optional[str]:
         """Short-labelled chart: TradingView for majors, DexScreener for tokens; none for stablecoins."""
-        if not self.on("chart_links") or not a.symbol: return None
+        if not self.on("chart_links") or not a.symbol or a.kind == "perp": return None
         stables = {s.upper() for s in (self.o.get("stablecoins") or DEFAULT_STABLES)}
         if a.symbol.upper() in stables: return None
         if a.token:
@@ -70,6 +71,8 @@ class Formatter:
             out += f" · {'🔥 ' if m >= self.o.get('fire_multiple', 10) else ''}{ms} median (7d)"
         if self.on("dormancy_context") and a.dormant_days:
             out += f" · 💤 first move in {int(a.dormant_days)}d"
+        for b in a.badges or []:                    # matched flow / anomaly / base rate (each feature-flagged where it is computed)
+            out += " · " + b.split(":", 1)[1]
         return out
 
     def _core(self, a: Alert) -> str:
@@ -82,6 +85,12 @@ class Formatter:
             return f"🔷 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer"
         if a.kind == "in":
             return f"🔷 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer"
+        if a.kind == "swap":
+            verb = {"buy": f"BOUGHT {a.symbol}", "sell": f"SOLD {a.symbol}"}.get(a.side, "swapped")
+            ev = " (Swap event)" if a.extra else ""
+            return f"🟣 {self._tag(a)}{a.entity} {verb} on {a.cp}{ev}: {a.amt} (${fmt_num(a.usd)}) on {c} · on-chain swap (definite)"
+        if a.kind == "perp":
+            return f"📐 {self._tag(a)}{a.entity} Hyperliquid perps, {a.extra or '1h'} change: {a.amt} · attributed account ({a.cp})"
         return f"🟡 {a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c}" + (f" · {a.extra}" if a.extra else "")
 
     def text(self, a: Alert) -> str:
@@ -90,8 +99,9 @@ class Formatter:
     # ---------------------------------------------------------------- one alert -> one line
     def line(self, a: Alert, html: bool = True) -> str:
         link, chart = tx_link(a.chain, a.tx), self.chart_url(a)
+        lab = "acct" if a.kind == "perp" else "tx"
         if html:
-            return _html.escape(self.text(a)) + (f' <a href="{chart}">📈</a>' if chart else "") + f' <a href="{link}">tx</a>'
+            return _html.escape(self.text(a)) + (f' <a href="{chart}">📈</a>' if chart else "") + f' <a href="{link}">{lab}</a>'
         return self.text(a) + (f" 📈 {chart}" if chart else "") + " " + link
 
     # ---------------------------------------------------------------- burst grouping
@@ -99,7 +109,7 @@ class Formatter:
         if not self.on("group_bursts"): return [[a] for a in alerts]
         out: List[List[Alert]] = []; index: Dict[tuple, int] = {}
         for a in alerts:
-            if a.kind not in GROUPABLE: out.append([a]); continue
+            if a.kind not in GROUPABLE or any(b.startswith(("matched:", "anomaly:")) for b in a.badges or []): out.append([a]); continue
             k = (a.entity, a.cp, a.kind, a.chain)
             if k in index: out[index[k]].append(a)
             else: index[k] = len(out); out.append([a])
@@ -168,8 +178,16 @@ class Formatter:
             sym = a.symbol or "price"
             base = f"↩️ {lab} later · {sym} {fmt_price(e['p0'])} → {fmt_price(e['p1'])} ({move}) since {self._emoji(a.entity) + ' ' if self._emoji(a.entity) else ''}{what}{more}"
             lh.append(_html.escape(base) + f' <a href="{tx_link(a.chain, a.tx)}">tx</a>'); lp.append(base + " " + tx_link(a.chain, a.tx))
+            fl = e.get("flow")
+            if fl:
+                d = fl["share"] - fl["base"]
+                tilt = ("more aggressive selling than the prior 24h" if d <= -0.03 else "more aggressive buying than the prior 24h" if d >= 0.03
+                        else "no clear tilt vs the prior 24h")
+                t = (f"   Binance {fl['pair']} (whole market, not this wallet): taker-buy share {fl['share'] * 100:.0f}% since the move "
+                     f"vs {fl['base'] * 100:.0f}% prior 24h → {tilt}")
+                lh.append(_html.escape(t)); lp.append(t)
         foot = "Price move ≠ proof the flow was a trade."
-        return Message(html="\n".join(lh) + f"\n<i>{foot}</i>", plain="\n".join(lp) + "\n" + foot, alerts=alerts, reply_to=reply_to, kind="followup")
+        return Message(html="\n".join(lh) + f"\n<i>{foot}</i>", plain="\n".join(lp) + "\n" + foot, alerts=alerts, reply_to=reply_to, kind="followup", silent=True)
 
     def digest(self, st: dict) -> Message:
         """st: label, total, entities[{entity,dep,wd,n}], largest[Alert], bmoves[Alert], quiet[names], more_entities"""
@@ -180,7 +198,12 @@ class Formatter:
         for e in st["entities"]:
             net = e["dep"] - e["wd"]
             s = f"{self._emoji(e['entity']) or '•'} {e['entity']}: deposits ${fmt_num(e['dep'])} · withdrawals ${fmt_num(e['wd'])} · net {fmt_signed_usd(net)} ({e['n']} moves)"
+            if e.get("net7") is not None: s += f" · 7d net {fmt_signed_usd(e['net7'])}"
+            if e.get("swaps"): s += f" · {e['swaps']} DEX swaps"
+            if e.get("small"): s += f" · {e['small']} small flows (digest-only)"
+            if e.get("holdings"): s += f" · holdings ${fmt_num(e['holdings'])}"
             h.append(_html.escape(s)); p.append(s)
+        if st.get("holdings_note"): h.append(f"<i>{_html.escape(st['holdings_note'])}</i>"); p.append(st["holdings_note"])
         if st.get("more_entities"): h.append(f"+{st['more_entities']} more entities"); p.append(f"+{st['more_entities']} more entities")
         if st["bmoves"]:
             big = max(st["bmoves"], key=lambda a: a.usd)
@@ -192,4 +215,20 @@ class Formatter:
                 h.append(self.line(a, True)); p.append(self.line(a, False))
         if st["quiet"]:
             s = "Quiet (no alerts): " + ", ".join(st["quiet"]); h.append(_html.escape(s)); p.append(s)
-        return Message(html="\n".join(h), plain="\n".join(p), alerts=[], kind="digest")
+        return Message(html="\n".join(h), plain="\n".join(p), alerts=[], kind="digest", silent=True)
+
+    def weekly(self, st: dict, png: Optional[bytes]) -> Message:
+        """st: label, rows[{entity, net7, dep7, wd7, hold, hold_chg}], largest[Alert], swaps, note. Caption <= 1024 chars (sendPhoto)."""
+        p = [f"🗓 MM weekly · {st['label']}"]
+        for r in st["rows"]:
+            s = f"{self._emoji(r['entity']) or '•'} {r['entity']}: net {fmt_signed_usd(r['net7'])}"
+            if r.get("hold"): s += f" · holdings ${fmt_num(r['hold'])}" + (f" ({fmt_signed_usd(r['hold_chg'])} w/w)" if r.get("hold_chg") is not None else "")
+            p.append(s)
+        if st.get("largest"):
+            a = st["largest"][0]; p.append(f"Largest: {a.entity} {a.kind} {a.amt} (${fmt_num(a.usd)})")
+        if st.get("swaps"): p.append(f"DEX swaps alerted: {st['swaps']}")
+        p.append(st["note"])
+        plain = "\n".join(p)
+        while len(plain) > 1000 and len(p) > 3: p.pop(-3); plain = "\n".join(p)
+        html = _html.escape(plain).replace(p[0], f"<b>{_html.escape(p[0])}</b>", 1)
+        return Message(html=html, plain=plain, alerts=[], kind="weekly", photo=png)

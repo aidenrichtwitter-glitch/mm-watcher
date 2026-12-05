@@ -19,6 +19,10 @@ class State:
         CREATE INDEX IF NOT EXISTS history_w_ts ON history(wallet, ts);
         CREATE TABLE IF NOT EXISTS alerts_log(key TEXT PRIMARY KEY, ts REAL, entity TEXT, kind TEXT, usd REAL, json TEXT);
         CREATE INDEX IF NOT EXISTS alerts_log_ts ON alerts_log(ts);
+        CREATE TABLE IF NOT EXISTS messages(message_id INTEGER, sink TEXT, kind TEXT, ts REAL, html TEXT, keys TEXT, edits INTEGER DEFAULT 0, PRIMARY KEY(sink, message_id));
+        CREATE TABLE IF NOT EXISTS alert_msg(key TEXT PRIMARY KEY, sink TEXT, message_id INTEGER);
+        CREATE TABLE IF NOT EXISTS holdings(wallet TEXT, chain TEXT, entity TEXT, token TEXT, symbol TEXT, amount REAL, usd REAL, ts REAL, PRIMARY KEY(wallet, chain, token));
+        CREATE TABLE IF NOT EXISTS holdings_daily(day TEXT, entity TEXT, usd REAL, PRIMARY KEY(day, entity));
         CREATE TABLE IF NOT EXISTS followups(key TEXT PRIMARY KEY, due_ts REAL, message_id INTEGER, sink TEXT, json TEXT, attempts INTEGER DEFAULT 0, done INTEGER DEFAULT 0);
         """)
         self.db.commit()
@@ -58,6 +62,9 @@ class State:
     def post_times(self, window=3600, kind="alert") -> List[float]:
         self.db.execute("DELETE FROM post_times WHERE ts<?", (time.time() - max(window, 86400),))
         return [r[0] for r in self.db.execute("SELECT ts FROM post_times WHERE kind=? AND ts>=?", (kind, time.time() - window))]
+    def post_count(self, window=86400, exclude=("edit",)) -> int:
+        q = "SELECT COUNT(*) FROM post_times WHERE ts>=?" + "".join(" AND kind!=?" for _ in exclude)
+        return self.db.execute(q, (time.time() - window, *exclude)).fetchone()[0]
     def add_post_time(self, kind="alert"):
         self.db.execute("INSERT INTO post_times VALUES(?,?)", (time.time(), kind)); self.db.commit()
     # --- wallet history (context features)
@@ -91,4 +98,34 @@ class State:
         self.db.executemany("UPDATE followups SET attempts=attempts+1, due_ts=? WHERE key=?", [(time.time() + delay, k) for k in keys]); self.db.commit()
     def followup_attempts(self, key) -> int:
         r = self.db.execute("SELECT attempts FROM followups WHERE key=?", (key,)).fetchone(); return r[0] if r else 0
+    # --- posted messages (for editMessageText upgrades)
+    def message_add(self, sink, message_id, kind, html, keys):
+        self.db.execute("INSERT OR REPLACE INTO messages(message_id,sink,kind,ts,html,keys) VALUES(?,?,?,?,?,?)", (message_id, sink, kind, time.time(), html, json.dumps(list(keys))))
+        self.db.executemany("INSERT OR REPLACE INTO alert_msg VALUES(?,?,?)", [(k, sink, message_id) for k in keys]); self.db.commit()
+    def message_for_alert(self, key) -> Optional[Tuple[str, int, str, int]]:
+        r = self.db.execute("SELECT m.sink, m.message_id, m.html, m.edits FROM alert_msg a JOIN messages m ON m.sink=a.sink AND m.message_id=a.message_id WHERE a.key=?", (key,)).fetchone()
+        return tuple(r) if r else None
+    def message_update(self, sink, message_id, html):
+        self.db.execute("UPDATE messages SET html=?, edits=edits+1 WHERE sink=? AND message_id=?", (html, sink, message_id)); self.db.commit()
+    def alerts_where(self, sql, args=()) -> List[Alert]:
+        return [Alert.from_dict(json.loads(r[0])) for r in self.db.execute("SELECT json FROM alerts_log WHERE " + sql, args)]
+    def alert_update(self, a: Alert):
+        self.db.execute("UPDATE alerts_log SET json=? WHERE key=?", (json.dumps(a.to_dict()), a.key)); self.db.commit()
+    # --- holdings snapshots
+    def holdings_set(self, wallet, chain, entity, rows):
+        """rows: [(token, symbol, amount, usd)] - replaces the wallet's previous snapshot."""
+        now = time.time()
+        self.db.execute("DELETE FROM holdings WHERE wallet=? AND chain=?", (wallet, chain))
+        self.db.executemany("INSERT OR REPLACE INTO holdings VALUES(?,?,?,?,?,?,?,?)", [(wallet, chain, entity, t, s, a, u, now) for t, s, a, u in rows]); self.db.commit()
+    def holdings_by_entity(self) -> dict:
+        out = {}
+        for ent, sym, usd, n in self.db.execute("SELECT entity, symbol, SUM(usd), COUNT(DISTINCT wallet) FROM holdings GROUP BY entity, symbol"):
+            e = out.setdefault(ent, {"total": 0.0, "tokens": {}}); e["total"] += usd or 0; e["tokens"][sym] = (e["tokens"].get(sym, 0) + (usd or 0))
+        return out
+    def holdings_wallets(self) -> int:
+        return self.db.execute("SELECT COUNT(DISTINCT wallet) FROM holdings").fetchone()[0]
+    def holdings_daily_set(self, day, entity, usd):
+        self.db.execute("INSERT OR REPLACE INTO holdings_daily VALUES(?,?,?)", (day, entity, usd)); self.db.commit()
+    def holdings_daily_since(self, day) -> List[Tuple[str, str, float]]:
+        return list(self.db.execute("SELECT day, entity, usd FROM holdings_daily WHERE day>=? ORDER BY day", (day,)))
     def close(self): self.db.close()

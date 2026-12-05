@@ -2,7 +2,7 @@ name: mm-watcher
 
 on:
   schedule:
-    - cron: "*/5 * * * *"      # GitHub may delay scheduled runs by several minutes at busy times
+    - cron: "2-59/5 * * * *"    # every 5 min at :02,:07,…,:57 - GitHub docs: avoid the start of the hour (busiest; jobs can be dropped)
   workflow_dispatch:
 
 permissions:
@@ -36,8 +36,10 @@ jobs:
           [ -n "$OPENGRID_TG_BOT_TOKEN" ] && [ -n "$OPENGRID_TG_CHAT_ID" ] || { echo "::error::Add OPENGRID_TG_BOT_TOKEN and OPENGRID_TG_CHAT_ID under Settings > Secrets and variables > Actions"; exit 1; }
       - name: Restore state
         run: scripts/state_sync.sh pull
+      - name: Research outputs (read-only, optional)
+        run: scripts/state_sync.sh pull-research || true
       - name: Poll once
-        run: timeout -s TERM 420 python -m mmwatcher oneshot --max-seconds 380
+        run: timeout -s TERM 300 python -m mmwatcher oneshot --max-seconds 270
       - name: Save state
         if: always()
         run: scripts/state_sync.sh push

@@ -34,3 +34,10 @@ def reg(tmp_path):
                      ["bitcoin", BIN_HOT, "Binance", "hot", "high", "5", "t", "t"], ["bitcoin", BIN_HOT2, "Binance", "reserve", "high", "40000", "t", "t"],
                      ["bitcoin", CB_BTC, "Coinbase", "label", "high", "", "t", "t"], ["solana", SOL_BIN, "Binance", "por", "high", "", "t", "t"]])
     return Registry(str(tmp_path), "watchlist.csv", ["exchanges.csv"])
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Tests never touch the network; a test that needs HTTP mocks requests itself (after this fixture runs)."""
+    import requests
+    def boom(*a, **k): raise requests.ConnectionError("network disabled in tests")
+    for name in ("request", "post", "get"): monkeypatch.setattr(f"requests.{name}", boom)

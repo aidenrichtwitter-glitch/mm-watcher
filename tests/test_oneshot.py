@@ -10,6 +10,7 @@ def make(tmp_path, monkeypatch, reg, txs, window=120):
     monkeypatch.setenv("MMW_STATE_DIR", str(tmp_path)); monkeypatch.setenv("MMW_SINKS", "stdout"); monkeypatch.setenv("MMW_LISTS_DIR", reg.dir)
     eng = Engine(None, 0, ["stdout"], str(tmp_path / "state.db"))
     eng.cfg["batching"]["window_sec"] = window
+    for f in ("holdings", "hyperliquid", "weekly_report"): eng.cfg["features"][f] = False
     class Fake(Chain):
         name = "ethereum"
         def poll(self):

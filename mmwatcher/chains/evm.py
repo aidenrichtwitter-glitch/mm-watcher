@@ -6,6 +6,7 @@ from ..http import Backoff
 from ..models import Counterparty, Transfer
 from .base import Chain
 from .evm_providers import build_provider
+from ..swaps import evm_group_swaps, confirm_evm_swap
 
 log = logging.getLogger("mmw.evm")
 
@@ -31,6 +32,7 @@ class EvmChain(Chain):
             if self.ctx.stopping: break
             scope = f"{self.name}:{w.key}"; init = not st.initialized(scope); seen = st.seen_set(scope); new_ids = set()
             try:
+                fresh = []                                   # (event, transfer|None) that are NEW (not baseline)
                 for ep in self.provider.endpoints(cfg.get("include_internal_txs", True)):
                     items = self.provider.fetch_pages(w.address, ep, 1 if init else cfg.get("max_pages", 4),
                                                       stop=None if init else (lambda evs: any(e.id in seen for e in evs)))
@@ -39,9 +41,19 @@ class EvmChain(Chain):
                         new_ids.add(ev.id)
                         t = self._transfer(ev, w)
                         if init and not self.ctx.emit_on_baseline(ev.ts):
-                            if t: t.baseline = True          # pre-existing history: feeds size/dormancy context only
-                            else: continue
-                        if t: out.append(t)
+                            if t: t.baseline = True; out.append(t)          # pre-existing history: feeds size/dormancy context only
+                            continue
+                        fresh.append((ev, t))
+                used = set()
+                if fresh and self.ctx.cfg["features"].get("dex_swaps"):
+                    stables = {x.upper() for x in self.ctx.cfg.get("stablecoins", [])}
+                    swaps, used = evm_group_swaps(self.name, w, [e for e, _ in fresh], stables,
+                                                  lambda a: self.ctx.registry.exchange_name(self.name, a))
+                    for sw in swaps:
+                        if (sw.usd or 0) >= self.ctx.cfg["swaps"]["min_usd"] and getattr(self.provider, "name", "") == "blockscout":
+                            confirm_evm_swap(self.ctx.http, self.ccfg.get("blockscout_url", ""), sw)
+                        out.append(sw)
+                out.extend(t for e, t in fresh if t and e.id not in used)
                 st.seen_add(scope, new_ids)
                 if init:
                     st.mark_init(scope); log.info("INIT %s %s (%s): baseline %d ids", self.name, w.entity, w.address[:8], len(seen) + len(new_ids))

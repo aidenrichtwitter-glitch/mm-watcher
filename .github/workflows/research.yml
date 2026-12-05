@@ -1,0 +1,47 @@
+name: mm-research
+
+# Heavy, infrequent jobs kept OUT of the 5-minute cron: the pre-registered track-record study and wallet auto-discovery.
+# It never touches the `state` branch (so the alert cron keeps running); outputs go to the `research` branch, which the cron
+# run only reads (track_record.json feeds the 'base_rates' line). candidates.csv is for human review.
+on:
+  schedule:
+    - cron: "17 9 * * *"        # daily 09:17 UTC (3:17 AM CST), off the hour to avoid GitHub's busiest minute
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mm-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MMW_STATE_DIR: data
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Restore previous research outputs
+        run: scripts/state_sync.sh pull-research
+      - name: Wallet discovery (candidates for review only)
+        run: timeout 660 python -m research.discover --max-minutes 10 || echo "discovery did not finish"
+      - name: Track record (pre-registered study)
+        run: timeout 1560 python -m research.track_record --max-minutes 25 || echo "track record did not finish"
+      - name: Save research outputs (research branch)
+        if: always()
+        run: scripts/state_sync.sh push-research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-${{ github.run_id }}
+          path: data/research/
+          if-no-files-found: ignore

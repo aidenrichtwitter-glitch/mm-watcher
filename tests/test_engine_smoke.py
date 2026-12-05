@@ -20,6 +20,7 @@ def test_engine_cycle_with_fake_chain(tmp_path, monkeypatch, capsys, reg):
     monkeypatch.setenv("MMW_STATE_DIR", str(tmp_path)); monkeypatch.setenv("MMW_SINKS", "stdout")
     monkeypatch.setenv("MMW_LISTS_DIR", reg.dir)
     eng = Engine(None, 0, ["stdout"], ":memory:")
+    for f in ("holdings", "hyperliquid", "weekly_report"): eng.cfg["features"][f] = False
     class Fake(Chain):
         name = "ethereum"
         def poll(self):

@@ -4,14 +4,14 @@ from __future__ import annotations
 import logging, time
 from collections import OrderedDict
 from typing import List
-from .batcher import deliver
+from .batcher import daily_cap_ok, deliver
 from .models import Alert
 
 log = logging.getLogger("mmw.followups")
 
 class FollowUps:
-    def __init__(self, cfg, state, pricing, formatter, sinks):
-        self.cfg, self.state, self.pricing, self.fmt, self.sinks = cfg, state, pricing, formatter, sinks
+    def __init__(self, cfg, state, pricing, formatter, sinks, tradeflow=None):
+        self.cfg, self.state, self.pricing, self.fmt, self.sinks, self.tradeflow = cfg, state, pricing, formatter, sinks, tradeflow
     @property
     def f(self): return self.cfg["followups"]
     def enabled(self): return bool(self.cfg["features"].get("followups"))
@@ -37,7 +37,7 @@ class FollowUps:
         for (mid, sink), alerts in groups.items():
             if now - min(a.ts for a in alerts) > 8 * 3600 and not force:       # too late to be meaningful
                 self.state.followup_done([a.key for a in alerts]); continue
-            if len(self.state.post_times(3600, "followup")) >= self.f["max_per_hour"]:
+            if len(self.state.post_times(3600, "followup")) >= self.f["max_per_hour"] or not daily_cap_ok(self.state, self.cfg):
                 log.warning("follow-up hourly cap reached; holding %d", len(alerts)); break
             by_asset: "OrderedDict[tuple, List[Alert]]" = OrderedDict()
             for a in alerts: by_asset.setdefault((a.chain, a.symbol, a.token), []).append(a)
@@ -49,7 +49,8 @@ class FollowUps:
                     if n >= self.f["max_attempts"]: self.state.followup_done([a.key for a in al])
                     else: self.state.followup_attempt([a.key for a in al], 300)
                     continue
-                entries.append({"alerts": al, "p0": a0.usd / a0.amount, "p1": p1}); answered += [a.key for a in al]
+                flow = self.tradeflow.summary(sym, a0.ts) if self.tradeflow else None
+                entries.append({"alerts": al, "p0": a0.usd / a0.amount, "p1": p1, "flow": flow}); answered += [a.key for a in al]
             if not entries: continue
             msg = self.fmt.followup(entries, self.f["delay_min"], mid)
             ok, _ = deliver([s for s in self.sinks if s.name == sink], msg)
