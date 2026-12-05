@@ -92,11 +92,12 @@ class Engine:
                  h["msgs_last_hour"], h["wallets"], h["http"]["ok"], h["http"]["fail"])
 
     # ------------------------------------------------------------ one-shot mode (GitHub Actions / cron / any scheduler)
-    def run_once(self, max_seconds: float = 420, settle: bool = True) -> dict:
+    def run_once(self, max_seconds: float = 420, settle: bool = True, settle_until_sec: float = 300) -> dict:
         """ONE poll cycle, then exit. Everything that spans runs lives in the persisted state (SQLite):
         dedupe (posted/seen), per-wallet baselines (silent only the very first time a wallet is ever seen), the pending batch queue
         (older-than-window items are flushed at the start of each run), hourly caps, follow-up schedule, and the daily digest marker.
-        settle=True: after the cycle, wait out the batch window (bounded by the deadline) so new alerts go out in the same run."""
+        settle=True: after the cycle, wait out the batch window (bounded by the deadline and by settle_until_sec after the run start) so new alerts go out in the same run;
+        whatever is still inside its window is flushed at the start of the next run."""
         t0 = time.time(); deadline = t0 + max_seconds
         def on_term(*_): self.ctx.stopping = True; log.info("stop requested; finishing current step")
         signal.signal(signal.SIGTERM, on_term); signal.signal(signal.SIGINT, on_term)
@@ -115,7 +116,7 @@ class Engine:
             elif settle:
                 pend = self.state.pending_all()
                 if pend:
-                    wait = min(self.cfg["batching"]["window_sec"] - (time.time() - min(a.queued_at for a in pend)), deadline - 20 - time.time())
+                    wait = min(self.cfg["batching"]["window_sec"] - (time.time() - min(a.queued_at for a in pend)), deadline - 20 - time.time(), t0 + settle_until_sec - time.time())   # never push the run past ~5 min (the cron interval)
                     if wait > 0: log.info("settling %.0fs so the batch window closes in this run", wait); time.sleep(wait)
             sent["alerts"] += self.batcher.flush()
             sent["digest"] = bool(self.digest.maybe_send())
