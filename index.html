@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Market-maker net exchange flow leaderboard. Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade.">
+<title>Market maker leaderboard · OpenGrid</title>
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/mm-watcher/">
+<style>
+  :root { --bg:#0b0f17; --card:#141a24; --line:#232b3a; --text:#e8ecf3; --muted:#8b95a8; --red:#ff5c5c; --green:#3dd68c; --accent:#5ac8fa; --bar-bg:#1c2433; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { padding: 20px 16px 8px; max-width: 720px; margin: 0 auto; }
+  .brand { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: 22px; font-weight: 700; margin: 6px 0 4px; }
+  .sub, footer, .note, .since { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 6px; padding: 12px 16px 8px; max-width: 720px; margin: 0 auto; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  .tabs button { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 8px 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #1d4f6e; border-color: var(--accent); }
+  .sorts { display: flex; gap: 6px; padding: 0 16px 12px; max-width: 720px; margin: 0 auto; flex-wrap: wrap; }
+  .sorts button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+  .sorts button[aria-pressed="true"] { color: var(--text); background: var(--card); }
+  .since { padding: 0 16px 8px; max-width: 720px; margin: 0 auto; }
+  main { max-width: 720px; margin: 0 auto; padding: 0 12px 32px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; }
+  .row header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0; margin: 0; }
+  .rank { color: var(--muted); font-variant-numeric: tabular-nums; width: 1.6em; display: inline-block; }
+  .net { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .net.in { color: var(--red); } .net.out { color: var(--green); }
+  .bar { height: 8px; background: var(--bar-bg); border-radius: 99px; margin: 8px 0 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 99px; }
+  .bar > i.in { background: var(--red); } .bar > i.out { background: var(--green); }
+  .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .row details { margin-top: 8px; }
+  .row summary { cursor: pointer; color: var(--accent); font-size: 13px; list-style: none; }
+  .row summary::-webkit-details-marker { display: none; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 4px 0; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.num, th.num { text-align: right; }
+  .meta.unl { color: #c9b27c; margin-top: 2px; }
+  .row h4 { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #err, #empty { padding: 24px 16px; text-align: center; color: var(--muted); }
+  footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="https://opengrid.us">OpenGrid</a> · market maker moves</div>
+  <h1>Leaderboard</h1>
+  <p class="sub" id="updated">Loading…</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Time window">
+  <button type="button" role="tab" data-win="1h" aria-selected="false">1h</button>
+  <button type="button" role="tab" data-win="24h" aria-selected="true">24h</button>
+  <button type="button" role="tab" data-win="7d" aria-selected="false">7d</button>
+  <button type="button" role="tab" data-win="30d" aria-selected="false">30d</button>
+</nav>
+<div class="since" id="since" hidden></div>
+<div class="sorts" aria-label="Sort">
+  <button type="button" data-sort="abs" aria-pressed="true">|Net|</button>
+  <button type="button" data-sort="net" aria-pressed="false">Net</button>
+  <button type="button" data-sort="dep" aria-pressed="false">Deposits</button>
+  <button type="button" data-sort="wd" aria-pressed="false">Withdrawals</button>
+  <button type="button" data-sort="uout" aria-pressed="false">To unlabeled</button>
+  <button type="button" data-sort="uin" aria-pressed="false">From unlabeled</button>
+</div>
+<main id="list"></main>
+<p id="err" hidden></p>
+<footer>
+  <p class="note" id="note">Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade.</p>
+  <p class="note" id="note2" hidden></p>
+  <p>🟥 net into exchanges &nbsp;·&nbsp; 🟩 net out of exchanges</p>
+  <p><a href="https://opengrid.us">Trade on OpenGrid</a></p>
+</footer>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let data = null, win = "24h", sort = "abs";
+
+  const fmt = (n) => {
+    const a = Math.abs(n), s = n < 0 ? "−" : n > 0 ? "+" : "";
+    if (a >= 1e9) return s + "$" + (a / 1e9).toFixed(2).replace(/\.00$/, "") + "B";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(2).replace(/\.00$/, "") + "M";
+    if (a >= 1e3) return s + "$" + (a / 1e3).toFixed(2).replace(/\.00$/, "") + "K";
+    return s + "$" + a.toFixed(a >= 100 ? 0 : 2);
+  };
+  const fmtU = (n) => fmt(n).replace(/^[+−]/, "");
+  const cls = (net) => net > 0 ? "in" : net < 0 ? "out" : "";
+
+  function barWidth(net, maxAbs) {
+    if (!maxAbs || !net) return 0;
+    return Math.max(4, Math.min(100, Math.round(100 * Math.abs(net) / maxAbs)));
+  }
+
+  function render() {
+    if (!data) return;
+    $("updated").textContent = "Updated " + (data.updated || "—");
+    if (data.note) $("note").textContent = data.note;
+    const meta = (data.windows || {})[win] || {};
+    const since = $("since");
+    if (meta.complete === false && (meta.collecting_since || data.collecting_since)) {
+      since.hidden = false;
+      since.textContent = "Collecting data since " + (meta.collecting_since || data.collecting_since) + " — this window is not full yet.";
+    } else since.hidden = true;
+
+    const firms = (data.firms || []).slice();
+    const val = (f, k) => ((f.windows || {})[win] || {})[k] || 0;
+    const uval = (f, k) => ((f.unlabeled || {})[win] || {})[k] || 0;
+    const key = (f) => sort === "uout" ? uval(f, "out") : sort === "uin" ? uval(f, "in") : val(f, sort === "abs" ? "net" : sort);
+    firms.sort((a, b) => {
+      const av = key(a), bv = key(b);
+      return sort === "abs" ? Math.abs(bv) - Math.abs(av) : bv - av;
+    });
+    const maxAbs = Math.max(0, ...firms.map((f) => Math.abs(val(f, "net"))));
+    const tot = (data.totals || {})[win] || { dep: 0, wd: 0, net: 0 };
+    const utot = (data.totals_unlabeled || {})[win];
+    const n2 = $("note2");
+    if (data.note_unlabeled) { n2.hidden = false; n2.textContent = data.note_unlabeled; } else n2.hidden = true;
+
+    const list = $("list");
+    list.innerHTML = "";
+    if (!firms.length) { list.innerHTML = "<p id='empty'>No tracked firms yet.</p>"; return; }
+
+    firms.forEach((f, i) => {
+      const w = (f.windows || {})[win] || { dep: 0, wd: 0, net: 0 };
+      const c = cls(w.net);
+      const br = ((f.breakdown || {})[win] || []);
+      const ub = ((f.unlabeled_breakdown || {})[win] || []);
+      const u = (f.unlabeled || {})[win];
+      const el = document.createElement("article");
+      el.className = "row";
+      el.innerHTML = "<header><span><span class='rank'>" + (i + 1) + "</span> "
+        + (f.emoji ? f.emoji + " " : "") + escapeHtml(f.entity) + "</span>"
+        + "<span class='net " + c + "'>" + fmt(w.net) + "</span></header>"
+        + "<div class='bar' aria-hidden='true'><i class='" + c + "' style='width:" + barWidth(w.net, maxAbs) + "%'></i></div>"
+        + "<div class='meta'>deposits " + fmtU(w.dep) + " · withdrawals " + fmtU(w.wd) + "</div>"
+        + (u ? "<div class='meta unl'>to unlabeled wallets " + fmtU(u.out) + " · from unlabeled wallets " + fmtU(u.in) + "</div>" : "")
+        + ((br.length || ub.length) ? "<details><summary>By chain / token</summary>"
+          + (br.length ? "<h4>Exchange flows</h4><table><thead><tr><th>Asset</th><th class='num'>Dep</th><th class='num'>Wd</th><th class='num'>Net</th></tr></thead><tbody>"
+            + br.map((b) => "<tr><td>" + escapeHtml((b.symbol || "") + " · " + (b.chain || "")) + "</td><td class='num'>"
+              + fmtU(b.dep) + "</td><td class='num'>" + fmtU(b.wd) + "</td><td class='num net " + cls(b.net) + "'>" + fmt(b.net) + "</td></tr>").join("")
+            + "</tbody></table>" : "")
+          + (ub.length ? "<h4>Unlabeled wallets (not in net)</h4><table><thead><tr><th>Asset</th><th class='num'>To</th><th class='num'>From</th></tr></thead><tbody>"
+            + ub.map((b) => "<tr><td>" + escapeHtml((b.symbol || "") + " · " + (b.chain || "")) + "</td><td class='num'>"
+              + fmtU(b.out) + "</td><td class='num'>" + fmtU(b.in) + "</td></tr>").join("")
+            + "</tbody></table>" : "")
+          + "</details>" : "");
+      list.appendChild(el);
+    });
+    const t = document.createElement("article");
+    t.className = "row";
+    t.innerHTML = "<header><span>All tracked firms</span><span class='net " + cls(tot.net) + "'>" + fmt(tot.net) + "</span></header>"
+      + "<div class='meta'>deposits " + fmtU(tot.dep) + " · withdrawals " + fmtU(tot.wd) + "</div>"
+      + (utot ? "<div class='meta unl'>to unlabeled wallets " + fmtU(utot.out) + " · from unlabeled wallets " + fmtU(utot.in) + "</div>" : "");
+    list.appendChild(t);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    win = b.getAttribute("data-win");
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    render();
+  }));
+  document.querySelectorAll(".sorts button").forEach((b) => b.addEventListener("click", () => {
+    sort = b.getAttribute("data-sort");
+    document.querySelectorAll(".sorts button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    render();
+  }));
+
+  fetch("leaderboard.json?t=" + Date.now())
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((d) => { data = d; render(); })
+    .catch((e) => { $("err").hidden = false; $("err").textContent = "Could not load leaderboard data (" + e.message + "). Try again in a minute."; $("updated").textContent = "No data yet"; });
+})();
+</script>
+</body>
+</html>
+
+<!-- published 2026-12-06T16:14:45Z run 47671453046 -->
