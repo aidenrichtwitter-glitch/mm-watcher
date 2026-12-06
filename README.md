@@ -29,7 +29,7 @@ mmwatcher/
   context.py       size-vs-median and dormancy context from SQLite history
   followups.py     ~1h price follow-up as a Telegram reply to the original alert
   digest.py        daily digest at 00:00 UTC (6 PM CST)
-  cards.py         card layout (headline, tags, heat bar, buttons, expandable) · scoreboard.py pinned board · recap.py 8 AM CST recap · marketdata.py + minichart.py price line / chart
+  leaderboard.py   public Pages JSON (1h/24h/7d/30d net flow) · cards.py         card layout (headline, tags, heat bar, buttons, expandable) · scoreboard.py pinned board · recap.py 8 AM CST recap · marketdata.py + minichart.py price line / chart
   formatter.py     message templates (+ optional flags)                           (pure; unit-tested)
   sinks/           telegram (sendMessage only), webhook (JSON events for OpenGrid systems), stdout
   engine.py cli.py poll loop, heartbeat, health file, SIGTERM graceful stop, SIGHUP reload
@@ -97,6 +97,7 @@ sudo systemctl restart mm-watcher    # graceful (SIGTERM, up to 120 s)
 | `scoreboard` | one pinned message with each firm's 24h net exchange flow, edited about every 20 min (needs the bot's **Pin messages** admin right to pin) |
 | `mini_chart` | 🐋 ($5M+) cards go out as a photo: ~6h price chart with the transfer marked, the card as caption |
 | `daily_recap` | 8 AM CST: top moves, net flow per firm, price since each "possible sell/buy" guess (neutral, not proof) |
+| `leaderboard` | public GitHub Pages page (https://aidenrichtwitter-glitch.github.io/mm-watcher/) of net exchange flow per firm over 1h / 24h / 7d / 30d; a 📊 Leaderboard URL button on cards, the scoreboard and the recap. Republished at most every 15 min as a single-commit `gh-pages` branch |
 | `topics_routing` | **off by default**: route BTC / ETH / Stables / Hyperliquid / Digest to forum topics (`telegram.topics`) |
 `format.entity_emoji` / `format.hashtags` (also on) add 🧊/🦘… per firm and `#Wintermute`. `python -m mmwatcher once --sink stdout --force-followups --digest-now` previews follow-ups and the digest without waiting.
 

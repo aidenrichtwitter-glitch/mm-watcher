@@ -15,6 +15,7 @@ from .digest import Digest
 from .marketdata import MarketData
 from .recap import Recap
 from .scoreboard import Scoreboard
+from .leaderboard import Leaderboard
 from .followups import FollowUps
 from .chains import build_chains
 from .chains.base import Context
@@ -68,6 +69,7 @@ class Engine:
         self.market = MarketData(self.http, self.cfg)
         self.recap = Recap(self.cfg, self.state, self.registry, self.formatter, self.sinks, self.pricing, self.market)
         self.scoreboard = Scoreboard(self.cfg, self.state, self.registry, self.formatter, self.sinks)
+        self.leaderboard = Leaderboard(self.cfg, self.state, self.registry, self.formatter)
         self.matcher = Matcher(self.cfg, self.state, self.sinks)
         self.aggregator = Aggregator(self.cfg, self.state)
         self.holdings = Holdings(self.cfg, self.state, self.registry, self.http, self.pricing)
@@ -135,6 +137,7 @@ class Engine:
     def housekeeping(self, first_ever: bool = False):
         """Lower-priority extras that run after alerts went out: message edits, holdings rotation, weekly report."""
         for name, fn in (("edits", self.matcher.apply_edits), ("scoreboard", self.scoreboard.maybe_update), ("recap", self.recap.maybe_send),
+                         ("leaderboard", self.leaderboard.write),
                          ("holdings", self.holdings.run), ("weekly", self.weekly.maybe_send)):
             if self.ctx.stopping and name == "holdings": continue
             if first_ever and name == "scoreboard": continue            # silent baseline run: nothing is posted yet

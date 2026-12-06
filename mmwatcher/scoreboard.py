@@ -68,8 +68,9 @@ class Scoreboard:
         stamp = f"🕒 Updated {cst_stamp(now)}"
         html = body + "\n" + tail_det + "\n" + stamp
         h = hashlib.sha1((body + tail_det).encode()).hexdigest()
-        from .cards import to_plain
-        return Message(html=html, plain=to_plain(html), alerts=[], kind="scoreboard", silent=True, category="Digest"), h
+        from .cards import nav_buttons, to_plain
+        btns = [nav_buttons(self.fmt)] if (self.fmt.on("url_buttons") and nav_buttons(self.fmt)) else None
+        return Message(html=html, plain=to_plain(html), alerts=[], kind="scoreboard", silent=True, category="Digest", buttons=btns), h
 
     # ------------------------------------------------------------------ pin / create / edit
     def _pin(self, sink, mid, st, now) -> None:
@@ -86,7 +87,7 @@ class Scoreboard:
         ok, ids = deliver([sink], msg)
         if not ok or not ids: return False
         self.state.add_post_time("scoreboard")
-        st.update({"message_id": ids[0][1], "sink": sink.name, "last_ts": now, "hash": h, "fails": 0, "created_ts": now})
+        st.update({"message_id": ids[0][1], "sink": sink.name, "last_ts": now, "hash": h, "fails": 0, "created_ts": now, "buttons": msg.buttons})
         if self.c.get("pin", True): self._pin(sink, ids[0][1], st, now)
         self.last_action = "created"; log.info("SCOREBOARD created (message %s)", ids[0][1]); return True
 
@@ -100,16 +101,17 @@ class Scoreboard:
             ok = self._create(sink, st, now); self.state.set("scoreboard", st); return "created" if ok else "failed"
         if self.c.get("pin", True) and not (st.get("pin") or {}).get("ok") and now - (st.get("pin") or {}).get("ts", 0) >= self.c["pin_retry_hours"] * 3600:
             self._pin(sink, st["message_id"], st, now)
-        if now - st.get("last_ts", 0) < self.c["min_interval_min"] * 60:
-            self.state.set("scoreboard", st); return "skipped"
         msg, h = self.build(now)
-        if h == st.get("hash") and now - st.get("last_ts", 0) < self.c["refresh_unchanged_min"] * 60:
+        buttons_changed = msg.buttons != st.get("buttons")          # format upgrade (e.g. a new Leaderboard button): edit even inside the interval
+        if not buttons_changed and now - st.get("last_ts", 0) < self.c["min_interval_min"] * 60:
+            self.state.set("scoreboard", st); return "skipped"
+        if not buttons_changed and h == st.get("hash") and now - st.get("last_ts", 0) < self.c["refresh_unchanged_min"] * 60:
             self.state.set("scoreboard", st); return "skipped"
         ok = False
-        try: ok = bool(sink.edit(st["message_id"], msg.html))
+        try: ok = bool(sink.edit(st["message_id"], msg.html, buttons=msg.buttons))
         except Exception as e: log.error("scoreboard edit error: %s", type(e).__name__)
         if ok:
-            st.update({"last_ts": now, "hash": h, "fails": 0}); self.state.add_post_time("scoreboard_edit"); res = "edited"
+            st.update({"last_ts": now, "hash": h, "fails": 0, "buttons": msg.buttons}); self.state.add_post_time("scoreboard_edit"); res = "edited"
         else:
             st["fails"] = st.get("fails", 0) + 1; st["last_ts"] = now; res = "failed"       # also paces retries by the edit interval
             if st["fails"] >= 3:

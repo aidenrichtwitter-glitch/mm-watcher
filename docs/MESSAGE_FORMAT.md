@@ -16,7 +16,7 @@ Direction labels are guesses from      <- the ONE disclaimer (italic)
 on-chain flow, not confirmed trades.
 #Wintermute                            <- hashtags: one final line
 [🔎 Tx] [📈 Chart] [👛 Wallet]
-[⚡ Trade on OpenGrid]
+[📊 Leaderboard] [⚡ Trade on OpenGrid]
 ```
 
 Mobile first: ~35 characters per line, no card line wraps past 2 lines, one blank line between cards, `NBSP` inside "BTC $91,240" and "(−0.8% 1h)" so they never split.
@@ -74,3 +74,17 @@ Unset ids are ignored, so enabling it half-configured never fails. The group mus
 ## Previewing locally
 
 `python -m mmwatcher demo --samples [--png-dir DIR]` prints a whale card, a batch, the scoreboard and the recap with made-up data through the stdout sink (no network, nothing posted) and can write a sample chart PNG.
+
+
+## Leaderboard (GitHub Pages)
+
+Public page: https://aidenrichtwitter-glitch.github.io/mm-watcher/ (`leaderboard.url`). Net exchange flow per tracked firm over 1h, 24h, 7d and 30d (deposits, withdrawals, net), with a per-chain/token breakdown. Times in CST. Same disclaimer as the scoreboard; **no hit-rate percentages**. Windows longer than the collected history show "collecting data since &lt;date&gt;".
+
+Each oneshot run writes `data/leaderboard.json`. `scripts/pages_sync.sh` force-pushes it with `pages/index.html` as the only commit on `gh-pages` (history never grows), at most every `leaderboard.min_interval_min` (15). A change to the HTML is published immediately. The page is a single static file (dark, mobile-first, no external trackers or fonts) that fetches `leaderboard.json`.
+
+A **📊 Leaderboard** URL button (never a bot command, never callback data — Success Bot already owns the update stream on this token) is added:
+- on alert cards, second row next to Trade on OpenGrid (Tx / Chart / Wallet stay on the first row, tidy on a phone);
+- on the pinned scoreboard (the next edit attaches `reply_markup`; a button-set change is allowed even inside the 20-minute edit interval);
+- on the daily recap.
+
+Switch off with `features.leaderboard: false`.

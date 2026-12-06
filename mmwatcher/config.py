@@ -62,6 +62,7 @@ DEFAULTS = {
         "scoreboard": True,       # one pinned message with each firm's 24h net exchange flow, edited every ~20 min
         "mini_chart": True,       # whale (>= card.whale_usd) cards: ~6h price chart with the transfer marked (sendPhoto)
         "daily_recap": True,      # 8 AM CST: top moves, net flow per firm, how the guesses looked since
+        "leaderboard": True,      # public GitHub Pages leaderboard + 📊 Leaderboard URL button (never a bot command; Success Bot already owns the update stream)
         "topics_routing": False,  # forum topics per category (telegram.topics); OFF until the group has Topics + ids are set
     },
     "tiers": {                    # Telegram best practice: notify only for high-signal messages
@@ -81,6 +82,10 @@ DEFAULTS = {
     "card": {"top_n": 5, "dolphin_usd": 1_000_000, "whale_usd": 5_000_000, "opengrid_url": "https://opengrid.us"},     # badge sizes: <1M 🐟, 1-5M 🐬, 5M+ 🐋
     "scoreboard": {"window_hours": 24, "min_interval_min": 20, "refresh_unchanged_min": 60, "pin": True, "pin_retry_hours": 6, "max_resend": 1},
     "recap": {"hour_cst": 8, "top_moves": 5, "max_calls": 6},
+    "leaderboard": {"url": "https://aidenrichtwitter-glitch.github.io/mm-watcher/",
+                    "min_interval_min": 15,          # Pages republish at most this often (force-push, single commit)
+                    "windows": {"1h": 3600, "24h": 86400, "7d": 604800, "30d": 2592000},
+                    "breakdown_top": 8},
     "market": {"timeout_sec": 8, "chart_hours": 6},
     "matched_flows": {"window_hours": 12, "min_ratio": 0.5, "edit_original": True},     # 12h / 50% are OUR defaults, not researched values
     "trade_flow": {"symbols": ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "LINK", "UNI", "AAVE", "AVAX", "ARB", "OP", "PEPE", "WIF", "ENA", "SUI", "TRX", "LTC"],
@@ -142,6 +147,6 @@ def load(path=None) -> Config:
 def formatter_opts(cfg):
     """Flatten the config sections the Formatter needs."""
     o = dict(cfg["format"]); o.update(cfg["features"])
-    o["card"] = cfg["card"]; o["show_base_rate_badge"] = bool(cfg["format"].get("show_base_rate_badge", False))
+    o["card"] = cfg["card"]; o["leaderboard_cfg"] = cfg.get("leaderboard") or {}; o["show_base_rate_badge"] = bool(cfg["format"].get("show_base_rate_badge", False))
     o["stablecoins"] = cfg["stablecoins"]; o["agg_max_links"] = cfg["aggregate"]["max_links"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
     return o

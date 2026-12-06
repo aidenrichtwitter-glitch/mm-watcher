@@ -200,6 +200,27 @@ class Group:
                 else: lines.append("   " + e(txt))
         return "\n".join(lines)
 
+def leaderboard_url(f) -> Optional[str]:
+    if not f.on("leaderboard"): return None
+    u = (f.o.get("leaderboard_cfg") or {}).get("url") or "https://aidenrichtwitter-glitch.github.io/mm-watcher/"
+    return u.rstrip("/") + "/"
+
+def leaderboard_button(f) -> Optional[dict]:
+    u = leaderboard_url(f)
+    return {"text": "📊 Leaderboard", "url": u} if u else None
+
+def opengrid_button(f) -> dict:
+    url = (f.o.get("card") or {}).get("opengrid_url") or "https://opengrid.us"
+    return {"text": "⚡ Trade on OpenGrid", "url": url}
+
+def nav_buttons(f) -> List[dict]:
+    """Second row, tidy on a phone: Leaderboard + OpenGrid (URL buttons only)."""
+    row = []
+    b = leaderboard_button(f)
+    if b: row.append(b)
+    row.append(opengrid_button(f))
+    return row
+
 def buttons_for(f, big: Alert) -> Optional[List[List[dict]]]:
     from .formatter import tx_link
     if not f.on("url_buttons"): return None
@@ -208,8 +229,7 @@ def buttons_for(f, big: Alert) -> Optional[List[List[dict]]]:
     if ch: row.append({"text": "📈 Chart", "url": ch})
     w = wallet_url(big)
     if w: row.append({"text": "👛 Wallet", "url": w})
-    url = (f.o.get("card") or {}).get("opengrid_url", "https://opengrid.us")
-    return [row, [{"text": "⚡ Trade on OpenGrid", "url": url}]]
+    return [row, nav_buttons(f)]
 
 def card_message(f, alerts: List[Alert], netflows=None, market: Optional[Dict[str, dict]] = None) -> Message:
     """Build the redesigned message. Falls back to fewer cards until the HTML fits Telegram's 4096 limit."""

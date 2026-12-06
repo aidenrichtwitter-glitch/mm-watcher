@@ -58,6 +58,7 @@ features:                            # message features, each switchable on its 
   scoreboard: true                   # pinned live scoreboard (scoreboard: section)
   mini_chart: true                   # ~6h price chart on 🐋 cards (matplotlib, sendPhoto)
   daily_recap: true                  # 8 AM CST recap (recap: section)
+  leaderboard: true                  # public GitHub Pages leaderboard + 📊 Leaderboard URL button
   topics_routing: false              # forum topics per category; set telegram.topics ids first
   group_bursts: true                 # same entity+exchange+direction+chain in one batch -> one line, numbered tx links (tx¹ tx² ...)
   chart_links: true                  # 📈 DexScreener (tokens) / TradingView (BTC, ETH, SOL, BNB); none for stablecoins

@@ -1,0 +1,92 @@
+"""Public leaderboard (feature `leaderboard`): net exchange flow per tracked firm over 1h / 24h / 7d / 30d.
+
+The watcher writes a small JSON file each run; `scripts/pages_sync.sh` force-pushes it (with the static page) as the only commit
+on `gh-pages`, at most every `leaderboard.min_interval_min` (default 15). The page is https://aidenrichtwitter-glitch.github.io/mm-watcher/
+(override with `leaderboard.url`). Windows that are longer than the collected history are marked incomplete
+("collecting data since <date>"). No hit-rate percentages. Flows = alerted exchange deposits/withdrawals of tracked wallets only.
+"""
+from __future__ import annotations
+import json, logging, os, time
+from collections import defaultdict
+from typing import Optional
+from .scoreboard import cst_stamp
+
+log = logging.getLogger("mmw.leaderboard")
+NOTE = "Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade."
+DEFAULT_WINDOWS = {"1h": 3600, "24h": 86400, "7d": 604800, "30d": 2592000}
+WINDOW_ORDER = ("1h", "24h", "7d", "30d")
+
+def _usd(x) -> float:
+    return round(float(x or 0), 2)
+
+def _triple(dep, wd):
+    dep, wd = _usd(dep), _usd(wd)
+    return {"dep": dep, "wd": wd, "net": _usd(dep - wd)}
+
+class Leaderboard:
+    def __init__(self, cfg, state, registry, formatter=None):
+        self.cfg, self.state, self.reg, self.fmt = cfg, state, registry, formatter
+    def enabled(self): return bool(self.cfg["features"].get("leaderboard"))
+    @property
+    def c(self): return self.cfg.get("leaderboard") or {}
+    def url(self) -> str:
+        return (self.c.get("url") or "https://aidenrichtwitter-glitch.github.io/mm-watcher/").rstrip("/") + "/"
+    def windows(self):
+        w = self.c.get("windows") or DEFAULT_WINDOWS
+        return [(k, int(w[k])) for k in WINDOW_ORDER if k in w]
+
+    def _start(self, now: float) -> Optional[float]:
+        """Earliest moment we have data for (first logged alert, else the stored history:start)."""
+        t = self.state.earliest_alert_ts()
+        marked = self.state.get("history:start")
+        cands = [x for x in (t, marked) if isinstance(x, (int, float)) and x > 0]
+        return min(cands) if cands else None
+
+    def _mark_start(self, now: float):
+        if self.state.get("history:start") is None:
+            self.state.set("history:start", self.state.earliest_alert_ts() or now)
+
+    def build(self, now=None) -> dict:
+        now = now or time.time()
+        self._mark_start(now)
+        start = self._start(now)
+        wins = self.windows()
+        topn = int(self.c.get("breakdown_top", 8))
+        emo_map = (self.fmt.o.get("entity_emoji_map") or {}) if self.fmt else {}
+        entities = sorted({w.entity for w in self.reg.watch})
+        win_meta = {}
+        for name, sec in wins:
+            complete = bool(start is not None and (now - start) >= sec - 60)    # 60s slack so a just-matured window counts
+            win_meta[name] = {"seconds": sec, "complete": complete,
+                              "collecting_since": cst_stamp(start) if start and not complete else None,
+                              "collecting_since_ts": (start if start and not complete else None)}
+        firms = []
+        totals = {name: {"dep": 0.0, "wd": 0.0, "net": 0.0} for name, _ in wins}
+        for ent in entities:
+            row = {"entity": ent, "emoji": emo_map.get(ent, ""), "windows": {}, "breakdown": {}}
+            for name, sec in wins:
+                since = now - sec
+                dep, wd = self.state.flow_sums(ent, since, now)
+                t = _triple(dep, wd); row["windows"][name] = t
+                totals[name]["dep"] = _usd(totals[name]["dep"] + t["dep"])
+                totals[name]["wd"] = _usd(totals[name]["wd"] + t["wd"])
+                totals[name]["net"] = _usd(totals[name]["dep"] - totals[name]["wd"])
+                br = self.state.flow_breakdown(ent, since, now)[:topn]
+                row["breakdown"][name] = [{"chain": c, "symbol": s, **_triple(d, w)} for c, s, d, w in br]
+            firms.append(row)
+        firms.sort(key=lambda r: -abs(r["windows"].get("24h", {}).get("net") or 0))
+        return {"updated_ts": now, "updated": cst_stamp(now),
+                "collecting_since_ts": start, "collecting_since": cst_stamp(start) if start else None,
+                "windows": win_meta, "firms": firms, "totals": {k: _triple(v["dep"], v["wd"]) for k, v in totals.items()},
+                "note": NOTE, "url": self.url()}
+
+    def write(self, path=None, now=None) -> Optional[dict]:
+        if not self.enabled(): return None
+        data = self.build(now)
+        path = path or os.path.join(self.cfg["state"]["dir"], "leaderboard.json")
+        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f: json.dump(data, f, separators=(",", ":"))
+        os.replace(tmp, path)
+        log.info("leaderboard.json written (%d firms, since %s)", len(data["firms"]), data["collecting_since"] or "n/a")
+        return data

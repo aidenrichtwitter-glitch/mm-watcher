@@ -88,6 +88,21 @@ class State:
         for kind, usd in self.db.execute("SELECT kind, SUM(usd) FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('deposit','withdrawal') AND key NOT LIKE 'agg:%' GROUP BY kind", (entity, since, until)):
             out[kind] = usd or 0.0
         return out["deposit"], out["withdrawal"]
+    def earliest_alert_ts(self) -> Optional[float]:
+        r = self.db.execute("SELECT MIN(ts) FROM alerts_log").fetchone()
+        return r[0] if r and r[0] is not None else None
+    def flow_breakdown(self, entity, since, until):
+        """[(chain, symbol, dep_usd, wd_usd)] for exchange-flow alerts, largest |net| first."""
+        acc = {}
+        for js, kind, usd in self.db.execute("SELECT json, kind, usd FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('deposit','withdrawal') AND key NOT LIKE 'agg:%'", (entity, since, until)):
+            try: a = json.loads(js)
+            except Exception: a = {}
+            key = (a.get("chain") or "?", a.get("symbol") or "?")
+            d, w = acc.get(key, (0.0, 0.0))
+            if kind == "deposit": d += usd or 0
+            else: w += usd or 0
+            acc[key] = (d, w)
+        return sorted(((c, s, d, w) for (c, s), (d, w) in acc.items()), key=lambda r: -abs(r[2] - r[3]))
     # --- price follow-ups
     def followup_add(self, a: Alert, due_ts, message_id, sink):
         self.db.execute("INSERT OR IGNORE INTO followups(key,due_ts,message_id,sink,json) VALUES(?,?,?,?,?)", (a.key, due_ts, message_id, sink, json.dumps(a.to_dict()))); self.db.commit()

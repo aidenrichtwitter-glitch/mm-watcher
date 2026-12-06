@@ -85,7 +85,9 @@ class Recap:
         det.append(f"<i>{_html.escape(NOTE)}</i>")
         body = "\n".join(vis); inner = "\n".join(det)
         html = body + ("\n<blockquote expandable>" + inner + "</blockquote>" if f.on("expandable") else "\n\n" + inner)
-        return Message(html=html, plain=to_plain(html), alerts=[], kind="recap", silent=True, category="Digest")
+        from .cards import nav_buttons
+        btns = [nav_buttons(f)] if (f.on("url_buttons") and nav_buttons(f)) else None
+        return Message(html=html, plain=to_plain(html), alerts=[], kind="recap", silent=True, category="Digest", buttons=btns)
 
     # ------------------------------------------------------------------ schedule
     def maybe_send(self, now=None) -> bool:

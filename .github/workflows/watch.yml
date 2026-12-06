@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write              # only used to push the `state` branch
+  contents: write              # state branch + gh-pages (leaderboard)
+  pages: write                 # enable / update GitHub Pages source if needed
 
 concurrency:
   group: mm-watcher            # runs never overlap; a waiting run is kept instead of cancelled
@@ -43,3 +44,6 @@ jobs:
       - name: Save state
         if: always()
         run: scripts/state_sync.sh push
+      - name: Publish leaderboard (gh-pages, at most every ~15 min)
+        if: success()
+        run: scripts/pages_sync.sh push

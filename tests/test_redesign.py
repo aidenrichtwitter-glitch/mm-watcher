@@ -97,8 +97,10 @@ def test_matched_badge_stays_visible():
 def test_buttons_tx_chart_wallet_trade():
     m = F().message([A()], None, MKT)
     flat = [b for row in m.buttons for b in row]
-    assert [b["text"] for b in flat] == ["🔎 Tx", "📈 Chart", "👛 Wallet", "⚡ Trade on OpenGrid"]
-    assert flat[0]["url"] == "https://mempool.space/tx/" + "ab" * 32 and flat[2]["url"] == "https://mempool.space/address/bc1qwallet" and flat[3]["url"] == "https://opengrid.us"
+    assert [b["text"] for b in flat] == ["🔎 Tx", "📈 Chart", "👛 Wallet", "📊 Leaderboard", "⚡ Trade on OpenGrid"]
+    assert m.buttons[0][0]["url"] == "https://mempool.space/tx/" + "ab" * 32 and m.buttons[0][2]["url"] == "https://mempool.space/address/bc1qwallet"
+    assert m.buttons[1][0]["url"] == "https://aidenrichtwitter-glitch.github.io/mm-watcher/" and m.buttons[1][1]["url"] == "https://opengrid.us"
+    assert len(m.buttons) == 2 and len(m.buttons[0]) == 3 and len(m.buttons[1]) == 2     # tidy on a phone: 3 + 2
     assert all(set(b) == {"text", "url"} for b in flat)                                 # URL buttons only: no callback_data
     assert F(url_buttons=False).message([A()]).buttons is None
 
@@ -419,3 +421,67 @@ def test_scoreboard_and_recap_lines_are_short_too():
     for ln in visible_lines(sb.build(now)[0].html): assert len(ln) <= 60, ln
     cfg, s, rec, rc = recap_env(); now = cst(2026, 12, 6, 8, 2); seed(s, now); s.log_alert(A(5, kind="deposit", usd=5_560_000, ts=now - 7200, key="k5"))
     for ln in visible_lines(rc.build(now).html): assert len(ln) <= 60, ln
+
+# ------------------------------------------------------------------ leaderboard (Pages JSON + buttons)
+from mmwatcher.leaderboard import Leaderboard, NOTE as LB_NOTE
+from mmwatcher.cards import leaderboard_button, nav_buttons
+
+def test_leaderboard_json_windows_breakdown_and_partial_history():
+    cfg, s, rec, sb = sb_env(); now = time.time(); seed(s, now)
+    lb = Leaderboard(cfg, s, sb.reg, sb.fmt)
+    d = lb.build(now)
+    assert d["note"] == LB_NOTE and "updated" in d and d["updated"].endswith("CST")
+    assert "%" not in d["note"] and "hit rate" not in json.dumps(d).lower()
+    assert list(d["windows"]) == ["1h", "24h", "7d", "30d"]
+    assert d["windows"]["1h"]["complete"] is True and d["windows"]["7d"]["complete"] is False and d["windows"]["30d"]["complete"] is False
+    assert d["windows"]["7d"]["collecting_since"] and "CST" in d["windows"]["7d"]["collecting_since"]
+    wm = next(f for f in d["firms"] if f["entity"] == "Wintermute")
+    assert wm["windows"]["24h"]["dep"] == 7_800_000 and wm["windows"]["24h"]["wd"] == 1_200_000 and wm["windows"]["24h"]["net"] == 6_600_000
+    assert wm["windows"]["1h"]["wd"] == 0                 # the withdrawal is 2h old
+    assert wm["windows"]["30d"]["dep"] == 16_800_000      # includes the 25h-old $9M deposit
+    btc = [b for b in wm["breakdown"]["24h"] if b["symbol"] == "BTC" and b["chain"] == "bitcoin"][0]
+    assert btc["dep"] == 7_800_000 and btc["wd"] == 1_200_000
+    jump = next(f for f in d["firms"] if f["entity"] == "Jump Trading")
+    assert jump["windows"]["24h"]["net"] == -2_100_000
+    gsr = next(f for f in d["firms"] if f["entity"] == "GSR")
+    assert gsr["windows"]["24h"] == {"dep": 0, "wd": 0, "net": 0}     # quiet firm still listed
+    assert d["totals"]["24h"]["net"] == 4_500_000
+    path = str(__import__("tempfile").mkdtemp() + "/leaderboard.json")
+    assert lb.write(path, now)["firms"] and json.load(open(path))["updated_ts"] == now
+
+def test_leaderboard_flag_off_and_empty_start():
+    cfg, s, rec, sb = sb_env(); cfg["features"]["leaderboard"] = False
+    assert Leaderboard(cfg, s, sb.reg, sb.fmt).write("/tmp/no-lb.json") is None
+    cfg["features"]["leaderboard"] = True
+    d = Leaderboard(cfg, s, sb.reg, sb.fmt).build(time.time())
+    assert d["collecting_since_ts"] and all(f["windows"]["24h"]["net"] == 0 for f in d["firms"])
+    assert d["windows"]["1h"]["complete"] is False          # no alerts yet: every window is still collecting
+
+def test_leaderboard_button_on_cards_scoreboard_and_recap():
+    cfg, s, rec, sb = sb_env(); now = time.time(); seed(s, now)
+    m, _ = sb.build(now)
+    assert m.buttons == [[{"text": "📊 Leaderboard", "url": "https://aidenrichtwitter-glitch.github.io/mm-watcher/"},
+                          {"text": "⚡ Trade on OpenGrid", "url": "https://opengrid.us"}]]
+    rc = Recap(cfg, s, sb.reg, sb.fmt, [rec], Px(), None)
+    assert rc.build(now).buttons == m.buttons
+    f = F(); assert leaderboard_button(f)["url"].endswith("/mm-watcher/")
+    cfg["features"]["leaderboard"] = False; f2 = Formatter(cfgmod.formatter_opts(cfg))
+    assert leaderboard_button(f2) is None and nav_buttons(f2) == [{"text": "⚡ Trade on OpenGrid", "url": "https://opengrid.us"}]
+    assert "📊 Leaderboard" not in [b["text"] for row in (f2.message([A()]).buttons or []) for b in row]
+
+def test_scoreboard_edit_attaches_new_buttons_even_inside_the_interval():
+    cfg, s, rec, sb = sb_env(); now = time.time(); seed(s, now)
+    cfg["features"]["leaderboard"] = False; sb.fmt.o["leaderboard"] = False
+    assert sb.maybe_update(now) == "created"
+    assert rec.msgs[0].buttons == [[{"text": "⚡ Trade on OpenGrid", "url": "https://opengrid.us"}]]
+    cfg["features"]["leaderboard"] = True; sb.fmt.o["leaderboard"] = True
+    assert sb.maybe_update(now + 60) == "edited"            # < 20 min, but the button set changed
+    assert rec.edits[0][2][0][0]["text"] == "📊 Leaderboard"
+    assert sb.maybe_update(now + 120) == "skipped"          # same buttons + same numbers: still paced
+
+def test_leaderboard_page_is_self_contained():
+    html = __import__("pathlib").Path(__file__).parent.parent.joinpath("pages/index.html").read_text()
+    assert "OpenGrid" in html and "https://opengrid.us" in html and "leaderboard.json" in html
+    assert "Tracked wallets, alerted flows only" in html and "guess" in html
+    assert "<script src" not in html and "googleapis" not in html and "cdn." not in html
+    assert "google-analytics" not in html.lower() and "googletagmanager" not in html
