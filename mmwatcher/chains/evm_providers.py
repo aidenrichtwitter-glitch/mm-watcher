@@ -5,6 +5,7 @@ import os, re, time, datetime
 from dataclasses import dataclass
 from typing import Callable, List, Optional
 from ..http import Http
+from ..labels import exchange_from_tags
 
 @dataclass
 class EvmEvent:
@@ -19,18 +20,10 @@ class EvmEvent:
 def parse_iso(s): return datetime.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
 
 def blockscout_exchange_tag(obj) -> Optional[str]:
-    """Exchange name from Blockscout address metadata tags (requires the generic 'Exchange' tag)."""
-    try:
-        tags = (obj.get("metadata") or {}).get("tags") or []
-        if not any(t.get("slug") == "exchange" for t in tags): return None
-        for t in tags:
-            if t.get("tagType") == "name":
-                m = (t.get("meta") or {}).get("main_entity")
-                if m: return m
-                n = (t.get("name") or "").split(":")[0]
-                return re.sub(r"[\s\d]+$", "", n).strip() or None
-    except Exception: pass
-    return None
+    """Exchange name from tags embedded in a Blockscout address object. Broadened beyond the generic 'Exchange' tag: hot/cold wallets and
+    'X Deposit' deposit addresses whose NAME is a known venue count too (see labels.py). Empty for most addresses: AddressLabels fills the gap."""
+    try: return exchange_from_tags(obj)
+    except Exception: return None
 
 ENDPOINTS = ("tx", "token", "internal")
 
@@ -87,7 +80,7 @@ class BlockscoutProvider:
                     tokaddr = tok.get("address_hash") or tok.get("address") or ""
                     id_, dd = f"{h}:{it['log_index']}", f"{self.chain}:{h}:{it['log_index']}"
                 out.append(EvmEvent(id_, dd, ts, h, fr["hash"], to["hash"], blockscout_exchange_tag(fr), blockscout_exchange_tag(to),
-                                    bool(fr.get("is_contract")), bool(to.get("is_contract")), to.get("ens_domain_name"), fr.get("ens_domain_name"),
+                                    bool(fr.get("is_contract")), bool(to.get("is_contract")), to.get("ens_domain_name") or to.get("name"), fr.get("ens_domain_name") or fr.get("name"),
                                     sym, amt, amt * price if price else None, tokaddr))
             except Exception:
                 continue

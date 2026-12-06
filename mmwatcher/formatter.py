@@ -84,10 +84,11 @@ class Formatter:
             return f"🟠 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · deposit" + ("" if matched else ", possible sell (guess)")
         if a.kind == "withdrawal":
             return f"🟢 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · withdrawal" + ("" if matched else ", possible buy (guess)")
+        unk = " to unknown wallet, possible client/OTC" if self.on("unknown_flows") and a.cp_kind == "unknown" else ""
         if a.kind == "out":
-            return f"🔷 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer"
+            return f"🔷 {self._tag(a)}{a.entity} → {a.cp}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer" + (unk or "")
         if a.kind == "in":
-            return f"🔷 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer"
+            return f"🔷 {a.cp} → {self._tag(a)}{a.entity}: {a.amt} (${fmt_num(a.usd)}) on {c} · large transfer" + (unk.replace(" to ", " from ", 1) if unk else "")
         if a.kind == "swap":
             verb = {"buy": f"BOUGHT {a.symbol}", "sell": f"SOLD {a.symbol}"}.get(a.side, "swapped")
             ev = " (Swap event)" if a.extra else ""

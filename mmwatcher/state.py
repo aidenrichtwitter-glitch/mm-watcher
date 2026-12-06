@@ -4,6 +4,7 @@ from __future__ import annotations
 import json, os, sqlite3, time
 from typing import Iterable, List, Optional, Set, Tuple
 from .models import Alert
+from .classify import out_in_class, UNKNOWN
 
 class State:
     def __init__(self, path: str):
@@ -24,6 +25,7 @@ class State:
         CREATE TABLE IF NOT EXISTS holdings(wallet TEXT, chain TEXT, entity TEXT, token TEXT, symbol TEXT, amount REAL, usd REAL, ts REAL, PRIMARY KEY(wallet, chain, token));
         CREATE TABLE IF NOT EXISTS holdings_daily(day TEXT, entity TEXT, usd REAL, PRIMARY KEY(day, entity));
         CREATE TABLE IF NOT EXISTS followups(key TEXT PRIMARY KEY, due_ts REAL, message_id INTEGER, sink TEXT, json TEXT, attempts INTEGER DEFAULT 0, done INTEGER DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS addr_labels(chain TEXT, addr TEXT, ts REAL, exchange TEXT, PRIMARY KEY(chain, addr));
         """)
         try: self.db.execute("ALTER TABLE messages ADD COLUMN meta TEXT")      # older state.db files (state branch) lack it
         except sqlite3.OperationalError: pass
@@ -52,6 +54,7 @@ class State:
         self.db.execute("DELETE FROM history WHERE ts<?", (now - 30 * 86400,))
         self.db.execute("DELETE FROM alerts_log WHERE ts<?", (now - 30 * 86400,))
         self.db.execute("DELETE FROM followups WHERE done=1 AND due_ts<?", (now - 86400,))
+        self.db.execute("DELETE FROM addr_labels WHERE ts<?", (now - 60 * 86400,))
         self.db.commit()
     def pending_keys(self) -> Set[str]: return {r[0] for r in self.db.execute("SELECT key FROM pending")}
     def pending_add(self, a: Alert):
@@ -103,6 +106,30 @@ class State:
             else: w += usd or 0
             acc[key] = (d, w)
         return sorted(((c, s, d, w) for (c, s), (d, w) in acc.items()), key=lambda r: -abs(r[2] - r[3]))
+    def unknown_rows(self, entity, since, until, firms: Iterable[str]) -> List[Tuple[float, str, float, str, str]]:
+        """[(ts, kind, usd, chain, symbol)] of out/in alerts whose counterparty is an UNLABELED wallet (not an exchange, not a tracked firm).
+        kind 'out' = sent to the unknown wallet, 'in' = received from it. Aggregate rows are skipped (their parts are logged individually)."""
+        firms = set(firms); rows = []
+        for ts, kind, usd, js in self.db.execute("SELECT ts, kind, usd, json FROM alerts_log WHERE entity=? AND ts>=? AND ts<=? AND kind IN ('out','in') AND key NOT LIKE 'agg:%' ORDER BY ts", (entity, since, until)):
+            try: a = json.loads(js)
+            except Exception: a = {}
+            if a.get("extra") == "reclassified:internal": continue
+            if out_in_class(kind, a.get("cp") or "", a.get("cp_kind") or "", firms) == UNKNOWN:
+                rows.append((ts, kind, usd or 0.0, a.get("chain") or "?", a.get("symbol") or "?"))
+        return rows
+    def alert_reclass(self, a: Alert):
+        """Backfill: change an old row's kind/class (kind column + json)."""
+        self.db.execute("UPDATE alerts_log SET kind=?, json=? WHERE key=?", (a.kind, json.dumps(a.to_dict()), a.key))
+    # --- exchange-tag lookups (labels.py)
+    def label_get(self, chain, addrs) -> dict:
+        out = {}; addrs = list(addrs)
+        for i in range(0, len(addrs), 400):
+            ch = addrs[i:i + 400]
+            for a, ts, ex in self.db.execute(f"SELECT addr, ts, exchange FROM addr_labels WHERE chain=? AND addr IN ({','.join('?' * len(ch))})", (chain, *ch)):
+                out[a] = (ts, ex)
+        return out
+    def label_put(self, chain, rows, ts):
+        self.db.executemany("INSERT OR REPLACE INTO addr_labels VALUES(?,?,?,?)", [(chain, a, ts, ex) for a, ex in rows]); self.db.commit()
     # --- price follow-ups
     def followup_add(self, a: Alert, due_ts, message_id, sink):
         self.db.execute("INSERT OR IGNORE INTO followups(key,due_ts,message_id,sink,json) VALUES(?,?,?,?,?)", (a.key, due_ts, message_id, sink, json.dumps(a.to_dict()))); self.db.commit()

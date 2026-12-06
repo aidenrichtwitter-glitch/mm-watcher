@@ -10,7 +10,7 @@ from .cards import Group, esc_attr, to_plain
 from .formatter import CHAIN_NAME, fmt_num, fmt_price, fmt_signed_usd, tx_link
 from .marketdata import base_symbol
 from .models import Message
-from .scoreboard import cst_stamp, flow_bar
+from .scoreboard import cst_stamp, flow_bar, unlabeled_by_firm, UNLABELED_NOTE
 
 log = logging.getLogger("mmw.recap")
 CST = datetime.timezone(datetime.timedelta(hours=-6))
@@ -68,6 +68,14 @@ class Recap:
             vis.append(f"{em} {_html.escape(ent)}  {flow_bar(dep - wd, dep + wd, maxabs)}  <b>{fmt_signed_usd(dep - wd)}</b>")
             det.append(f"{em} {_html.escape(ent)}: dep ${fmt_num(dep)} · wd ${fmt_num(wd)}")
         if not rows: vis.append("No flows above the thresholds.")
+        if f.on("unknown_flows"):
+            unk = unlabeled_by_firm(self.state, sorted({w.entity for w in self.reg.watch}), since, now)
+            if unk:
+                vis.append("\n<b>Unlabeled wallets</b>\nsent to · received from (not in net)")
+                for ent, (o, i) in sorted(unk.items(), key=lambda kv: -(kv[1][0] + kv[1][1])):
+                    em = (emo.get(ent) if f.on("entity_emoji") else "") or "•"
+                    vis.append(f"{em} {_html.escape(ent)}: <b>${fmt_num(o)}</b> · ${fmt_num(i)}")
+                det.append(UNLABELED_NOTE)
         det.append("")
         det.append('<b>Price since each guess</b>\n📥 deposit = possible sell\n📤 withdrawal = possible buy')
         calls = self.calls(alerts, now)

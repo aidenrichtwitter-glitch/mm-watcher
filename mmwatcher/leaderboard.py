@@ -13,6 +13,7 @@ from .scoreboard import cst_stamp
 
 log = logging.getLogger("mmw.leaderboard")
 NOTE = "Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade."
+NOTE_UNLABELED = "Unlabeled wallets: transfers to or from addresses we could not match to an exchange or a tracked firm. Possible client/OTC, not confirmed."
 DEFAULT_WINDOWS = {"1h": 3600, "24h": 86400, "7d": 604800, "30d": 2592000}
 WINDOW_ORDER = ("1h", "24h", "7d", "30d")
 
@@ -22,6 +23,10 @@ def _usd(x) -> float:
 def _triple(dep, wd):
     dep, wd = _usd(dep), _usd(wd)
     return {"dep": dep, "wd": wd, "net": _usd(dep - wd)}
+
+def _pair(out, inn):
+    out, inn = _usd(out), _usd(inn)
+    return {"out": out, "in": inn, "net": _usd(out - inn)}
 
 class Leaderboard:
     def __init__(self, cfg, state, registry, formatter=None):
@@ -62,8 +67,13 @@ class Leaderboard:
                               "collecting_since_ts": (start if start and not complete else None)}
         firms = []
         totals = {name: {"dep": 0.0, "wd": 0.0, "net": 0.0} for name, _ in wins}
+        unk_on = bool(self.cfg["features"].get("unknown_flows")); unk_tot = {name: [0.0, 0.0] for name, _ in wins}
+        longest = max((sec for _, sec in wins), default=0)
         for ent in entities:
             row = {"entity": ent, "emoji": emo_map.get(ent, ""), "windows": {}, "breakdown": {}}
+            if unk_on:
+                urows = self.state.unknown_rows(ent, now - longest, now, entities)       # one query per firm; windows filter it
+                row["unlabeled"], row["unlabeled_breakdown"] = {}, {}
             for name, sec in wins:
                 since = now - sec
                 dep, wd = self.state.flow_sums(ent, since, now)
@@ -73,12 +83,26 @@ class Leaderboard:
                 totals[name]["net"] = _usd(totals[name]["dep"] - totals[name]["wd"])
                 br = self.state.flow_breakdown(ent, since, now)[:topn]
                 row["breakdown"][name] = [{"chain": c, "symbol": s, **_triple(d, w)} for c, s, d, w in br]
+                if unk_on:
+                    o = i = 0.0; acc = {}
+                    for ts, kind, usd, chain, sym in urows:
+                        if ts < since: continue
+                        a = acc.setdefault((chain, sym), [0.0, 0.0])
+                        if kind == "out": o += usd; a[0] += usd
+                        else: i += usd; a[1] += usd
+                    row["unlabeled"][name] = _pair(o, i)
+                    unk_tot[name][0] += o; unk_tot[name][1] += i
+                    top = sorted(acc.items(), key=lambda kv: -(kv[1][0] + kv[1][1]))[:topn]
+                    row["unlabeled_breakdown"][name] = [{"chain": c, "symbol": s, **_pair(a[0], a[1])} for (c, s), a in top]
             firms.append(row)
         firms.sort(key=lambda r: -abs(r["windows"].get("24h", {}).get("net") or 0))
-        return {"updated_ts": now, "updated": cst_stamp(now),
-                "collecting_since_ts": start, "collecting_since": cst_stamp(start) if start else None,
-                "windows": win_meta, "firms": firms, "totals": {k: _triple(v["dep"], v["wd"]) for k, v in totals.items()},
-                "note": NOTE, "url": self.url()}
+        out = {"updated_ts": now, "updated": cst_stamp(now),
+               "collecting_since_ts": start, "collecting_since": cst_stamp(start) if start else None,
+               "windows": win_meta, "firms": firms, "totals": {k: _triple(v["dep"], v["wd"]) for k, v in totals.items()},
+               "note": NOTE, "url": self.url()}
+        if unk_on:
+            out["totals_unlabeled"] = {k: _pair(*v) for k, v in unk_tot.items()}; out["note_unlabeled"] = NOTE_UNLABELED
+        return out
 
     def write(self, path=None, now=None) -> Optional[dict]:
         if not self.enabled(): return None

@@ -69,7 +69,7 @@ class Alert:
     key: str
     ts: float
     chain: str
-    kind: str       # deposit | withdrawal | out | in | bmove
+    kind: str       # deposit | withdrawal | out | in | bmove | swap | perp | internal (backfill only: hop between one firm's own wallets, never counted)
     entity: str
     cp: str         # counterparty label (exchange name / short address)
     usd: float
@@ -91,6 +91,9 @@ class Alert:
     # --- aggregate threshold (aggregate.py)
     sub: bool = False           # below the single-transfer minimum: recorded (net flow, digest) but never posted on its own
     parts: List[dict] = field(default_factory=list)    # aggregate alerts: the member transfers [{key, ts, tx, chain, usd, amount}]
+    # --- counterparty class (kinds out/in): "unknown" = unlabeled wallet (possible client/OTC), "firm" = a tracked wallet of another firm.
+    cp_kind: str = ""           # "" on rows written before this field existed: classified at read time (see classify.py)
+    cp_addr: str = ""           # full counterparty address (cp is only the label / shortened form)
 
     def to_dict(self): return asdict(self)
     @staticmethod

@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 from typing import Optional
 from .formatter import fmt_num, short
+from .labels import is_forwarder_name
 from .models import Alert, Swap, Transfer, UtxoTx
 from .swaps import side_of
 
@@ -54,17 +55,20 @@ class Rules:
             n = self.reg.exchange_name(tr.chain, c.addr) or c.exchange_tag
             if n: exch.append((n, c.amount))
         amt_txt = f"{fmt_num(tr.amount)} {tr.symbol}"
-        def mk(kind, cp):
+        def mk(kind, cp, cp_kind="", cp_addr=""):
             return Alert(tr.key, tr.ts, tr.chain, kind, tr.entity, cp, tr.usd, amt_txt, tr.tx,
-                         wallet=tr.wallet, symbol=tr.symbol, token=tr.token, amount=tr.amount)
+                         wallet=tr.wallet, symbol=tr.symbol, token=tr.token, amount=tr.amount, cp_kind=cp_kind, cp_addr=cp_addr)
         if exch:
             name = max(exch, key=lambda x: x[1])[0]
-            return self.gate(mk("deposit" if sent else "withdrawal", name), self.t("exchange_flow_usd"))
+            return self.gate(mk("deposit" if sent else "withdrawal", name, "exchange", best.addr), self.t("exchange_flow_usd"))
         if not self.t("include_other_large_transfers") or tr.usd < min(self.t("other_transfer_usd"), self.floor()): return None
-        if best.is_contract: return None            # DEX / router / bridge legs are not wallet-to-wallet transfers
+        if best.is_contract and not (self.cfg["features"].get("unknown_flows") and is_forwarder_name(best.label)):
+            return None                             # DEX / router / bridge legs are not wallet-to-wallet transfers (named deposit forwarders are kept)
         w = self.reg.watch_row(tr.chain, best.addr)
         if w and w.entity == tr.entity: return None
-        return self.gate(mk("out" if sent else "in", w.entity if w else (best.label or short(best.addr))), self.t("other_transfer_usd"))
+        if w: return self.gate(mk("out" if sent else "in", w.entity, "firm", best.addr), self.t("other_transfer_usd"))
+        # neither an exchange nor a tracked firm: an unlabeled wallet. Tracked on its own (possible client / OTC counterparty; unconfirmed).
+        return self.gate(mk("out" if sent else "in", best.label or short(best.addr), "unknown", best.addr), self.t("other_transfer_usd"))
 
     # ---------------------------------------------------------------- bitcoin
     def utxo(self, tx: UtxoTx) -> Optional[Alert]:
@@ -80,9 +84,9 @@ class Rules:
                 r = ex_btc(a)
                 if r: tot[r["exchange"]] = tot.get(r["exchange"], 0) + v
             return tot
-        def mk(kind, entity, cp, btc, extra="", wallet=""):
+        def mk(kind, entity, cp, btc, extra="", wallet="", cp_kind="", cp_addr=""):
             return Alert(key, tx.ts, "bitcoin", kind, entity, cp, btc * price, f"{fmt_num(btc)} BTC", tx.txid, extra,
-                         wallet=wallet, symbol="BTC", amount=btc)
+                         wallet=wallet, symbol="BTC", amount=btc, cp_kind=cp_kind, cp_addr=cp_addr)
         is_watch = lambda a: reg.watch_row("bitcoin", a) is not None
         mm_in = [a for a in ins if is_watch(a)]
         mm_out = [a for a in outs if is_watch(a)]
@@ -95,21 +99,23 @@ class Rules:
                 ex_tot = exch_of(ext2); dep = oth = None
                 if ex_tot:
                     nm = max(ex_tot.items(), key=lambda x: x[1])[0]; btc = sum(ex_tot.values()) / 1e8
-                    dep = self.gate(mk("deposit", ent, nm, btc, wallet=wallet), ex_min)
+                    dep = self.gate(mk("deposit", ent, nm, btc, wallet=wallet, cp_kind="exchange"), ex_min)
                     if dep and not dep.sub: return dep
                 non_ex = {a: v for a, v in ext2.items() if not ex_btc(a)}
                 other = sum(non_ex.values()) / 1e8
                 if incl and non_ex:
-                    oth = self.gate(mk("out", ent, short(max(non_ex, key=lambda a: non_ex[a])), other, wallet=wallet), other_min)
+                    top = max(non_ex, key=lambda a: non_ex[a])
+                    oth = self.gate(mk("out", ent, short(top), other, wallet=wallet, cp_kind="unknown", cp_addr=top), other_min)
                     if oth and not oth.sub: return oth
                 return dep or oth                                   # sub-minimum parts (or None)
             recv = sum(outs[a] for a in mm_out) / 1e8
             ex_in = exch_of(ins)
             if ex_in:
                 nm = max(ex_in.items(), key=lambda x: x[1])[0]
-                return self.gate(mk("withdrawal", ent, nm, recv, wallet=wallet), ex_min)
+                return self.gate(mk("withdrawal", ent, nm, recv, wallet=wallet, cp_kind="exchange"), ex_min)
             if incl:
-                return self.gate(mk("in", ent, short(max(ins, key=lambda a: ins[a])), recv, wallet=wallet), other_min)
+                top = max(ins, key=lambda a: ins[a])
+                return self.gate(mk("in", ent, short(top), recv, wallet=wallet, cp_kind="unknown", cp_addr=top), other_min)
             return None
         # ---- Binance standalone rules
         isb = lambda a: (ex_btc(a) or {}).get("exchange") == "Binance"

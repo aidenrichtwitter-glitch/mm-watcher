@@ -30,6 +30,23 @@ class EvmChain(Chain):
             cp.is_contract = self.provider.is_contract(cp.addr) if ev.usd >= self._contract_check_min() else False
         return Transfer(self.name, ev.hash, ev.ts, ev.dedupe, w.entity, w.address, "sent" if sent else "recv", ev.symbol, ev.amount, ev.usd, [cp], token=ev.token or "")
 
+    def _label_counterparties(self, fresh) -> None:
+        """Attach an exchange name to new counterparties the chain's transfer list left untagged (deposit addresses, hot wallets), via the cached
+        batch metadata lookup. Largest transfers first, so if the per-run budget runs out the big ones are checked."""
+        labels = getattr(self.ctx, "labels", None)
+        if labels is None or not labels.enabled(): return
+        reg = self.ctx.registry; floor = self._contract_check_min(); need = {}
+        for _, t in fresh:
+            if not t or (t.usd or 0) < floor: continue
+            cp = t.counterparties[0]; a = cp.addr.lower()
+            if cp.exchange_tag or reg.exchange_name(self.name, cp.addr) or reg.watch_row(self.name, cp.addr): continue
+            need[a] = max(need.get(a, 0), t.usd)
+        if not need: return
+        res = labels.resolve(self.name, sorted(need, key=lambda a: -need[a]))
+        for _, t in fresh:
+            if t and not t.counterparties[0].exchange_tag:
+                t.counterparties[0].exchange_tag = res.get(t.counterparties[0].addr.lower())
+
     def poll(self) -> List[Transfer]:
         out: List[Transfer] = []; st = self.ctx.state; cfg = self.ccfg
         for w in self.ctx.registry.watched(self.name):
@@ -48,6 +65,7 @@ class EvmChain(Chain):
                             if t: t.baseline = True; out.append(t)          # pre-existing history: feeds size/dormancy context only
                             continue
                         fresh.append((ev, t))
+                if fresh: self._label_counterparties(fresh)
                 used = set()
                 if fresh and self.ctx.cfg["features"].get("dex_swaps"):
                     stables = {x.upper() for x in self.ctx.cfg.get("stablecoins", [])}

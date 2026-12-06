@@ -23,8 +23,8 @@ DEFAULTS = {
                      "blockscout_url": "https://eth.blockscout.com/api/v2", "etherscan_chainid": 1},
         "solana": {"enabled": True, "rpc_url": "https://api.mainnet-beta.solana.com", "max_tx_per_wallet_cycle": 25},
         "bitcoin": {"enabled": True, "mempool_url": "https://mempool.space/api", "fallback_url": "https://blockstream.info/api"},
-        # stubs: need watchlist/exchange rows with chain=base|arbitrum|bsc and a reachable API (see README)
-        "base": {"enabled": False, "provider": "blockscout", "blockscout_url": "https://base.blockscout.com/api/v2", "etherscan_chainid": 8453,
+        # base is on (B2C2's EOA is active there); arbitrum / bsc stay off - they need watchlist/exchange rows and a reachable API (see README)
+        "base": {"enabled": True, "provider": "blockscout", "blockscout_url": "https://base.blockscout.com/api/v2", "etherscan_chainid": 8453,
                  "include_internal_txs": False, "token_min_holders": 300, "max_pages": 4},
         "arbitrum": {"enabled": False, "provider": "blockscout", "blockscout_url": "https://arbitrum.blockscout.com/api/v2", "etherscan_chainid": 42161,
                      "include_internal_txs": False, "token_min_holders": 300, "max_pages": 4},
@@ -62,6 +62,7 @@ DEFAULTS = {
         "scoreboard": True,       # one pinned message with each firm's 24h net exchange flow, edited every ~20 min
         "mini_chart": True,       # whale (>= card.whale_usd) cards: ~6h price chart with the transfer marked (sendPhoto)
         "daily_recap": True,      # 8 AM CST: top moves, net flow per firm, how the guesses looked since
+        "unknown_flows": True,    # transfers to/from UNLABELED wallets: own category ("to unknown wallet · possible client/OTC"), own leaderboard columns, never mixed into exchange net
         "leaderboard": True,      # public GitHub Pages leaderboard + 📊 Leaderboard URL button (never a bot command; Success Bot already owns the update stream)
         "topics_routing": False,  # forum topics per category (telegram.topics); OFF until the group has Topics + ids are set
     },
@@ -86,6 +87,10 @@ DEFAULTS = {
                     "min_interval_min": 15,          # Pages republish at most this often (force-push, single commit)
                     "windows": {"1h": 3600, "24h": 86400, "7d": 604800, "30d": 2592000},
                     "breakdown_top": 8},
+    # Address labels: exchange attribution for counterparties the chain data leaves untagged (cached lookups, see labels.py).
+    # ttl / budget / batch are OUR defaults (keep a oneshot run well inside its 4-7 min), not researched values.
+    "labels": {"enabled": True, "url": "https://metadata.services.blockscout.com/api/v1/metadata", "ttl_hit_days": 14, "ttl_miss_hours": 24,
+               "max_lookups_per_run": 300, "batch": 50},
     "market": {"timeout_sec": 8, "chart_hours": 6},
     "matched_flows": {"window_hours": 12, "min_ratio": 0.5, "edit_original": True},     # 12h / 50% are OUR defaults, not researched values
     "trade_flow": {"symbols": ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "LINK", "UNI", "AAVE", "AVAX", "ARB", "OP", "PEPE", "WIF", "ENA", "SUI", "TRX", "LTC"],

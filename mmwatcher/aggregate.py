@@ -53,4 +53,4 @@ class Aggregator:
         sym = a.symbol or ""
         amt = f"{len(parts)} transfers" + (f", {fmt_num(amount)} {sym}" if sym and amount else "") + f" within {span} min"
         return Alert(f"agg:{h}", parts[-1]["ts"], a.chain, a.kind, a.entity, a.cp, total, amt, parts[-1]["tx"],
-                     "aggregated", wallet=a.wallet, symbol=a.symbol, token=a.token, amount=amount, parts=parts)
+                     "aggregated", wallet=a.wallet, symbol=a.symbol, token=a.token, amount=amount, parts=parts, cp_kind=a.cp_kind, cp_addr=a.cp_addr)

@@ -82,8 +82,10 @@ class Batcher:
                 log.warning("hourly cap reached (%d); holding %d alerts", self.b("max_messages_per_hour"), len(pend)); break
             if not daily_cap_ok(self.state, self.cfg):
                 log.warning("daily message cap reached; holding %d alerts", len(pend)); break
-            # notify-tier alerts first, then oldest first
-            batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, a.ts))[: self.b("max_lines_per_message")]
+            # notify-tier alerts first; then exchange flows / swaps before transfers to unlabeled wallets (so the new category can never crowd them
+            # out of a capped hour); then oldest first
+            unk = lambda a: 1 if (a.kind in ("out", "in") and a.cp_kind == "unknown") else 0
+            batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, unk(a), a.ts))[: self.b("max_lines_per_message")]
             batch.sort(key=lambda a: a.ts)
             msg = self.fmt.message(batch, self.netflows(batch), self.market_ctx(batch))
             msg.silent = batch_silent(batch, self.cfg, now)

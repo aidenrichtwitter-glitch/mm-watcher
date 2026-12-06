@@ -26,6 +26,7 @@ class Context:
     lookback_sec: float = 0.0          # >0 only in dry mode: treat events newer than this as "new" even on baseline
     health: dict = field(default_factory=dict)
     stopping: bool = False             # set by the engine on SIGTERM; chains stop after the current wallet
+    labels: object = None              # labels.AddressLabels (cached exchange-tag lookup) or None
     chain_stop_at: float = 0.0         # >0: soft per-chain deadline (oneshot), checked between wallets by slow chains
 
     def emit_on_baseline(self, ts: float) -> bool:

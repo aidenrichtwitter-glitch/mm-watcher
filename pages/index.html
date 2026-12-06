@@ -41,6 +41,8 @@
   th, td { text-align: left; padding: 4px 0; border-top: 1px solid var(--line); }
   th { color: var(--muted); font-weight: 500; }
   td.num, th.num { text-align: right; }
+  .meta.unl { color: #c9b27c; margin-top: 2px; }
+  .row h4 { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   #err, #empty { padding: 24px 16px; text-align: center; color: var(--muted); }
   footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; }
   footer p { margin: 0 0 8px; }
@@ -64,11 +66,14 @@
   <button type="button" data-sort="net" aria-pressed="false">Net</button>
   <button type="button" data-sort="dep" aria-pressed="false">Deposits</button>
   <button type="button" data-sort="wd" aria-pressed="false">Withdrawals</button>
+  <button type="button" data-sort="uout" aria-pressed="false">To unlabeled</button>
+  <button type="button" data-sort="uin" aria-pressed="false">From unlabeled</button>
 </div>
 <main id="list"></main>
 <p id="err" hidden></p>
 <footer>
   <p class="note" id="note">Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade.</p>
+  <p class="note" id="note2" hidden></p>
   <p>🟥 net into exchanges &nbsp;·&nbsp; 🟩 net out of exchanges</p>
   <p><a href="https://opengrid.us">Trade on OpenGrid</a></p>
 </footer>
@@ -105,12 +110,17 @@
 
     const firms = (data.firms || []).slice();
     const val = (f, k) => ((f.windows || {})[win] || {})[k] || 0;
+    const uval = (f, k) => ((f.unlabeled || {})[win] || {})[k] || 0;
+    const key = (f) => sort === "uout" ? uval(f, "out") : sort === "uin" ? uval(f, "in") : val(f, sort === "abs" ? "net" : sort);
     firms.sort((a, b) => {
-      const av = val(a, sort === "abs" ? "net" : sort), bv = val(b, sort === "abs" ? "net" : sort);
+      const av = key(a), bv = key(b);
       return sort === "abs" ? Math.abs(bv) - Math.abs(av) : bv - av;
     });
     const maxAbs = Math.max(0, ...firms.map((f) => Math.abs(val(f, "net"))));
     const tot = (data.totals || {})[win] || { dep: 0, wd: 0, net: 0 };
+    const utot = (data.totals_unlabeled || {})[win];
+    const n2 = $("note2");
+    if (data.note_unlabeled) { n2.hidden = false; n2.textContent = data.note_unlabeled; } else n2.hidden = true;
 
     const list = $("list");
     list.innerHTML = "";
@@ -120,6 +130,8 @@
       const w = (f.windows || {})[win] || { dep: 0, wd: 0, net: 0 };
       const c = cls(w.net);
       const br = ((f.breakdown || {})[win] || []);
+      const ub = ((f.unlabeled_breakdown || {})[win] || []);
+      const u = (f.unlabeled || {})[win];
       const el = document.createElement("article");
       el.className = "row";
       el.innerHTML = "<header><span><span class='rank'>" + (i + 1) + "</span> "
@@ -127,16 +139,24 @@
         + "<span class='net " + c + "'>" + fmt(w.net) + "</span></header>"
         + "<div class='bar' aria-hidden='true'><i class='" + c + "' style='width:" + barWidth(w.net, maxAbs) + "%'></i></div>"
         + "<div class='meta'>deposits " + fmtU(w.dep) + " · withdrawals " + fmtU(w.wd) + "</div>"
-        + (br.length ? "<details><summary>By chain / token</summary><table><thead><tr><th>Asset</th><th class='num'>Dep</th><th class='num'>Wd</th><th class='num'>Net</th></tr></thead><tbody>"
-          + br.map((b) => "<tr><td>" + escapeHtml((b.symbol || "") + " · " + (b.chain || "")) + "</td><td class='num'>"
-            + fmtU(b.dep) + "</td><td class='num'>" + fmtU(b.wd) + "</td><td class='num net " + cls(b.net) + "'>" + fmt(b.net) + "</td></tr>").join("")
-          + "</tbody></table></details>" : "");
+        + (u ? "<div class='meta unl'>to unlabeled wallets " + fmtU(u.out) + " · from unlabeled wallets " + fmtU(u.in) + "</div>" : "")
+        + ((br.length || ub.length) ? "<details><summary>By chain / token</summary>"
+          + (br.length ? "<h4>Exchange flows</h4><table><thead><tr><th>Asset</th><th class='num'>Dep</th><th class='num'>Wd</th><th class='num'>Net</th></tr></thead><tbody>"
+            + br.map((b) => "<tr><td>" + escapeHtml((b.symbol || "") + " · " + (b.chain || "")) + "</td><td class='num'>"
+              + fmtU(b.dep) + "</td><td class='num'>" + fmtU(b.wd) + "</td><td class='num net " + cls(b.net) + "'>" + fmt(b.net) + "</td></tr>").join("")
+            + "</tbody></table>" : "")
+          + (ub.length ? "<h4>Unlabeled wallets (not in net)</h4><table><thead><tr><th>Asset</th><th class='num'>To</th><th class='num'>From</th></tr></thead><tbody>"
+            + ub.map((b) => "<tr><td>" + escapeHtml((b.symbol || "") + " · " + (b.chain || "")) + "</td><td class='num'>"
+              + fmtU(b.out) + "</td><td class='num'>" + fmtU(b.in) + "</td></tr>").join("")
+            + "</tbody></table>" : "")
+          + "</details>" : "");
       list.appendChild(el);
     });
     const t = document.createElement("article");
     t.className = "row";
     t.innerHTML = "<header><span>All tracked firms</span><span class='net " + cls(tot.net) + "'>" + fmt(tot.net) + "</span></header>"
-      + "<div class='meta'>deposits " + fmtU(tot.dep) + " · withdrawals " + fmtU(tot.wd) + "</div>";
+      + "<div class='meta'>deposits " + fmtU(tot.dep) + " · withdrawals " + fmtU(tot.wd) + "</div>"
+      + (utot ? "<div class='meta unl'>to unlabeled wallets " + fmtU(utot.out) + " · from unlabeled wallets " + fmtU(utot.in) + "</div>" : "");
     list.appendChild(t);
   }
 

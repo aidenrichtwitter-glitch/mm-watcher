@@ -45,6 +45,21 @@ If the HTML would exceed Telegram's 4096 limit, fewer cards are shown.
 marked, the card as the caption. Captions are limited to 1024 characters; a longer card (big batches, long badges) is sent as plain text without the chart. If `sendPhoto` fails for any reason the card is re-sent as text.
 Matched-flow upgrade edits use `editMessageCaption` for photo cards and always re-send the buttons.
 
+## Transfers to / from unlabeled wallets
+
+A large transfer whose counterparty is neither an exchange nor a tracked firm is its own category (not an exchange deposit/withdrawal, not in the exchange net):
+
+```
+🐬 $2.4M USDC transfer
+🧊 Wintermute → 0x2222…2222
+🔁 Ethereum
+to unknown wallet · possible client/OTC      (inflow: "from unknown wallet · …")
+🟥🟥⬜⬜⬜ 3.1×                                (heat bar, own line, only with history)
+```
+plus one italic note ("Unlabeled wallet: not matched to an exchange or a tracked firm. Client/OTC is a possibility, not confirmed.") and a 👤 link to the counterparty in the expandable part.
+Thresholds, silent tiers, grouping and the 120/day · 12/hour caps are the ones every transfer uses; in a capped batch exchange flows are sent before these. The pinned scoreboard and the recap list them in a separate "Unlabeled wallets (not in net)" block; the leaderboard has separate columns (`unlabeled`, `unlabeled_breakdown`, `totals_unlabeled`).
+Switch off with `features.unknown_flows: false`.
+
 ## Scoreboard (pinned)
 
 One message: each firm's 24h net exchange flow with a 5-cell bar (🟥 = net into exchanges, 🟩 = net out of exchanges, ⬜ = within 5% of balanced; bar length is relative to the biggest firm),
@@ -86,5 +101,7 @@ A **📊 Leaderboard** URL button (never a bot command, never callback data — 
 - on alert cards, second row next to Trade on OpenGrid (Tx / Chart / Wallet stay on the first row, tidy on a phone);
 - on the pinned scoreboard (the next edit attaches `reply_markup`; a button-set change is allowed even inside the 20-minute edit interval);
 - on the daily recap.
+
+Each firm row also shows **to unlabeled wallets / from unlabeled wallets** on its own line (sortable), with a second table per asset; the exchange net and bar never include them.
 
 Switch off with `features.leaderboard: false`.

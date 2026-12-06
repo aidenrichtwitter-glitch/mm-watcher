@@ -25,6 +25,7 @@ BTC_SYMS, ETH_SYMS = {"BTC", "WBTC", "CBBTC"}, {"ETH", "WETH", "STETH", "WSTETH"
 HEAT_CELLS = 5
 NB = "\u00a0"                                   # no-break space: keeps "BTC $91,240" and "(−0.8% 1h)" from splitting across lines
 VISIBLE_BADGES = ("matched", "anomaly")        # high-signal badges stay on the collapsed card (short part only); the rest goes into the expandable part
+UNKNOWN_NOTE = "<i>Unlabeled wallet: not matched to an\nexchange or a tracked firm. Client/OTC\nis a possibility, not confirmed.</i>"
 DISCLAIMER = "<i>Direction labels are guesses from\non-chain flow, not confirmed trades.</i>"
 
 def e(s) -> str: return _html.escape(str(s), quote=False)
@@ -82,6 +83,11 @@ class Group:
         first = self.members[0]; self.first = first
         self.same_asset = len({(a.symbol, a.token) for a in g}) == 1 and bool(first.symbol)
         self.rep = g[0] if self.n == 1 else Alert(**{**first.to_dict(), "usd": self.usd})
+
+    @property
+    def unknown(self) -> bool:
+        """Transfer to/from an unlabeled wallet (own category: never mixed into exchange flows)."""
+        return self.f.on("unknown_flows") and self.rep.kind in ("out", "in") and self.rep.cp_kind == "unknown"
 
     def emoji(self) -> str:
         return (self.f.o.get("entity_emoji_map") or {}).get(self.rep.entity, "") if self.f.on("entity_emoji") else ""
@@ -143,8 +149,12 @@ class Group:
         elif a.kind == "withdrawal" and not matched: bits.append("possible buy")
         elif a.kind == "swap": bits.append("on-chain · definite")
         elif a.kind == "bmove" and a.extra: bits.append(e(a.extra))
+        elif self.unknown: bits.append(("to" if a.kind == "out" else "from") + " unknown wallet · possible client/OTC")
+        heat = ""
         if f.on("heat_bar") and big.size_mult > 0:
-            m = big.size_mult; bits.append(f"{heat_bar(m)}{NB}{f'{m:.0f}' if m >= 10 else f'{m:.1f}'}×")
+            m = big.size_mult; heat = f"{heat_bar(m)}{NB}{f'{m:.0f}' if m >= 10 else f'{m:.1f}'}×"
+        if self.unknown: return "\n".join(bits + ([heat] if heat else [])) or None       # the long label owns its line; the heat bar gets the next
+        if heat: bits.append(heat)
         return " · ".join(bits) or None
 
     def visible_badges(self) -> List[str]:
@@ -187,6 +197,8 @@ class Group:
         if ch: bits.append(f'<a href="{esc_attr(ch)}">📈</a>')
         w = wallet_url(a)
         if w: bits.append(f'<a href="{esc_attr(w)}">👛</a>')
+        if self.unknown and self.n == 1 and a.cp_addr and a.chain in ADDR_URL:
+            bits.append(f'<a href="{esc_attr(ADDR_URL[a.chain].format(a.cp_addr))}">👤</a>')     # the unlabeled counterparty, one tap to inspect it
         s = (f"{num}. " if num else "") + (e(a.entity) + ": " if a.kind != "bmove" else "") + " · ".join(bits)
         lines = [s]
         if a.kind == "perp" and a.amt: lines += ["   " + e(p.strip()) for p in a.amt.split(";")]
@@ -281,6 +293,7 @@ def _build(f, alerts, groups: List[Group], netflows, market, top_n) -> str:
         inner = "\n".join(det)
         out += ("\n<blockquote expandable>" + inner + "</blockquote>") if f.on("expandable") else "\n\n" + inner
     if any(a.kind in ("deposit", "withdrawal") for a in alerts): out += "\n" + DISCLAIMER
+    if f.on("unknown_flows") and any(g.unknown for g in shown): out += "\n" + UNKNOWN_NOTE
     if f.on("hashtags"):
         tags = list(dict.fromkeys(g.hashtag() for g in shown))
         if tags: out += "\n" + " ".join(tags)

@@ -26,6 +26,8 @@ from .registry import Registry
 from .rules import Rules
 from .sinks import build_sinks, StdoutSink
 from .state import State
+from .labels import AddressLabels
+from .backfill import Backfill
 
 log = logging.getLogger("mmw")
 
@@ -48,7 +50,8 @@ class Engine:
         self.http = Http(); self.pricing = Pricing(self.http, self.cfg)
         L = self.cfg["lists"]
         self.registry = Registry(L["dir"], L["watchlist"], L["exchanges"])
-        self.ctx = Context(self.cfg, self.registry, self.pricing, self.state, self.http, lookback_sec=lookback_minutes * 60)
+        self.labels = AddressLabels(self.cfg, self.state, self.http)
+        self.ctx = Context(self.cfg, self.registry, self.pricing, self.state, self.http, lookback_sec=lookback_minutes * 60, labels=self.labels)
         self.chains = build_chains(self.ctx)
         self.rules = Rules(self.cfg, self.registry, self.pricing.btc)
         self.formatter = Formatter(cfgmod.formatter_opts(self.cfg))
@@ -78,10 +81,13 @@ class Engine:
         self.stop = False; self.reload_flag = False; self.oneshot_mode = False
         self.cycles = 0; self.last_cycle_ts = 0.0; self.last_cycle_sec = 0.0; self.last_hb = time.time()
         self.health_path = os.path.join(sdir, "health.json")
+        try: Backfill(self.state, self.registry, self.cfg).run()      # one-off per list change: re-class old out/in rows (idempotent, cheap when nothing changed)
+        except Exception: log.exception("backfill failed (ignored)")
 
     # ------------------------------------------------------------ one polling cycle
     def cycle(self):
         t0 = time.time(); n_obs = n_alerts = 0; hl_done = False
+        self.labels.begin_run()
         slow = set(self.cfg.get("slow_chains", ["solana"]))
         order = sorted(self.chains, key=lambda c: c.name in slow)          # fast/reliable chains first, rate-limited ones last
         for ch in order:

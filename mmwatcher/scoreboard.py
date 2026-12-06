@@ -28,6 +28,17 @@ def flow_bar(net: float, gross: float, maxabs: float) -> str:
     n = max(1, min(CELLS, round(CELLS * abs(net) / maxabs)))
     return ("🟥" if net > 0 else "🟩") * n + "⬜" * (CELLS - n)
 
+def unlabeled_by_firm(state, entities, since, now) -> dict:
+    """{entity: (out_usd, in_usd)} for transfers to / from UNLABELED wallets (a separate category from exchange flows); only firms with any."""
+    out = {}
+    for ent in entities:
+        rows = state.unknown_rows(ent, since, now, entities)
+        o = sum(r[2] for r in rows if r[1] == "out"); i = sum(r[2] for r in rows if r[1] == "in")
+        if o + i > 0: out[ent] = (o, i)
+    return out
+
+UNLABELED_NOTE = "<i>Unlabeled = not matched to an exchange or\na tracked firm. Possible client/OTC, unconfirmed.</i>"
+
 class Scoreboard:
     def __init__(self, cfg, state, registry, formatter, sinks):
         self.cfg, self.state, self.reg, self.fmt, self.sinks = cfg, state, registry, formatter, sinks
@@ -61,6 +72,15 @@ class Scoreboard:
         tot_d, tot_w = sum(r["dep"] for r in rows), sum(r["wd"] for r in rows)
         vis.append("🟥 into exchanges · 🟩 out of exchanges")
         det.append(f"All: net {fmt_signed_usd(tot_d - tot_w)} · dep ${fmt_num(tot_d)} · wd ${fmt_num(tot_w)}")
+        if self.fmt.on("unknown_flows"):
+            ents = sorted({w.entity for w in self.reg.watch}); unk = unlabeled_by_firm(self.state, ents, now - win, now)
+            if unk:
+                det.append("\n<b>Unlabeled wallets</b> (not in net)")
+                for ent, (o, i) in sorted(unk.items(), key=lambda kv: -(kv[1][0] + kv[1][1])):
+                    em = (emo.get(ent) if self.fmt.on("entity_emoji") else "") or "•"
+                    det.append(f"{em} {_html.escape(ent)}: to ${fmt_num(o)} · from ${fmt_num(i)}")
+                det.append(f"All: to ${fmt_num(sum(v[0] for v in unk.values()))} · from ${fmt_num(sum(v[1] for v in unk.values()))}")
+                det.append(UNLABELED_NOTE)
         det.append("<i>Tracked wallets, alerted flows only.\nDirection is a guess, not a confirmed trade.</i>")
         body = "\n".join(vis)
         expandable = self.fmt.on("expandable")
