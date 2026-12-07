@@ -84,8 +84,12 @@ class Batcher:
                 log.warning("daily message cap reached; holding %d alerts", len(pend)); break
             # notify-tier alerts first; then exchange flows / swaps before transfers to unlabeled wallets (so the new category can never crowd them
             # out of a capped hour); then oldest first
-            unk = lambda a: 1 if (a.kind in ("out", "in") and a.cp_kind == "unknown") else 0
-            batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, unk(a), a.ts))[: self.b("max_lines_per_message")]
+            # Silent exchange whale moves (below the notify bar; ~40/day) share the second class with unlabeled-wallet transfers, so neither crowds the
+            # core flows out of a capped hour; anything waiting longer than batching.promote_after_min moves up to the first class (nothing starves).
+            # Notify-tier whale moves (>= tiers.exchange_whale_notify_usd) are already first via their tier. Everything is logged before it queues.
+            promote = self.b("promote_after_min") * 60
+            low = lambda a: 1 if (((a.kind in ("out", "in") and a.cp_kind == "unknown") or a.kind == "bmove") and now - a.ts < promote) else 0
+            batch = sorted(pend, key=lambda a: (0 if (a.tier or "notify") == "notify" else 1, low(a), a.ts))[: self.b("max_lines_per_message")]
             batch.sort(key=lambda a: a.ts)
             msg = self.fmt.message(batch, self.netflows(batch), self.market_ctx(batch))
             msg.silent = batch_silent(batch, self.cfg, now)

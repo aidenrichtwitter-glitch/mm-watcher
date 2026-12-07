@@ -60,6 +60,23 @@ plus one italic note ("Unlabeled wallet: not matched to an exchange or a tracked
 Thresholds, silent tiers, grouping and the 120/day · 12/hour caps are the ones every transfer uses; in a capped batch exchange flows are sent before these. The pinned scoreboard and the recap list them in a separate "Unlabeled wallets (not in net)" block; the leaderboard has separate columns (`unlabeled`, `unlabeled_breakdown`, `totals_unlabeled`).
 Switch off with `features.unknown_flows: false`.
 
+## Exchange whale moves
+
+Standalone moves of an exchange's own BTC wallets (kind `bmove`; Binance cold/reserve/hot from `lists/exchanges.csv`) are a **separate category**: they are never part of the
+market-maker net exchange flow, the MM leaderboard `windows` / `totals`, or any firm's numbers.
+
+```
+🚨🐋 $3.03B BTC internal move             (🚨 at >= tiers.exchange_whale_loud_usd, $1B)
+Binance internal: cold → cold
+🟡 Bitcoin · BTC $45,900
+internal reshuffle (not a trade)           (external: "apparent external · not necessarily a sale")
+```
+- **internal** = every destination is one of the same exchange's listed wallets; **external** = part or all goes to another address (client withdrawal, OTC, another exchange); **inflow** = from outside into its wallets (muted by default). Old rows are classified from their text, and a one-off backfill re-checks old "external" cold/reserve rows against the current list (so moves into Binance's newly published cold wallets turn internal).
+- **Alerts** (our own defaults, adjustable under `tiers:`): logged and posted from `thresholds.binance_btc_move_usd` ($5M) up; **notification at >= `exchange_whale_notify_usd` ($100M)**, silent message below. Same bar for internal and external. Quiet hours and the 12/hour · 120/day caps apply as for every alert; data is logged before posting so a cap never drops it. In a capped batch notify-tier moves go first; silent whale moves share the second class with unlabeled-wallet transfers (so ~40/day hot-wallet flows cannot crowd out tracked-firm flows) and are promoted after `batching.promote_after_min` (45) minutes so they do not starve. A batch that includes one is headed "Large moves".
+- **Recap**: Top moves ranks every large movement together by USD, each with a type tag (`🏦 Binance internal`, `🏦 Binance external`, `MM · exchange`, `MM · unlabeled`, `MM · swap`, ...); an "Exchange whale moves" block (internal / external per exchange) sits after the net and unlabeled blocks. **Scoreboard**: one summary line + the same block in the expandable part. **Leaderboard**: JSON key `exchange_whales` (per window: per-exchange class totals, overall totals, largest moves) and its own section on the page.
+- **Adding another exchange (BTC)**: add its wallets to `lists/exchanges.csv` with `kind` cold / reserve / hot (hot wallets are polled when `por_balance_btc` >= `binance_btc_poll_min_balance_btc`), and put its name in `thresholds.exchange_whale_exchanges`. Nothing else changes. ETH / Tron / BSC exchange wallets are NOT covered yet: the EVM pollers only watch watchlist wallets (they need a "poll these exchange addresses" path, a price source per token, and a rate-limit budget), and Tron has no poller at all.
+Switch off with `features.exchange_whales: false`.
+
 ## Scoreboard (pinned)
 
 One message: each firm's 24h net exchange flow with a 5-cell bar (🟥 = net into exchanges, 🟩 = net out of exchanges, ⬜ = within 5% of balanced; bar length is relative to the biggest firm),

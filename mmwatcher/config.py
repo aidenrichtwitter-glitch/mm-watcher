@@ -16,8 +16,9 @@ DEFAULTS = {
         "binance_btc_inflow_alerts": False,         # "external -> Binance wallet" >= $5M; muted by default (these look like Binance deposit-address sweeps)
         "binance_btc_poll_min_balance_btc": 100,
         "include_other_large_transfers": True,
+        "exchange_whale_exchanges": ["Binance"],   # exchanges whose BTC cold/reserve/hot wallets (lists/exchanges.csv) are polled for standalone whale moves; add a name here + rows in the csv to cover another exchange
     },
-    "batching": {"window_sec": 120, "max_messages_per_hour": 12, "max_lines_per_message": 8, "stale_alert_max_age_min": 180},
+    "batching": {"window_sec": 120, "max_messages_per_hour": 12, "max_lines_per_message": 8, "stale_alert_max_age_min": 180, "promote_after_min": 45},
     "chains": {
         "ethereum": {"enabled": True, "provider": "auto", "include_internal_txs": True, "token_min_holders": 300, "max_pages": 4,
                      "blockscout_url": "https://eth.blockscout.com/api/v2", "etherscan_chainid": 1},
@@ -62,6 +63,7 @@ DEFAULTS = {
         "scoreboard": True,       # one pinned message with each firm's 24h net exchange flow, edited every ~20 min
         "mini_chart": True,       # whale (>= card.whale_usd) cards: ~6h price chart with the transfer marked (sendPhoto)
         "daily_recap": True,      # 8 AM CST: top moves, net flow per firm, how the guesses looked since
+        "exchange_whales": True,  # exchange whale moves (standalone cold/reserve/hot wallet moves): size-tiered alerts, ranked in the recap, own section (not in MM net) on scoreboard + leaderboard
         "unknown_flows": True,    # transfers to/from UNLABELED wallets: own category ("to unknown wallet · possible client/OTC"), own leaderboard columns, never mixed into exchange net
         "leaderboard": True,      # public GitHub Pages leaderboard + 📊 Leaderboard URL button (never a bot command; Success Bot already owns the update stream)
         "topics_routing": False,  # forum topics per category (telegram.topics); OFF until the group has Topics + ids are set
@@ -71,6 +73,8 @@ DEFAULTS = {
         "digest_only_below_usd": 250_000, # exchange flows below this skip the chat and only appear in the digest (0 = off)
         "notify_kinds": ["matched", "anomaly"],   # badges that always notify
         "perp_notify_usd": 25_000_000,    # Hyperliquid position change that notifies
+        "exchange_whale_notify_usd": 100_000_000,   # exchange whale move (feature exchange_whales) at or above this -> notification; below -> silent message (our default, adjustable)
+        "exchange_whale_loud_usd": 1_000_000_000,   # at or above this the card gets a 🚨 badge (still one notification)
     },
     "quiet_hours": {"enabled": False, "start": "22:00", "end": "07:00", "utc_offset_hours": -6},   # all messages silent in this window
     "telegram": {
@@ -153,5 +157,5 @@ def formatter_opts(cfg):
     """Flatten the config sections the Formatter needs."""
     o = dict(cfg["format"]); o.update(cfg["features"])
     o["card"] = cfg["card"]; o["leaderboard_cfg"] = cfg.get("leaderboard") or {}; o["show_base_rate_badge"] = bool(cfg["format"].get("show_base_rate_badge", False))
-    o["stablecoins"] = cfg["stablecoins"]; o["agg_max_links"] = cfg["aggregate"]["max_links"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
+    o["exchange_whale_loud_usd"] = cfg["tiers"].get("exchange_whale_loud_usd", 1_000_000_000); o["stablecoins"] = cfg["stablecoins"]; o["agg_max_links"] = cfg["aggregate"]["max_links"]; o["net_flow_window_min"] = cfg["net_flow"]["window_min"]
     return o

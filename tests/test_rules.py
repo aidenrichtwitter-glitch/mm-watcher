@@ -104,5 +104,5 @@ def test_baseline_observations_never_alert(rules):
 def test_new_defaults(cfg):
     assert cfg["thresholds"]["binance_btc_inflow_alerts"] is False
     assert sorted(k for k, v in cfg["features"].items() if not v) == ["base_rates", "topics_routing"]     # all on by default except Topics routing and the (hidden) base-rate lines
-    assert set(cfg["features"]) - {"card_layout", "heat_bar", "price_line", "url_buttons", "expandable", "sort_by_usd", "scoreboard", "mini_chart", "daily_recap", "leaderboard", "topics_routing", "unknown_flows"} == {"group_bursts", "chart_links", "net_flow_line", "size_context", "dormancy_context", "followups", "daily_digest",
+    assert set(cfg["features"]) - {"card_layout", "heat_bar", "price_line", "url_buttons", "expandable", "sort_by_usd", "scoreboard", "mini_chart", "daily_recap", "leaderboard", "topics_routing", "unknown_flows", "exchange_whales"} == {"group_bursts", "chart_links", "net_flow_line", "size_context", "dormancy_context", "followups", "daily_digest",
         "priority_tiers", "matched_flows", "trade_flow", "dex_swaps", "base_rates", "holdings", "anomaly_30d", "weekly_report", "hyperliquid", "aggregate_flows"}

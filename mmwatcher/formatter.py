@@ -5,6 +5,7 @@ net_flow_line, plus entity_emoji_map, stablecoins, max_tx_links, size_min_multip
 from __future__ import annotations
 import datetime, html as _html
 from typing import Dict, List, Optional, Tuple
+from .classify import bmove_exchange, moves_title
 from .models import Alert, Message
 
 CHAIN_NAME = {"ethereum": "Ethereum", "solana": "Solana", "bitcoin": "Bitcoin", "base": "Base", "arbitrum": "Arbitrum", "bsc": "BNB Chain", "hyperliquid": "Hyperliquid"}
@@ -52,7 +53,7 @@ class Formatter:
         e = self._emoji(a.entity); return e + " " if e else ""
     def _hash(self, a: Alert) -> str:
         if not self.on("hashtags"): return ""
-        name = "Binance" if a.kind == "bmove" else "".join(ch for ch in a.entity.title() if ch.isalnum())
+        name = bmove_exchange(a.entity, a.cp) if a.kind == "bmove" else "".join(ch for ch in a.entity.title() if ch.isalnum())
         return " #" + name
 
     def chart_url(self, a: Alert) -> Optional[str]:
@@ -170,7 +171,7 @@ class Formatter:
             from .cards import card_message
             return card_message(self, alerts, netflows, market)
         gs = self.groups(alerts)
-        head = "" if len(alerts) == 1 else f"<b>Market maker moves ({len(alerts)})</b>\n"
+        head = "" if len(alerts) == 1 else f"<b>{moves_title(alerts)} ({len(alerts)})</b>\n"
         lines_h = [self.group_line(g, True) for g in gs]; lines_p = [self.group_line(g, False) for g in gs]
         nf_h, nf_p = [], []
         if netflows:
@@ -182,7 +183,7 @@ class Formatter:
                 if h: nf_h.append(h); nf_p.append(self.net_flow_line(a.entity, dep, wd, False))
         foot = ("\n" + GUESS_FOOTER) if any(a.kind in ("deposit", "withdrawal") for a in alerts) else ""
         html = head + "\n".join(lines_h + nf_h) + foot
-        plain = (f"Market maker moves ({len(alerts)})\n" if len(alerts) > 1 else "") + "\n".join(lines_p + nf_p)
+        plain = (f"{moves_title(alerts)} ({len(alerts)})\n" if len(alerts) > 1 else "") + "\n".join(lines_p + nf_p)
         from .cards import category_of
         return Message(html=html, plain=plain, alerts=alerts, category=category_of(self, max(alerts, key=lambda a: a.usd)))
 

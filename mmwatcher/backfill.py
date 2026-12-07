@@ -21,6 +21,8 @@ log = logging.getLogger("mmw.backfill")
 
 def _key(chain: str, cp: str) -> str: return cp.lower() if chain in EVM_CHAINS else cp
 
+EXTERNAL_OLD = ("cold wallet →", "reserve wallet →")      # old bmove rows whose source was a cold/reserve wallet (hot-wallet withdrawals are genuinely external)
+
 class Backfill:
     def __init__(self, state, registry, cfg=None):
         self.state, self.reg, self.cfg = state, registry, cfg or {}
@@ -56,3 +58,35 @@ class Backfill:
         self.state.db.commit(); self.state.set("backfill:sig", sig)
         log.info("BACKFILL old out/in rows: %s", n)
         return sum(n.values())
+
+    def run_bmoves(self, fetch_tx, max_fetch: int = 40) -> int:
+        """Re-check OLD exchange whale rows (kind bmove) logged as 'external' whose source was a cold/reserve wallet: when the exchange later published new
+        wallets (lists/exchanges.csv), such a move may have been an internal one. Each such tx is fetched once (fetch_tx(txid) -> Esplora tx json or None),
+        re-run through the rules at the price the row was logged at, and the row is updated only if the rules now say a different class. Runs once per change of
+        the tracked exchanges' BTC address list (signature); a fetch failure leaves the signature unset so the next run retries (max_fetch tx per run)."""
+        if not (self.cfg.get("features") or {}).get("exchange_whales", True): return 0
+        from .chains.bitcoin import to_utxotx
+        from .classify import bmove_class
+        from .rules import Rules
+        tracked = set((self.cfg.get("thresholds") or {}).get("exchange_whale_exchanges") or ["Binance"])
+        addrs = sorted(a for a, r in self.reg.exchanges.get("bitcoin", {}).items() if r["exchange"] in tracked)
+        sig = hashlib.sha1(json.dumps(addrs).encode()).hexdigest()[:16]
+        if self.state.get("backfill:bmove_sig") == sig: return 0
+        cands = [a for a in self.state.alerts_where("kind='bmove' ORDER BY ts DESC")
+                 if bmove_class(a.entity, a.cp_kind, a.extra) == "external" and any(m in a.entity for m in EXTERNAL_OLD) and a.amount > 0]
+        changed = done = 0; ok_all = True
+        for a in cands:
+            if done >= max_fetch: ok_all = False; break
+            try: tx = fetch_tx(a.tx)
+            except Exception: tx = None
+            done += 1
+            if not tx: ok_all = False; continue
+            price = a.usd / a.amount
+            new = Rules(self.cfg, self.reg, lambda p=price: p).utxo(to_utxotx(tx))
+            if new and new.kind == "bmove" and new.cp_kind and new.cp_kind != bmove_class(a.entity, a.cp_kind, a.extra):
+                a.entity, a.extra, a.cp, a.cp_kind = new.entity, new.extra, new.cp, new.cp_kind
+                self.state.alert_reclass(a); changed += 1
+        self.state.db.commit()
+        if ok_all: self.state.set("backfill:bmove_sig", sig)
+        log.info("BACKFILL exchange whale rows: checked %d, reclassified %d%s", done, changed, "" if ok_all else " (will retry)")
+        return changed

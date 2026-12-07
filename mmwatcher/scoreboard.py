@@ -37,6 +37,16 @@ def unlabeled_by_firm(state, entities, since, now) -> dict:
         if o + i > 0: out[ent] = (o, i)
     return out
 
+def whale_lines(alerts) -> list:
+    """Lines for the 'Exchange whale moves' block: per exchange, one line per class (internal / apparent external / inflow); [] when none."""
+    from . import whales
+    out = []
+    for ex, d in sorted(whales.by_exchange(alerts).items(), key=lambda kv: -sum(v[0] for v in kv[1].values())):
+        out.append(f"🏦 <b>{_html.escape(ex)}</b>")
+        for c in ("internal", "external", "inflow"):
+            if c in d: out.append(f"    {whales.CLASS_LABEL[c]}: <b>${fmt_num(d[c][0])}</b> ({int(d[c][1])})")
+    return out
+
 UNLABELED_NOTE = "<i>Unlabeled = not matched to an exchange or\na tracked firm. Possible client/OTC, unconfirmed.</i>"
 
 class Scoreboard:
@@ -81,6 +91,13 @@ class Scoreboard:
                     det.append(f"{em} {_html.escape(ent)}: to ${fmt_num(o)} · from ${fmt_num(i)}")
                 det.append(f"All: to ${fmt_num(sum(v[0] for v in unk.values()))} · from ${fmt_num(sum(v[1] for v in unk.values()))}")
                 det.append(UNLABELED_NOTE)
+        if self.fmt.on("exchange_whales"):
+            from . import whales
+            wr = whales.rows(self.state, now - win, now); wl = whale_lines(wr)
+            if wl:
+                t = whales.summary(wr); parts = [f"{c} ${fmt_num(t[c][0])}" for c in ("internal", "external", "inflow") if t[c][1]]
+                vis.append(f"🏦 Exchange whales: {' · '.join(parts)}\n(own section, not in net)")
+                det.append(f"\n<b>Exchange whale moves</b> · {self.c['window_hours']}h (not in net)"); det.extend(wl); det.append(f"<i>{_html.escape(whales.NOTE_SHORT)}</i>")
         det.append("<i>Tracked wallets, alerted flows only.\nDirection is a guess, not a confirmed trade.</i>")
         body = "\n".join(vis)
         expandable = self.fmt.on("expandable")

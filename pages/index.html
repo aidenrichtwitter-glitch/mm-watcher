@@ -43,6 +43,10 @@
   td.num, th.num { text-align: right; }
   .meta.unl { color: #c9b27c; margin-top: 2px; }
   .row h4 { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .whales { max-width: 720px; margin: 0 auto; padding: 0 12px 24px; }
+  .whales h2 { font-size: 16px; margin: 4px 2px 2px; }
+  .whales .meta.wh { color: #9fb7e8; }
+  .whales .big { font-weight: 700; font-variant-numeric: tabular-nums; }
   #err, #empty { padding: 24px 16px; text-align: center; color: var(--muted); }
   footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; }
   footer p { margin: 0 0 8px; }
@@ -70,6 +74,7 @@
   <button type="button" data-sort="uin" aria-pressed="false">From unlabeled</button>
 </div>
 <main id="list"></main>
+<section id="whales" class="whales" hidden></section>
 <p id="err" hidden></p>
 <footer>
   <p class="note" id="note">Tracked wallets, alerted flows only. Direction is a guess, not a confirmed trade.</p>
@@ -158,7 +163,31 @@
       + "<div class='meta'>deposits " + fmtU(tot.dep) + " · withdrawals " + fmtU(tot.wd) + "</div>"
       + (utot ? "<div class='meta unl'>to unlabeled wallets " + fmtU(utot.out) + " · from unlabeled wallets " + fmtU(utot.in) + "</div>" : "");
     list.appendChild(t);
+    renderWhales();
   }
+
+  function renderWhales() {
+    const box = $("whales"), ew = data.exchange_whales;
+    const w = ew && (ew.windows || {})[win];
+    if (!w || !(w.totals && w.totals.all && w.totals.all.n)) { box.hidden = true; box.innerHTML = ""; return; }
+    const lab = ew.labels || { internal: "internal reshuffle", external: "apparent external", inflow: "inflow" };
+    const order = ["internal", "external", "inflow"];
+    let h = "<h2>🏦 Exchange whale moves</h2><p class='note'>Separate from the market-maker net above. " + escapeHtml(ew.note || "") + "</p>";
+    Object.keys(w.exchanges || {}).sort((a, b) => sumUsd(w.exchanges[b]) - sumUsd(w.exchanges[a])).forEach((ex) => {
+      const d = w.exchanges[ex];
+      h += "<article class='row'><header><span>" + escapeHtml(ex) + "</span><span class='big'>" + fmtU(sumUsd(d)) + "</span></header>"
+        + order.filter((c) => d[c]).map((c) => "<div class='meta wh'>" + escapeHtml(lab[c] || c) + " " + fmtU(d[c].usd) + " · " + d[c].n + " move" + (d[c].n === 1 ? "" : "s") + "</div>").join("");
+      h += "</article>";
+    });
+    if ((w.largest || []).length) {
+      h += "<article class='row'><h4 style='margin-top:0'>Largest moves</h4><table><thead><tr><th>Time (CST)</th><th>Type</th><th class='num'>USD</th></tr></thead><tbody>"
+        + w.largest.map((m) => "<tr><td>" + escapeHtml(m.time || "") + "</td><td>" + escapeHtml(lab[m.class] || m.class || "") + " · " + escapeHtml(m.amount || "")
+          + "</td><td class='num'>" + (m.url ? "<a href='" + escapeHtml(m.url) + "' rel='noopener'>" + fmtU(m.usd) + "</a>" : fmtU(m.usd)) + "</td></tr>").join("")
+        + "</tbody></table></article>";
+    }
+    box.innerHTML = h; box.hidden = false;
+  }
+  function sumUsd(d) { return Object.keys(d).reduce((s, c) => s + (d[c].usd || 0), 0); }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

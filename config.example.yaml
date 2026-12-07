@@ -10,6 +10,7 @@ thresholds:
   binance_btc_hot_internal_alerts: false   # keep Binance hot<->hot churn suppressed
   binance_btc_inflow_alerts: false   # 'external -> Binance wallet' alerts; muted by default (they look like Binance's own deposit sweeps)
   binance_btc_poll_min_balance_btc: 100    # Binance hot wallets below this PoR balance are not polled
+  exchange_whale_exchanges: [Binance]      # exchanges whose BTC wallets (lists/exchanges.csv, kind cold/reserve/hot) are polled for whale moves; add a name + csv rows for another exchange
   include_other_large_transfers: true
 
 batching:
@@ -17,6 +18,7 @@ batching:
   max_messages_per_hour: 12
   max_lines_per_message: 8
   stale_alert_max_age_min: 180
+  promote_after_min: 45                 # silent whale / unlabeled-wallet alerts waiting this long are no longer ranked behind core flows
 
 chains:
   ethereum:
@@ -59,6 +61,7 @@ features:                            # message features, each switchable on its 
   mini_chart: true                   # ~6h price chart on 🐋 cards (matplotlib, sendPhoto)
   daily_recap: true                  # 8 AM CST recap (recap: section)
   leaderboard: true                  # public GitHub Pages leaderboard + 📊 Leaderboard URL button
+  exchange_whales: true              # exchange whale moves: size-tiered alerts, ranked in the recap, own section (not in MM net) on scoreboard + leaderboard
   unknown_flows: true                # transfers to/from unlabeled wallets: own category + own leaderboard columns (never in the exchange net)
   topics_routing: false              # forum topics per category; set telegram.topics ids first
   group_bursts: true                 # same entity+exchange+direction+chain in one batch -> one line, numbered tx links (tx¹ tx² ...)
@@ -101,6 +104,8 @@ tiers:
   digest_only_below_usd: 250000      # exchange flows below this are only counted in the digest (0 = post everything)
   notify_kinds: [matched, anomaly]   # badges that always notify
   perp_notify_usd: 25000000
+  exchange_whale_notify_usd: 100000000   # exchange whale move at/above this notifies; below it is a silent message (our own default)
+  exchange_whale_loud_usd: 1000000000    # at/above this the card gets a 🚨 badge
 quiet_hours: {enabled: false, start: "22:00", end: "07:00", utc_offset_hours: -6}   # all messages silent in this window
 telegram:
   topics: {BTC: null, ETH: null, Stables: null, Hyperliquid: null, Digest: null}   # category -> message_thread_id; only used if features.topics_routing is true

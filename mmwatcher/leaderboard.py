@@ -100,9 +100,24 @@ class Leaderboard:
                "collecting_since_ts": start, "collecting_since": cst_stamp(start) if start else None,
                "windows": win_meta, "firms": firms, "totals": {k: _triple(v["dep"], v["wd"]) for k, v in totals.items()},
                "note": NOTE, "url": self.url()}
+        if self.cfg["features"].get("exchange_whales"): out["exchange_whales"] = self._whales(wins, now, longest)
         if unk_on:
             out["totals_unlabeled"] = {k: _pair(*v) for k, v in unk_tot.items()}; out["note_unlabeled"] = NOTE_UNLABELED
         return out
+
+    def _whales(self, wins, now, longest) -> dict:
+        """Separate section: exchange whale moves per window (internal / apparent external / inflow per exchange + the largest moves). Never in `windows`/`totals`."""
+        from . import whales
+        from .formatter import tx_link
+        allr = whales.rows(self.state, now - longest, now); n_top = int(self.c.get("whale_top", 5)); per = {}
+        for name, sec in wins:
+            rs = [a for a in allr if a.ts >= now - sec]
+            ex = {e: {c: {"usd": _usd(v[0]), "n": int(v[1])} for c, v in d.items()} for e, d in whales.by_exchange(rs).items()}
+            tot = {c: {"usd": _usd(v[0]), "n": int(v[1])} for c, v in whales.summary(rs).items()}
+            top = [{"ts": a.ts, "time": cst_stamp(a.ts), "usd": _usd(a.usd), "amount": a.amt, "class": whales.cls(a), "exchange": whales.exchange(a),
+                    "label": a.entity, "chain": a.chain, "tx": a.tx, "url": tx_link(a.chain, a.tx)} for a in sorted(rs, key=lambda a: -a.usd)[:n_top]]
+            per[name] = {"exchanges": ex, "totals": tot, "largest": top}
+        return {"note": whales.NOTE, "labels": whales.CLASS_LABEL, "windows": per}
 
     def write(self, path=None, now=None) -> Optional[dict]:
         if not self.enabled(): return None

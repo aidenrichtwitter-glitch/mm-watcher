@@ -117,36 +117,39 @@ class Rules:
                 top = max(ins, key=lambda a: ins[a])
                 return self.gate(mk("in", ent, short(top), recv, wallet=wallet, cp_kind="unknown", cp_addr=top), other_min)
             return None
-        # ---- Binance standalone rules
-        isb = lambda a: (ex_btc(a) or {}).get("exchange") == "Binance"
-        b_in = [a for a in ins if isb(a)]
-        if b_in:
-            kinds_in = {ex_btc(a)["kind"] for a in b_in}
-            dest_bin = {a: v for a, v in ext.items() if isb(a)}
-            dest_ext = {a: v for a, v in ext.items() if not isb(a)}
+        # ---- exchange whale rules: standalone moves of a tracked exchange's own BTC wallets (cfg thresholds.exchange_whale_exchanges, default Binance)
+        tracked = set(self.cfg["thresholds"].get("exchange_whale_exchanges") or ["Binance"])
+        xname = lambda a: (ex_btc(a) or {}).get("exchange")
+        x_in = [a for a in ins if xname(a) in tracked]
+        if x_in:
+            X = max(((n, sum(ins[a] for a in x_in if xname(a) == n)) for n in {xname(a) for a in x_in}), key=lambda t: t[1])[0]
+            kinds_in = {ex_btc(a)["kind"] for a in x_in if xname(a) == X}
+            dest_same = {a: v for a, v in ext.items() if xname(a) == X}
+            dest_ext = {a: v for a, v in ext.items() if xname(a) != X}
             kin = "cold" if "cold" in kinds_in else ("reserve" if "reserve" in kinds_in else "hot")
             if dest_ext:
                 btc = sum(dest_ext.values()) / 1e8
                 if btc * price >= bmin:
                     names = exch_of(dest_ext)
                     dst = (max(names.items(), key=lambda x: x[1])[0] + " wallet") if names else "external address(es)"
-                    return mk("bmove", f"Binance {kin} wallet → {dst}", "", btc,
-                              "possible large withdrawal/OTC; not necessarily a sale" if not names else "")
+                    return mk("bmove", f"{X} {kin} wallet → {dst}", X, btc,
+                              "apparent external · not necessarily a sale" if not names else "", cp_kind="external")
                 return None
-            if dest_bin:
-                btc = sum(dest_bin.values()) / 1e8
-                kout = {ex_btc(a)["kind"] for a in dest_bin}
+            if dest_same:
+                btc = sum(dest_same.values()) / 1e8
+                kout = {ex_btc(a)["kind"] for a in dest_same}
                 cold_involved = bool(kinds_in & {"cold", "reserve"}) or bool(kout & {"cold", "reserve"})
                 if btc * price < bmin: return None
                 if not cold_involved and not self.t("binance_btc_hot_internal_alerts"): return None      # hot<->hot churn suppressed
                 kd = "cold" if "cold" in kout else ("reserve" if "reserve" in kout else "hot")
-                return mk("bmove", f"Binance internal: {kin} → {kd}", "", btc, "internal reshuffle (not a trade)")
+                return mk("bmove", f"{X} internal: {kin} → {kd}", X, btc, "internal reshuffle (not a trade)", cp_kind="internal")
             return None
-        dest_bin = {a: v for a, v in ext.items() if isb(a)}
-        if dest_bin and self.t("binance_btc_inflow_alerts"):
-            btc = sum(dest_bin.values()) / 1e8
+        dest_x = {a: v for a, v in ext.items() if xname(a) in tracked}
+        if dest_x and self.t("binance_btc_inflow_alerts"):
+            btc = sum(dest_x.values()) / 1e8
             if btc * price >= bmin:
+                X = max(((n, sum(v for a, v in dest_x.items() if xname(a) == n)) for n in {xname(a) for a in dest_x}), key=lambda t: t[1])[0]
                 src_ex = exch_of(ins)
                 src = max(src_ex.items(), key=lambda x: x[1])[0] if src_ex else "external address(es)"
-                return mk("bmove", f"{src} → Binance wallet", "", btc, "large inflow, possible sell (guess)")
+                return mk("bmove", f"{src} → {X} wallet", X, btc, "large inflow, possible sell (guess)", cp_kind="inflow")
         return None

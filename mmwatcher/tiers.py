@@ -14,7 +14,9 @@ def tier_of(a: Alert, cfg) -> str:
     t = cfg["tiers"]
     if any(b.split(":")[0] in t["notify_kinds"] for b in a.badges): return "notify"
     if a.kind == "perp": return "notify" if a.usd >= t["perp_notify_usd"] else "silent"
-    if a.kind == "bmove": return "silent"
+    if a.kind == "bmove":                     # exchange whale move: notify only at large sizes (hot-wallet flows are ~40/day); below the bar silent, still logged
+        bar = t.get("exchange_whale_notify_usd", 100_000_000)
+        return "notify" if (cfg["features"].get("exchange_whales") and bar and a.usd >= bar) else "silent"
     if a.usd >= t["notify_usd"]: return "notify"
     if a.kind in ("deposit", "withdrawal") and t["digest_only_below_usd"] and a.usd < t["digest_only_below_usd"]: return "digest"
     return "silent"

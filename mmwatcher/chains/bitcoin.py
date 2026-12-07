@@ -29,11 +29,13 @@ class BitcoinChain(Chain):
             return self.ctx.http.get("blockstream", c["fallback_url"] + path, gap=0.6, retries=1)
 
     def poll_set(self) -> List[str]:
-        """Watched BTC addresses + Binance addresses worth polling (cold/reserve, or hot with PoR balance >= threshold)."""
+        """Watched BTC addresses + addresses of the tracked exchanges (thresholds.exchange_whale_exchanges, default Binance) worth polling:
+        cold/reserve always, hot only with a PoR balance >= threshold. Adding an exchange = rows in lists/exchanges.csv + its name in that config list."""
         reg = self.ctx.registry; poll = [w.address for w in reg.watched("bitcoin")]
         minbal = self.ctx.cfg["thresholds"]["binance_btc_poll_min_balance_btc"]
+        tracked = set(self.ctx.cfg["thresholds"].get("exchange_whale_exchanges") or ["Binance"])
         for a, r in reg.exchanges.get("bitcoin", {}).items():
-            if r["exchange"] == "Binance" and r["kind"] in ("cold", "reserve", "hot"):
+            if r["exchange"] in tracked and r["kind"] in ("cold", "reserve", "hot"):
                 try: bal = float(r.get("por_balance_btc") or 0)
                 except ValueError: bal = 0
                 if r["kind"] in ("cold", "reserve") or bal >= minbal: poll.append(r["address"])

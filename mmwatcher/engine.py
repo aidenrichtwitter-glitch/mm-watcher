@@ -83,6 +83,10 @@ class Engine:
         self.health_path = os.path.join(sdir, "health.json")
         try: Backfill(self.state, self.registry, self.cfg).run()      # one-off per list change: re-class old out/in rows (idempotent, cheap when nothing changed)
         except Exception: log.exception("backfill failed (ignored)")
+        try:
+            btc = next((c for c in self.chains if c.name == "bitcoin"), None)
+            if btc is not None: Backfill(self.state, self.registry, self.cfg).run_bmoves(lambda txid: btc._get(f"/tx/{txid}"))     # old 'external' cold-wallet rows that were really internal
+        except Exception: log.exception("whale backfill failed (ignored)")
 
     # ------------------------------------------------------------ one polling cycle
     def cycle(self):

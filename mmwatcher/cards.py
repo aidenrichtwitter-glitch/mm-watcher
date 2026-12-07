@@ -14,6 +14,7 @@ Telegram HTML subset only: b, i, a, blockquote expandable."""
 from __future__ import annotations
 import html as _html, math, re
 from typing import Dict, List, Optional
+from .classify import bmove_class, bmove_exchange, moves_title
 from .models import Alert, Message
 
 ADDR_URL = {"ethereum": "https://etherscan.io/address/{}", "base": "https://basescan.org/address/{}", "arbitrum": "https://arbiscan.io/address/{}",
@@ -21,6 +22,8 @@ ADDR_URL = {"ethereum": "https://etherscan.io/address/{}", "base": "https://base
             "hyperliquid": "https://hypurrscan.io/address/{}"}
 TAG_ICON = {"deposit": "📥", "withdrawal": "📤", "out": "🔁", "in": "🔁", "bmove": "🟡", "swap": "🟣", "perp": "📐"}
 WORD = {"deposit": "deposit", "withdrawal": "withdrawal", "out": "transfer", "in": "transfer", "bmove": "internal move", "perp": "perp change"}
+INTERNAL_TXT = "internal reshuffle (not a trade)"
+EXTERNAL_TXT = "apparent external · not necessarily a sale"
 BTC_SYMS, ETH_SYMS = {"BTC", "WBTC", "CBBTC"}, {"ETH", "WETH", "STETH", "WSTETH"}
 HEAT_CELLS = 5
 NB = "\u00a0"                                   # no-break space: keeps "BTC $91,240" and "(−0.8% 1h)" from splitting across lines
@@ -99,11 +102,12 @@ class Group:
         usd = "$" + _fmt(self.usd); sym = a.symbol or ""; x = f" ×{n}" if n > 1 else ""
         if a.parts: x = f" (sum of {len(a.parts)})"
         if a.kind == "swap": word = {"buy": "bought", "sell": "sold"}.get(a.side, "swap")
-        elif a.kind == "bmove": word = "deposit" if "inflow" in (a.extra or "") else WORD["bmove"]
+        elif a.kind == "bmove": word = {"internal": "internal move", "inflow": "inflow", "external": "outflow"}[bmove_class(a.entity, a.cp_kind, a.extra)]
         else: word = WORD.get(a.kind, "move")
         if a.kind == "perp": body = f"{usd} Hyperliquid {word}"
         else: body = f"{usd}{NB}{sym or 'BTC'}{x} {word}"
-        return f"{size_badge(f, self.usd)} <b>{e(body)}</b>"
+        loud = "🚨" if a.kind == "bmove" and f.on("exchange_whales") and self.usd >= f.o.get("exchange_whale_loud_usd", 1e9) else ""
+        return f"{loud}{size_badge(f, self.usd)} <b>{e(body)}</b>"
 
     def who(self) -> str:
         """Line 2: entity and counterparty."""
@@ -148,7 +152,11 @@ class Group:
         if a.kind == "deposit" and not matched: bits.append("possible sell")
         elif a.kind == "withdrawal" and not matched: bits.append("possible buy")
         elif a.kind == "swap": bits.append("on-chain · definite")
-        elif a.kind == "bmove" and a.extra: bits.append(e(a.extra))
+        elif a.kind == "bmove":
+            c = bmove_class(a.entity, a.cp_kind, a.extra)
+            if c == "internal": bits.append(INTERNAL_TXT)
+            elif c == "external" and (not a.extra or a.extra.startswith("possible large withdrawal")): bits.append(EXTERNAL_TXT)
+            elif a.extra: bits.append(e(a.extra))
         elif self.unknown: bits.append(("to" if a.kind == "out" else "from") + " unknown wallet · possible client/OTC")
         heat = ""
         if f.on("heat_bar") and big.size_mult > 0:
@@ -166,7 +174,7 @@ class Group:
 
     def hashtag(self) -> str:
         a = self.rep
-        return "#Binance" if a.kind == "bmove" else "#" + "".join(ch for ch in a.entity.title() if ch.isalnum())
+        return "#" + bmove_exchange(a.entity, a.cp) if a.kind == "bmove" else "#" + "".join(ch for ch in a.entity.title() if ch.isalnum())
 
     # ---- expandable part
     def links(self) -> str:
@@ -272,7 +280,7 @@ def _build(f, alerts, groups: List[Group], netflows, market, top_n) -> str:
         if ll: lines.append(ll)
         lines += g.visible_badges()
         blocks.append("\n".join(lines))
-    head = "" if len(alerts) == 1 else f"<b>Market maker moves ({len(alerts)})</b>\n\n"
+    head = "" if len(alerts) == 1 else f"<b>{moves_title(alerts)} ({len(alerts)})</b>\n\n"
     det: List[str] = []
     multi = len(shown) > 1
     for i, g in enumerate(shown, 1): det.append(g.detail(i if multi else None))
