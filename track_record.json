@@ -1,0 +1,10132 @@
+{
+ "generated_utc": "2026-12-11T03:20:34Z",
+ "prereg": "docs/PREREG_track_record.md",
+ "horizons": [
+  "1h",
+  "4h",
+  "24h"
+ ],
+ "min_usd": 100000,
+ "display_min_n": 30,
+ "cells_tested": 315,
+ "bonferroni_alpha": 0.00015873015873015873,
+ "raw_events": 7739,
+ "collapsed_events": 1397,
+ "dropped": {
+  "below $100K": 3418,
+  "price fetch skipped (deadline)": 1806,
+  "no Binance USDT pair": 222,
+  "no price bar": 143,
+  "24h horizon not passed yet": 405
+ },
+ "tokens_without_binance_pair": [
+  "MNT",
+  "XCN"
+ ],
+ "tokens_skipped_deadline": [
+  "00",
+  "1INCH",
+  "880$ VISIT HTTPS://APBOUNTY.SITE TO CLAIM REWARD.",
+  "ACX",
+  "AERGO",
+  "AGLD",
+  "AIFREEUSE.PRO",
+  "AIMEVBOT.CC",
+  "ALCX",
+  "ALICE",
+  "ALPHA",
+  "ALT",
+  "ANYONE",
+  "API3",
+  "APU",
+  "ARKM",
+  "AST",
+  "ATH",
+  "AUCTION",
+  "AUDIO",
+  "AVL",
+  "AXS",
+  "BADGER",
+  "BAL",
+  "BASED",
+  "BAT",
+  "BEAM",
+  "BEL",
+  "BIGTIME",
+  "BILL",
+  "BIO",
+  "BLUR",
+  "BMX",
+  "BOBA",
+  "BONDLY",
+  "BTRST",
+  "C98",
+  "CFG",
+  "CHR",
+  "CHZ",
+  "COMBO",
+  "CORN",
+  "COW",
+  "CTC",
+  "CTSI",
+  "CVC",
+  "CVP",
+  "CVX",
+  "CYBER",
+  "DERI",
+  "DFYN",
+  "DIMO",
+  "DODO",
+  "DORA",
+  "DUSK",
+  "EDEN",
+  "ENJ",
+  "ETHDYDX",
+  "ETHFI",
+  "EVERY",
+  "FIFAAI.PRO",
+  "FLUID",
+  "FLUX",
+  "FODL",
+  "FORT",
+  "FRONT",
+  "FTT",
+  "GAL",
+  "GALA",
+  "GEL",
+  "GM",
+  "HFT",
+  "HVH",
+  "ID",
+  "IDV",
+  "IMT",
+  "IMX",
+  "IONX",
+  "JASMY",
+  "KAIO",
+  "KAON",
+  "KARATE",
+  "KARRAT",
+  "KCT",
+  "KINE",
+  "LADYS",
+  "LBK",
+  "LEVER",
+  "LINA",
+  "LM",
+  "LMWR",
+  "LRC",
+  "MANA",
+  "MASA",
+  "MATIC",
+  "MAV",
+  "MAX",
+  "MC",
+  "MCO2",
+  "MDT",
+  "METIS",
+  "MKR",
+  "MLN",
+  "MOCA",
+  "MOG",
+  "MORPHO",
+  "MOVE",
+  "MTL",
+  "MULTI",
+  "MYTH",
+  "NEIRO",
+  "NEXT",
+  "NFTX",
+  "NIL",
+  "NRFB",
+  "NUTS",
+  "OCEAN",
+  "OGN",
+  "ORBS",
+  "ORDER",
+  "OXT",
+  "PAXG",
+  "PERL",
+  "PIXEL",
+  "POL",
+  "POND",
+  "PRIME",
+  "PROMPT",
+  "PUFFER",
+  "PUSH",
+  "PYR",
+  "RAD",
+  "RADAR",
+  "RARE",
+  "RBN",
+  "RE",
+  "RENDER",
+  "REZ",
+  "RFD",
+  "RFOX",
+  "ROUTE",
+  "RPK",
+  "RSR",
+  "SAFE",
+  "SAND",
+  "SENT",
+  "SHELL",
+  "SIS",
+  "SNX",
+  "SOS",
+  "SOSO",
+  "SPA",
+  "SPELL",
+  "SPELL ($1,580,875.94)",
+  "SPX",
+  "SSV",
+  "STETH",
+  "STG",
+  "STORJ",
+  "SUKU",
+  "SUPER",
+  "SUSHI",
+  "SYN",
+  "T",
+  "TAIKO",
+  "TGBP",
+  "TIME",
+  "TRUF",
+  "TURBO",
+  "UFT",
+  "USDG",
+  "USDGIFT.CC",
+  "USUAL",
+  "VIRTUAL",
+  "W",
+  "WAS",
+  "WFTM",
+  "WLD",
+  "WNCG",
+  "WNXM",
+  "WOO",
+  "WORLDCUPAI.PRO",
+  "XAUT",
+  "YFI",
+  "YGG",
+  "ZAMA",
+  "ZKJ",
+  "ZND",
+  "ZRO",
+  "ZRX",
+  "ZUM"
+ ],
+ "span_utc": [
+  "2022-06-13T16:00:00Z",
+  "2026-12-10T03:00:00Z"
+ ],
+ "history_items_per_wallet": {
+  "Amber Group:0xE11970:token": 2000,
+  "Amber Group:0xE11970:tx": 2000,
+  "B2C2:0xC333E8:token": 2000,
+  "B2C2:0xC333E8:tx": 2000,
+  "Cumberland:0xad6eaa:token": 2000,
+  "Cumberland:0xad6eaa:tx": 2000,
+  "Cumberland:0x87b49A:token": 2000,
+  "Cumberland:0x87b49A:tx": 2000,
+  "DWF Labs:0xddAcAd:token": 1569,
+  "DWF Labs:0xddAcAd:tx": 248,
+  "DWF Labs:0x53c902:token": 2000,
+  "DWF Labs:0x53c902:tx": 2000,
+  "GSR:0xD8D6fF:token": 2000,
+  "GSR:0xD8D6fF:tx": 2000,
+  "Jump Trading:0xf584F8:token": 2000,
+  "Jump Trading:0xf584F8:tx": 2000,
+  "Wintermute:0xDBF5E9:token": 2000,
+  "Wintermute:0xDBF5E9:tx": 2000,
+  "Wintermute:0xf8191D:token": 2000,
+  "Wintermute:0xf8191D:tx": 2000,
+  "Wintermute:0xCe8444:token": 2000,
+  "Wintermute:0xCe8444:tx": 2000,
+  "Wintermute:0x18ec28:token": 2000,
+  "Wintermute:0x18ec28:tx": 2000,
+  "B2C2:0x66e092:token": 2000,
+  "B2C2:0x66e092:tx": 2000,
+  "Wintermute:bc1q9exg:btc": 500,
+  "Wintermute:bc1qx3v7:btc": 500
+ },
+ "runtime_sec": 2657,
+ "http": {
+  "ok": 1636,
+  "fail": 0
+ },
+ "cells": [
+  {
+   "cell": [
+    "*",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 551,
+   "ties": 10,
+   "share_lower": 0.5009074410163339,
+   "share_higher": 0.49909255898366606,
+   "ci_lower": [
+    0.4592973644508744,
+    0.5425049522001132
+   ],
+   "ci_higher": [
+    0.45749504779988676,
+    0.5407026355491256
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "LIT",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "*",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 556,
+   "ties": 5,
+   "share_lower": 0.4784172661870504,
+   "share_higher": 0.5215827338129496,
+   "ci_lower": [
+    0.43718603797776573,
+    0.5199446824802044
+   ],
+   "ci_higher": [
+    0.4800553175197954,
+    0.5628139620222341
+   ],
+   "p_vs_50": 0.32935701373444465,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "LIT",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "*",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 556,
+   "ties": 5,
+   "share_lower": 0.45863309352517984,
+   "share_higher": 0.5413669064748201,
+   "ci_lower": [
+    0.41764029628327337,
+    0.5001935845945029
+   ],
+   "ci_higher": [
+    0.4998064154054971,
+    0.5823597037167265
+   ],
+   "p_vs_50": 0.056238604861178695,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "LIT",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "*",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 810,
+   "ties": 26,
+   "share_lower": 0.5222222222222223,
+   "share_higher": 0.4777777777777778,
+   "ci_lower": [
+    0.48779941713874353,
+    0.5564352425816957
+   ],
+   "ci_higher": [
+    0.44356475741830415,
+    0.5122005828612565
+   ],
+   "p_vs_50": 0.21875728164728506,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "EIGEN",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "MASK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "SKY",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "*",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 830,
+   "ties": 6,
+   "share_lower": 0.5180722891566265,
+   "share_higher": 0.4819277108433735,
+   "ci_lower": [
+    0.4840738772983316,
+    0.5519041850544911
+   ],
+   "ci_higher": [
+    0.44809581494550876,
+    0.5159261227016683
+   ],
+   "p_vs_50": 0.31412420921698847,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "EIGEN",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "MASK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "SKY",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "*",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 824,
+   "ties": 12,
+   "share_lower": 0.5109223300970874,
+   "share_higher": 0.4890776699029126,
+   "ci_lower": [
+    0.4768197469204047,
+    0.5449235468067835
+   ],
+   "ci_higher": [
+    0.4550764531932165,
+    0.5231802530795953
+   ],
+   "p_vs_50": 0.5537273362202794,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "EIGEN",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "MASK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "SKY",
+    "STRK",
+    "SXT",
+    "SYRUP",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 25,
+   "ties": 1,
+   "share_lower": 0.68,
+   "share_higher": 0.32,
+   "ci_lower": [
+    0.4841026912048403,
+    0.8279480978014191
+   ],
+   "ci_higher": [
+    0.172051902198581,
+    0.5158973087951597
+   ],
+   "p_vs_50": 0.10775214433670044,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "COMP",
+    "ETH",
+    "GRT",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.46153846153846156,
+   "share_higher": 0.5384615384615384,
+   "ci_lower": [
+    0.2875585341413244,
+    0.6454206138301055
+   ],
+   "ci_higher": [
+    0.3545793861698945,
+    0.7124414658586757
+   ],
+   "p_vs_50": 0.8450189828872681,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "COMP",
+    "ETH",
+    "GRT",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.7307692307692307,
+   "share_higher": 0.2692307692307692,
+   "ci_lower": [
+    0.5391695946498539,
+    0.862955517521567
+   ],
+   "ci_higher": [
+    0.13704448247843296,
+    0.4608304053501461
+   ],
+   "p_vs_50": 0.028959274291992188,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "COMP",
+    "ETH",
+    "GRT",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 60,
+   "ties": 1,
+   "share_lower": 0.5333333333333333,
+   "share_higher": 0.4666666666666667,
+   "ci_lower": [
+    0.40893426933426563,
+    0.6537209404634525
+   ],
+   "ci_higher": [
+    0.3462790595365474,
+    0.5910657306657343
+   ],
+   "p_vs_50": 0.6988834276200055,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "COMP",
+    "CRV",
+    "ETH",
+    "FET",
+    "GRT",
+    "LDO",
+    "LINK",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 61,
+   "ties": 0,
+   "share_lower": 0.36065573770491804,
+   "share_higher": 0.639344262295082,
+   "ci_lower": [
+    0.25174111444748,
+    0.48608094734293156
+   ],
+   "ci_higher": [
+    0.5139190526570685,
+    0.7482588855525201
+   ],
+   "p_vs_50": 0.03961701489849968,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "COMP",
+    "CRV",
+    "ETH",
+    "FET",
+    "GRT",
+    "LDO",
+    "LINK",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 61,
+   "ties": 0,
+   "share_lower": 0.4098360655737705,
+   "share_higher": 0.5901639344262295,
+   "ci_lower": [
+    0.29535337350659857,
+    0.5350020782401383
+   ],
+   "ci_higher": [
+    0.46499792175986165,
+    0.7046466264934015
+   ],
+   "p_vs_50": 0.20003136851310316,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "COMP",
+    "CRV",
+    "ETH",
+    "FET",
+    "GRT",
+    "LDO",
+    "LINK",
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "BTC",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.8,
+   "share_higher": 0.2,
+   "ci_lower": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "ci_higher": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4944128602234856,
+    "share_higher": 0.505391099784356
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "BTC",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.2,
+   "share_higher": 0.8,
+   "ci_lower": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "ci_higher": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4823704035623267,
+    "share_higher": 0.5175735850113423
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "BTC",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.49234043744923967,
+    "share_higher": 0.5075755454112639
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.49376328448372303,
+    "share_higher": 0.48696722228437184
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5161651191408435,
+    "share_higher": 0.4805067680948652
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5020416153932207,
+    "share_higher": 0.4878062423089831
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.49376328448372303,
+    "share_higher": 0.48696722228437184
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5161651191408435,
+    "share_higher": 0.4805067680948652
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "COMP",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5020416153932207,
+    "share_higher": 0.4878062423089831
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "CRV",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.49211918685602896,
+    "share_higher": 0.47872458925090505
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "CRV",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "ci_higher": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5196324143692564,
+    "share_higher": 0.4747981063770537
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "CRV",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "ci_higher": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5028961292119187,
+    "share_higher": 0.48175995544416594
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.6923076923076923,
+   "share_higher": 0.3076923076923077,
+   "ci_lower": [
+    0.42369342985078007,
+    0.8731929643292967
+   ],
+   "ci_higher": [
+    0.12680703567070326,
+    0.5763065701492199
+   ],
+   "p_vs_50": 0.266845703125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.5384615384615384,
+   "share_higher": 0.46153846153846156,
+   "ci_lower": [
+    0.29143795558562896,
+    0.7679393232503864
+   ],
+   "ci_higher": [
+    0.23206067674961361,
+    0.7085620444143711
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.8461538461538461,
+   "share_higher": 0.15384615384615385,
+   "ci_lower": [
+    0.5776536874893673,
+    0.9567418220347709
+   ],
+   "ci_higher": [
+    0.04325817796522907,
+    0.4223463125106327
+   ],
+   "p_vs_50": 0.0224609375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.6538461538461539,
+   "share_higher": 0.34615384615384615,
+   "ci_lower": [
+    0.46220571041927194,
+    0.8058776976950087
+   ],
+   "ci_higher": [
+    0.1941223023049913,
+    0.5377942895807281
+   ],
+   "p_vs_50": 0.16863754391670227,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.38461538461538464,
+   "share_higher": 0.6153846153846154,
+   "ci_lower": [
+    0.22428594334869204,
+    0.5746515005655976
+   ],
+   "ci_higher": [
+    0.42534849943440245,
+    0.775714056651308
+   ],
+   "p_vs_50": 0.32693958282470703,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.32060593402470916,
+    0.6793940659752908
+   ],
+   "ci_higher": [
+    0.32060593402470916,
+    0.6793940659752908
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "FET",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "FET",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "FET",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.2,
+   "share_higher": 0.8,
+   "ci_lower": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "ci_higher": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "deposit",
+    "1h"
+   ],
+   "n": 10,
+   "ties": 1,
+   "share_lower": 0.7,
+   "share_higher": 0.3,
+   "ci_lower": [
+    0.3967781453459709,
+    0.892208733443606
+   ],
+   "ci_higher": [
+    0.10779126655639398,
+    0.6032218546540291
+   ],
+   "p_vs_50": 0.34375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.48648047797693483,
+    "share_higher": 0.4705571766013617
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "deposit",
+    "24h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.45454545454545453,
+   "share_higher": 0.5454545454545454,
+   "ci_lower": [
+    0.21271271487637833,
+    0.7199084642140241
+   ],
+   "ci_higher": [
+    0.2800915357859759,
+    0.7872872851236217
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5218285396693066,
+    "share_higher": 0.4704460191746561
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "deposit",
+    "4h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.7272727272727273,
+   "share_higher": 0.2727272727272727,
+   "ci_lower": [
+    0.4343546966810743,
+    0.9025394078669138
+   ],
+   "ci_higher": [
+    0.09746059213308628,
+    0.5656453033189257
+   ],
+   "p_vs_50": 0.2265625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5019591496456857,
+    "share_higher": 0.4760038905099347
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.25,
+   "share_higher": 0.75,
+   "ci_lower": [
+    0.04558726029536886,
+    0.6993581599030918
+   ],
+   "ci_higher": [
+    0.3006418400969081,
+    0.954412739704631
+   ],
+   "p_vs_50": 0.625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.48648047797693483,
+    "share_higher": 0.4705571766013617
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5218285396693066,
+    "share_higher": 0.4704460191746561
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "GRT",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.25,
+   "share_higher": 0.75,
+   "ci_lower": [
+    0.04558726029536886,
+    0.6993581599030918
+   ],
+   "ci_higher": [
+    0.3006418400969081,
+    0.954412739704631
+   ],
+   "p_vs_50": 0.625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5019591496456857,
+    "share_higher": 0.4760038905099347
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LDO",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "ci_higher": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.49706936303786214,
+    "share_higher": 0.4760132225895164
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LDO",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "ci_higher": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.5209311369760271,
+    "share_higher": 0.4742631739770549
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LDO",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.5069585266257396,
+    "share_higher": 0.4780132781466152
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LINK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LINK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "LINK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 6,
+   "ties": 1,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.09677141021353453,
+    0.7000066870052566
+   ],
+   "ci_higher": [
+    0.29999331299474324,
+    0.9032285897864654
+   ],
+   "p_vs_50": 0.6875,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 7,
+   "ties": 0,
+   "share_lower": 0.14285714285714285,
+   "share_higher": 0.8571428571428571,
+   "ci_lower": [
+    0.025679624057823897,
+    0.5131278321392249
+   ],
+   "ci_higher": [
+    0.486872167860775,
+    0.9743203759421759
+   ],
+   "p_vs_50": 0.125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Amber Group",
+    "UNI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 7,
+   "ties": 0,
+   "share_lower": 0.14285714285714285,
+   "share_higher": 0.8571428571428571,
+   "ci_lower": [
+    0.025679624057823897,
+    0.5131278321392249
+   ],
+   "ci_higher": [
+    0.486872167860775,
+    0.9743203759421759
+   ],
+   "p_vs_50": 0.125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 57,
+   "ties": 1,
+   "share_lower": 0.543859649122807,
+   "share_higher": 0.45614035087719296,
+   "ci_lower": [
+    0.4159068588247255,
+    0.6662739450536823
+   ],
+   "ci_higher": [
+    0.3337260549463177,
+    0.5840931411752744
+   ],
+   "p_vs_50": 0.5966417603730826,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 57,
+   "ties": 1,
+   "share_lower": 0.5964912280701754,
+   "share_higher": 0.40350877192982454,
+   "ci_lower": [
+    0.4669729232041756,
+    0.7138248453283215
+   ],
+   "ci_higher": [
+    0.2861751546716785,
+    0.5330270767958244
+   ],
+   "p_vs_50": 0.18485048241641847,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 58,
+   "ties": 0,
+   "share_lower": 0.41379310344827586,
+   "share_higher": 0.5862068965517241,
+   "ci_lower": [
+    0.2962802629093745,
+    0.5420159192813644
+   ],
+   "ci_higher": [
+    0.4579840807186355,
+    0.7037197370906254
+   ],
+   "p_vs_50": 0.2370471147627195,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 90,
+   "ties": 2,
+   "share_lower": 0.4777777777777778,
+   "share_higher": 0.5222222222222223,
+   "ci_lower": [
+    0.37762055506958925,
+    0.5797543616496854
+   ],
+   "ci_higher": [
+    0.4202456383503146,
+    0.6223794449304108
+   ],
+   "p_vs_50": 0.7520332015985947,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "APE",
+    "EIGEN",
+    "ETH",
+    "LINK",
+    "PEPE",
+    "SHIB",
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 91,
+   "ties": 1,
+   "share_lower": 0.6483516483516484,
+   "share_higher": 0.3516483516483517,
+   "ci_lower": [
+    0.5460584080526065,
+    0.7386272169733996
+   ],
+   "ci_higher": [
+    0.26137278302660044,
+    0.45394159194739353
+   ],
+   "p_vs_50": 0.006105521074524772,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "APE",
+    "EIGEN",
+    "ETH",
+    "LINK",
+    "PEPE",
+    "SHIB",
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 91,
+   "ties": 1,
+   "share_lower": 0.5714285714285714,
+   "share_higher": 0.42857142857142855,
+   "ci_lower": [
+    0.4688974920551766,
+    0.6681733644388262
+   ],
+   "ci_higher": [
+    0.33182663556117364,
+    0.5311025079448233
+   ],
+   "p_vs_50": 0.20817442238117584,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "APE",
+    "EIGEN",
+    "ETH",
+    "LINK",
+    "PEPE",
+    "SHIB",
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "APE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.5311570648039283,
+    "share_higher": 0.4624801161906079
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "EIGEN",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4906,
+    "share_lower": 0.509580105992662,
+    "share_higher": 0.46371789645332245
+   },
+   "tokens": [
+    "EIGEN"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "EIGEN",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4906,
+    "share_lower": 0.5434162250305749,
+    "share_higher": 0.45108030982470443
+   },
+   "tokens": [
+    "EIGEN"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "EIGEN",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4906,
+    "share_lower": 0.5185487158581329,
+    "share_higher": 0.46922136159804323
+   },
+   "tokens": [
+    "EIGEN"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 41,
+   "ties": 0,
+   "share_lower": 0.5365853658536586,
+   "share_higher": 0.4634146341463415,
+   "ci_lower": [
+    0.3874647115781267,
+    0.6794376612447912
+   ],
+   "ci_higher": [
+    0.320562338755209,
+    0.6125352884218734
+   ],
+   "p_vs_50": 0.755228657504631,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 41,
+   "ties": 0,
+   "share_lower": 0.5609756097560976,
+   "share_higher": 0.43902439024390244,
+   "ci_lower": [
+    0.4104052710960994,
+    0.7010986836087636
+   ],
+   "ci_higher": [
+    0.2989013163912365,
+    0.5895947289039007
+   ],
+   "p_vs_50": 0.5327092552361137,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 41,
+   "ties": 0,
+   "share_lower": 0.36585365853658536,
+   "share_higher": 0.6341463414634146,
+   "ci_lower": [
+    0.23589830933578665,
+    0.5187929903135151
+   ],
+   "ci_higher": [
+    0.4812070096864851,
+    0.7641016906642135
+   ],
+   "p_vs_50": 0.11727520595741225,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 80,
+   "ties": 0,
+   "share_lower": 0.475,
+   "share_higher": 0.525,
+   "ci_lower": [
+    0.3692473321866608,
+    0.5830435743246003
+   ],
+   "ci_higher": [
+    0.4169564256753996,
+    0.6307526678133392
+   ],
+   "p_vs_50": 0.7375543089843226,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 80,
+   "ties": 0,
+   "share_lower": 0.6625,
+   "share_higher": 0.3375,
+   "ci_lower": [
+    0.553565233101727,
+    0.7565438745750751
+   ],
+   "ci_higher": [
+    0.24345612542492492,
+    0.446434766898273
+   ],
+   "p_vs_50": 0.004868154149559423,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 80,
+   "ties": 0,
+   "share_lower": 0.5625,
+   "share_higher": 0.4375,
+   "ci_lower": [
+    0.4534113421263112,
+    0.6658613915955357
+   ],
+   "ci_higher": [
+    0.33413860840446424,
+    0.5465886578736887
+   ],
+   "p_vs_50": 0.31430657986393706,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "deposit",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.8,
+   "share_higher": 0.2,
+   "ci_lower": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "ci_higher": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "deposit",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.8,
+   "share_higher": 0.2,
+   "ci_lower": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "ci_higher": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "deposit",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "ci_higher": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "LINK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "deposit",
+    "1h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "deposit",
+    "24h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.5101091596030786,
+    0.9999999999999999
+   ],
+   "ci_higher": [
+    0.0,
+    0.4898908403969213
+   ],
+   "p_vs_50": 0.125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "deposit",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 1,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "PEPE",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "ci_higher": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "QNT",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5014518805309734,
+    "share_higher": 0.4856886061946903
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "QNT",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5350525442477876,
+    "share_higher": 0.4625967920353982
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "QNT",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5185978982300885,
+    "share_higher": 0.47607853982300885
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "deposit",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4470831895063859,
+    "share_higher": 0.43417328270624783
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.5244045564376941,
+    "share_higher": 0.4555747324818778
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "deposit",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4848463928201588,
+    "share_higher": 0.45647221263375903
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "ci_higher": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4470831895063859,
+    "share_higher": 0.43417328270624783
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "ci_higher": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.5244045564376941,
+    "share_higher": 0.4555747324818778
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "SHIB",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "ci_higher": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4848463928201588,
+    "share_higher": 0.45647221263375903
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "STRK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.47801094258605165,
+    "share_higher": 0.45404806427037886
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "STRK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5325161022231456,
+    "share_higher": 0.45321698178544223
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "STRK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5112542419835169,
+    "share_higher": 0.45307846803795276
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "UNI",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "UNI",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "UNI",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "WLFI",
+    "deposit",
+    "1h"
+   ],
+   "n": 3,
+   "ties": 1,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "ci_higher": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.42807660961695193,
+    "share_higher": 0.39017929910350446
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "WLFI",
+    "deposit",
+    "24h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.5431947840260799,
+    "share_higher": 0.39792176039119803
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "B2C2",
+    "WLFI",
+    "deposit",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.4841075794621027,
+    "share_higher": 0.4070904645476773
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 12,
+   "ties": 0,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.13812009012485987,
+    0.6093779130595061
+   ],
+   "ci_higher": [
+    0.3906220869404939,
+    0.86187990987514
+   ],
+   "p_vs_50": 0.3876953125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "ONDO",
+    "PEPE",
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 12,
+   "ties": 0,
+   "share_lower": 0.75,
+   "share_higher": 0.25,
+   "ci_lower": [
+    0.4676946629183366,
+    0.9110583323051143
+   ],
+   "ci_higher": [
+    0.08894166769488562,
+    0.5323053370816633
+   ],
+   "p_vs_50": 0.14599609375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "ONDO",
+    "PEPE",
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 11,
+   "ties": 1,
+   "share_lower": 0.36363636363636365,
+   "share_higher": 0.6363636363636364,
+   "ci_lower": [
+    0.15166470989133157,
+    0.6461988273798758
+   ],
+   "ci_higher": [
+    0.35380117262012434,
+    0.8483352901086686
+   ],
+   "p_vs_50": 0.548828125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "ONDO",
+    "PEPE",
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 42,
+   "ties": 3,
+   "share_lower": 0.5952380952380952,
+   "share_higher": 0.40476190476190477,
+   "ci_lower": [
+    0.44494312635331906,
+    0.729571389441555
+   ],
+   "ci_higher": [
+    0.270428610558445,
+    0.5550568736466809
+   ],
+   "p_vs_50": 0.27995623852893914,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 45,
+   "ties": 0,
+   "share_lower": 0.5333333333333333,
+   "share_higher": 0.4666666666666667,
+   "ci_lower": [
+    0.3907745463458004,
+    0.670648680329127
+   ],
+   "ci_higher": [
+    0.32935131967087283,
+    0.6092254536541993
+   ],
+   "p_vs_50": 0.765991824244793,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 44,
+   "ties": 1,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.3583176043720574,
+    0.6416823956279426
+   ],
+   "ci_higher": [
+    0.3583176043720574,
+    0.6416823956279426
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "LINK",
+    "PEPE",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.5655175313406071,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.43448246865939283
+   ],
+   "p_vs_50": 0.0625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.2,
+   "share_higher": 0.8,
+   "ci_lower": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "ci_higher": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 29,
+   "ties": 0,
+   "share_lower": 0.5862068965517241,
+   "share_higher": 0.41379310344827586,
+   "ci_lower": [
+    0.40737835855877247,
+    0.7448682276258509
+   ],
+   "ci_higher": [
+    0.25513177237414897,
+    0.5926216414412274
+   ],
+   "p_vs_50": 0.45825831964612007,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 29,
+   "ties": 0,
+   "share_lower": 0.4482758620689655,
+   "share_higher": 0.5517241379310345,
+   "ci_lower": [
+    0.28413167912771287,
+    0.6245203691615131
+   ],
+   "ci_higher": [
+    0.3754796308384869,
+    0.7158683208722871
+   ],
+   "p_vs_50": 0.711071103811264,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 29,
+   "ties": 0,
+   "share_lower": 0.3793103448275862,
+   "share_higher": 0.6206896551724138,
+   "ci_lower": [
+    0.22688022003638142,
+    0.5599745593051456
+   ],
+   "ci_higher": [
+    0.4400254406948544,
+    0.7731197799636186
+   ],
+   "p_vs_50": 0.26493089646101,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "LINK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "LINK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "LINK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ONDO",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5053681512779663,
+    "share_higher": 0.47960102514372793
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ONDO",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5296806815820462,
+    "share_higher": 0.467964258502459
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "ONDO",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5117406663434232,
+    "share_higher": 0.48022442335665305
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "deposit",
+    "1h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.2,
+   "share_higher": 0.8,
+   "ci_lower": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "ci_higher": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "p_vs_50": 0.375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "deposit",
+    "24h"
+   ],
+   "n": 5,
+   "ties": 0,
+   "share_lower": 0.4,
+   "share_higher": 0.6,
+   "ci_lower": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "ci_higher": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "deposit",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 1,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 10,
+   "ties": 2,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.3126737679211953,
+    0.831819671473593
+   ],
+   "ci_higher": [
+    0.1681803285264069,
+    0.6873262320788047
+   ],
+   "p_vs_50": 0.75390625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 12,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.3906220869404939,
+    0.86187990987514
+   ],
+   "ci_higher": [
+    0.13812009012485987,
+    0.6093779130595061
+   ],
+   "p_vs_50": 0.3876953125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "PEPE",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 12,
+   "ties": 0,
+   "share_lower": 0.75,
+   "share_higher": 0.25,
+   "ci_lower": [
+    0.4676946629183366,
+    0.9110583323051143
+   ],
+   "ci_higher": [
+    0.08894166769488562,
+    0.5323053370816633
+   ],
+   "p_vs_50": 0.14599609375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "SHIB",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4470831895063859,
+    "share_higher": 0.43417328270624783
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "SHIB",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.5244045564376941,
+    "share_higher": 0.4555747324818778
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "SHIB",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4848463928201588,
+    "share_higher": 0.45647221263375903
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "UNI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "UNI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "UNI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "WLFI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.42807660961695193,
+    "share_higher": 0.39017929910350446
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "WLFI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.5431947840260799,
+    "share_higher": 0.39792176039119803
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Cumberland",
+    "WLFI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.4841075794621027,
+    "share_higher": 0.4070904645476773
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 9,
+   "ties": 0,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.12058381743407343,
+    0.6457978664749412
+   ],
+   "ci_higher": [
+    0.35420213352505864,
+    0.8794161825659264
+   ],
+   "p_vs_50": 0.5078125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET",
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 9,
+   "ties": 0,
+   "share_lower": 0.5555555555555556,
+   "share_higher": 0.4444444444444444,
+   "ci_lower": [
+    0.26665129180087416,
+    0.8112214802294544
+   ],
+   "ci_higher": [
+    0.18877851977054566,
+    0.7333487081991259
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET",
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 9,
+   "ties": 0,
+   "share_lower": 0.4444444444444444,
+   "share_higher": 0.5555555555555556,
+   "ci_lower": [
+    0.18877851977054566,
+    0.7333487081991259
+   ],
+   "ci_higher": [
+    0.26665129180087416,
+    0.8112214802294544
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET",
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": null,
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "deposit",
+    "1h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.25,
+   "share_higher": 0.75,
+   "ci_lower": [
+    0.07147921209795555,
+    0.5907245720727483
+   ],
+   "ci_higher": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "p_vs_50": 0.2890625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "deposit",
+    "24h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.625,
+   "share_higher": 0.375,
+   "ci_lower": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "ci_higher": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "p_vs_50": 0.7265625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "deposit",
+    "4h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.375,
+   "share_higher": 0.625,
+   "ci_lower": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "ci_higher": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "p_vs_50": 0.7265625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "FET",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "LIT",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 12230,
+    "share_lower": 0.4585445625511038,
+    "share_higher": 0.48045789043336057
+   },
+   "tokens": [
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "LIT",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 12207,
+    "share_lower": 0.4763660194970099,
+    "share_higher": 0.5119193905136397
+   },
+   "tokens": [
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "DWF Labs",
+    "LIT",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 12227,
+    "share_lower": 0.46217387748425615,
+    "share_higher": 0.5044573484910444
+   },
+   "tokens": [
+    "LIT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 86,
+   "ties": 0,
+   "share_lower": 0.5116279069767442,
+   "share_higher": 0.4883720930232558,
+   "ci_lower": [
+    0.4077672075657904,
+    0.6144942296916179
+   ],
+   "ci_higher": [
+    0.385505770308382,
+    0.5922327924342096
+   ],
+   "p_vs_50": 0.9142116370824501,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "FET",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 86,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.39660972249355064,
+    0.6033902775064494
+   ],
+   "ci_higher": [
+    0.39660972249355064,
+    0.6033902775064494
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "FET",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 86,
+   "ties": 0,
+   "share_lower": 0.46511627906976744,
+   "share_higher": 0.5348837209302325,
+   "ci_lower": [
+    0.3634587146440123,
+    0.5697569735837626
+   ],
+   "ci_higher": [
+    0.43024302641623724,
+    0.6365412853559876
+   ],
+   "p_vs_50": 0.5900356111485574,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH",
+    "FET",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 82,
+   "ties": 1,
+   "share_lower": 0.43902439024390244,
+   "share_higher": 0.5609756097560976,
+   "ci_lower": [
+    0.3367353838828526,
+    0.546770789820133
+   ],
+   "ci_higher": [
+    0.45322921017986706,
+    0.6632646161171475
+   ],
+   "p_vs_50": 0.32029336363801414,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "ETH",
+    "FET",
+    "MASK",
+    "SKL",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 83,
+   "ties": 0,
+   "share_lower": 0.5542168674698795,
+   "share_higher": 0.4457831325301205,
+   "ci_lower": [
+    0.44725016354245906,
+    0.6563869714842814
+   ],
+   "ci_higher": [
+    0.34361302851571873,
+    0.5527498364575409
+   ],
+   "p_vs_50": 0.379999396411918,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "ETH",
+    "FET",
+    "MASK",
+    "SKL",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 83,
+   "ties": 0,
+   "share_lower": 0.46987951807228917,
+   "share_higher": 0.5301204819277109,
+   "ci_lower": [
+    0.3662334775212385,
+    0.5761903363527947
+   ],
+   "ci_higher": [
+    0.4238096636472054,
+    0.6337665224787615
+   ],
+   "p_vs_50": 0.6608836477612148,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "BTC",
+    "ETH",
+    "FET",
+    "MASK",
+    "SKL",
+    "SXT",
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "BTC",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4944128602234856,
+    "share_higher": 0.505391099784356
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "BTC",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4823704035623267,
+    "share_higher": 0.5175735850113423
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "BTC",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.49234043744923967,
+    "share_higher": 0.5075755454112639
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 68,
+   "ties": 0,
+   "share_lower": 0.5147058823529411,
+   "share_higher": 0.4852941176470588,
+   "ci_lower": [
+    0.39834753218859775,
+    0.6294915461255636
+   ],
+   "ci_higher": [
+    0.37050845387443654,
+    0.6016524678114022
+   ],
+   "p_vs_50": 0.9035973456835126,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 68,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.38438064898284224,
+    0.6156193510171577
+   ],
+   "ci_higher": [
+    0.38438064898284224,
+    0.6156193510171577
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 68,
+   "ties": 0,
+   "share_lower": 0.4264705882352941,
+   "share_higher": 0.5735294117647058,
+   "ci_lower": [
+    0.31597243068068676,
+    0.5448321777485067
+   ],
+   "ci_higher": [
+    0.4551678222514933,
+    0.6840275693193133
+   ],
+   "p_vs_50": 0.2749903961710005,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 67,
+   "ties": 0,
+   "share_lower": 0.417910447761194,
+   "share_higher": 0.582089552238806,
+   "ci_lower": [
+    0.3074230087643928,
+    0.5373006858953696
+   ],
+   "ci_higher": [
+    0.4626993141046304,
+    0.6925769912356071
+   ],
+   "p_vs_50": 0.22154872964481115,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 67,
+   "ties": 0,
+   "share_lower": 0.4925373134328358,
+   "share_higher": 0.5074626865671642,
+   "ci_lower": [
+    0.37652171784838484,
+    0.6093622543934117
+   ],
+   "ci_higher": [
+    0.3906377456065883,
+    0.6234782821516152
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 67,
+   "ties": 0,
+   "share_lower": 0.417910447761194,
+   "share_higher": 0.582089552238806,
+   "ci_lower": [
+    0.3074230087643928,
+    0.5373006858953696
+   ],
+   "ci_higher": [
+    0.4626993141046304,
+    0.6925769912356071
+   ],
+   "p_vs_50": 0.22154872964481115,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "FET",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "MASK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 28202,
+    "share_lower": 0.46252038862492023,
+    "share_higher": 0.46425785405290404
+   },
+   "tokens": [
+    "MASK"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "MASK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 28202,
+    "share_lower": 0.4941138926317282,
+    "share_higher": 0.491064463513226
+   },
+   "tokens": [
+    "MASK"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "MASK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 28202,
+    "share_lower": 0.4777675342174314,
+    "share_higher": 0.4842918941919013
+   },
+   "tokens": [
+    "MASK"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SKL",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27999,
+    "share_lower": 0.4871245401621486,
+    "share_higher": 0.46376656309153896
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SKL",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27976,
+    "share_lower": 0.5453245639119245,
+    "share_higher": 0.44548899056334
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SKL",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27996,
+    "share_lower": 0.5053936276610944,
+    "share_higher": 0.4697813973424775
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "deposit",
+    "1h"
+   ],
+   "n": 6,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.18761630498040816,
+    0.8123836950195918
+   ],
+   "ci_higher": [
+    0.18761630498040816,
+    0.8123836950195918
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 999,
+    "share_lower": 0.4924924924924925,
+    "share_higher": 0.4644644644644645
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "deposit",
+    "24h"
+   ],
+   "n": 6,
+   "ties": 0,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.29999331299474324,
+    0.9032285897864654
+   ],
+   "ci_higher": [
+    0.09677141021353453,
+    0.7000066870052566
+   ],
+   "p_vs_50": 0.6875,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 976,
+    "share_lower": 0.6168032786885246,
+    "share_higher": 0.3770491803278688
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "deposit",
+    "4h"
+   ],
+   "n": 6,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.18761630498040816,
+    0.8123836950195918
+   ],
+   "ci_higher": [
+    0.18761630498040816,
+    0.8123836950195918
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 996,
+    "share_lower": 0.5120481927710844,
+    "share_higher": 0.46285140562248994
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 7,
+   "ties": 1,
+   "share_lower": 0.5714285714285714,
+   "share_higher": 0.42857142857142855,
+   "ci_lower": [
+    0.25045836275303557,
+    0.8417801460075546
+   ],
+   "ci_higher": [
+    0.15821985399244537,
+    0.7495416372469643
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 999,
+    "share_lower": 0.4924924924924925,
+    "share_higher": 0.4644644644644645
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.875,
+   "share_higher": 0.125,
+   "ci_lower": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "ci_higher": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "p_vs_50": 0.0703125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 976,
+    "share_lower": 0.6168032786885246,
+    "share_higher": 0.3770491803278688
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SXT",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.75,
+   "share_higher": 0.25,
+   "ci_lower": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "ci_higher": [
+    0.07147921209795555,
+    0.5907245720727483
+   ],
+   "p_vs_50": 0.2890625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 996,
+    "share_lower": 0.5120481927710844,
+    "share_higher": 0.46285140562248994
+   },
+   "tokens": [
+    "SXT"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "deposit",
+    "1h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.45454545454545453,
+   "share_higher": 0.5454545454545454,
+   "ci_lower": [
+    0.21271271487637833,
+    0.7199084642140241
+   ],
+   "ci_higher": [
+    0.2800915357859759,
+    0.7872872851236217
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5077291530590028,
+    "share_higher": 0.4688293780390449
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "deposit",
+    "24h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.36363636363636365,
+   "share_higher": 0.6363636363636364,
+   "ci_lower": [
+    0.15166470989133157,
+    0.6461988273798758
+   ],
+   "ci_higher": [
+    0.35380117262012434,
+    0.8483352901086686
+   ],
+   "p_vs_50": 0.548828125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5326221061034908,
+    "share_higher": 0.46360403512591625
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "deposit",
+    "4h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.6363636363636364,
+   "share_higher": 0.36363636363636365,
+   "ci_lower": [
+    0.35380117262012434,
+    0.8483352901086686
+   ],
+   "ci_higher": [
+    0.15166470989133157,
+    0.6461988273798758
+   ],
+   "p_vs_50": 0.548828125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5152042963930619,
+    "share_higher": 0.4734741272951593
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5077291530590028,
+    "share_higher": 0.4688293780390449
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "ci_higher": [
+    0.15003898774401986,
+    0.8499610122559802
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5326221061034908,
+    "share_higher": 0.46360403512591625
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "GSR",
+    "SYRUP",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.75,
+   "share_higher": 0.25,
+   "ci_lower": [
+    0.3006418400969081,
+    0.954412739704631
+   ],
+   "ci_higher": [
+    0.04558726029536886,
+    0.6993581599030918
+   ],
+   "p_vs_50": 0.625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 13779,
+    "share_lower": 0.5152042963930619,
+    "share_higher": 0.4734741272951593
+   },
+   "tokens": [
+    "SYRUP"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 113,
+   "ties": 1,
+   "share_lower": 0.48672566371681414,
+   "share_higher": 0.5132743362831859,
+   "ci_lower": [
+    0.39653218243929517,
+    0.5777919998439146
+   ],
+   "ci_higher": [
+    0.4222080001560855,
+    0.6034678175607049
+   ],
+   "p_vs_50": 0.8508699225134496,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 114,
+   "ties": 0,
+   "share_lower": 0.6491228070175439,
+   "share_higher": 0.3508771929824561,
+   "ci_lower": [
+    0.5579577911013373,
+    0.7305654529485254
+   ],
+   "ci_higher": [
+    0.2694345470514746,
+    0.44204220889866286
+   ],
+   "p_vs_50": 0.0018667182273169073,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 114,
+   "ties": 0,
+   "share_lower": 0.4298245614035088,
+   "share_higher": 0.5701754385964912,
+   "ci_lower": [
+    0.3427011474310471,
+    0.5215232083101942
+   ],
+   "ci_higher": [
+    0.4784767916898059,
+    0.6572988525689529
+   ],
+   "p_vs_50": 0.1597615077850183,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.5660377358490566,
+   "share_higher": 0.4339622641509434,
+   "ci_lower": [
+    0.47101355458091065,
+    0.6564428734617065
+   ],
+   "ci_higher": [
+    0.3435571265382935,
+    0.5289864454190893
+   ],
+   "p_vs_50": 0.20649820735970978,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.7641509433962265,
+   "share_higher": 0.2358490566037736,
+   "ci_lower": [
+    0.6749861236656938,
+    0.834839588504775
+   ],
+   "ci_higher": [
+    0.16516041149522503,
+    0.3250138763343062
+   ],
+   "p_vs_50": 4.479374517567823e-08,
+   "significant_bonferroni": true,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.5094339622641509,
+   "share_higher": 0.49056603773584906,
+   "ci_lower": [
+    0.41561506829397526,
+    0.60259299285497
+   ],
+   "ci_higher": [
+    0.39740700714502997,
+    0.5843849317060247
+   ],
+   "p_vs_50": 0.9226851594412759,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 113,
+   "ties": 1,
+   "share_lower": 0.48672566371681414,
+   "share_higher": 0.5132743362831859,
+   "ci_lower": [
+    0.39653218243929517,
+    0.5777919998439146
+   ],
+   "ci_higher": [
+    0.4222080001560855,
+    0.6034678175607049
+   ],
+   "p_vs_50": 0.8508699225134496,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 114,
+   "ties": 0,
+   "share_lower": 0.6491228070175439,
+   "share_higher": 0.3508771929824561,
+   "ci_lower": [
+    0.5579577911013373,
+    0.7305654529485254
+   ],
+   "ci_higher": [
+    0.2694345470514746,
+    0.44204220889866286
+   ],
+   "p_vs_50": 0.0018667182273169073,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 114,
+   "ties": 0,
+   "share_lower": 0.4298245614035088,
+   "share_higher": 0.5701754385964912,
+   "ci_lower": [
+    0.3427011474310471,
+    0.5215232083101942
+   ],
+   "ci_higher": [
+    0.4784767916898059,
+    0.6572988525689529
+   ],
+   "p_vs_50": 0.1597615077850183,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.5660377358490566,
+   "share_higher": 0.4339622641509434,
+   "ci_lower": [
+    0.47101355458091065,
+    0.6564428734617065
+   ],
+   "ci_higher": [
+    0.3435571265382935,
+    0.5289864454190893
+   ],
+   "p_vs_50": 0.20649820735970978,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.7641509433962265,
+   "share_higher": 0.2358490566037736,
+   "ci_lower": [
+    0.6749861236656938,
+    0.834839588504775
+   ],
+   "ci_higher": [
+    0.16516041149522503,
+    0.3250138763343062
+   ],
+   "p_vs_50": 4.479374517567823e-08,
+   "significant_bonferroni": true,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Jump Trading",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 106,
+   "ties": 0,
+   "share_lower": 0.5094339622641509,
+   "share_higher": 0.49056603773584906,
+   "ci_lower": [
+    0.41561506829397526,
+    0.60259299285497
+   ],
+   "ci_higher": [
+    0.39740700714502997,
+    0.5843849317060247
+   ],
+   "p_vs_50": 0.9226851594412759,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "deposit",
+    "1h"
+   ],
+   "n": 249,
+   "ties": 7,
+   "share_lower": 0.4899598393574297,
+   "share_higher": 0.5100401606425703,
+   "ci_lower": [
+    0.4284943651087525,
+    0.5517303969926741
+   ],
+   "ci_higher": [
+    0.4482696030073259,
+    0.5715056348912475
+   ],
+   "p_vs_50": 0.7999515351297235,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "deposit",
+    "24h"
+   ],
+   "n": 252,
+   "ties": 4,
+   "share_lower": 0.3531746031746032,
+   "share_higher": 0.6468253968253969,
+   "ci_lower": [
+    0.29677098871695784,
+    0.41398738358291987
+   ],
+   "ci_higher": [
+    0.5860126164170804,
+    0.7032290112830423
+   ],
+   "p_vs_50": 3.6535613518692054e-06,
+   "significant_bonferroni": true,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "deposit",
+    "4h"
+   ],
+   "n": 252,
+   "ties": 4,
+   "share_lower": 0.45634920634920634,
+   "share_higher": 0.5436507936507936,
+   "ci_lower": [
+    0.3959671794154875,
+    0.5180420664033952
+   ],
+   "ci_higher": [
+    0.4819579335966048,
+    0.6040328205845126
+   ],
+   "p_vs_50": 0.18576805752238654,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "COMP",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FLOKI",
+    "GRT",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKL",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 429,
+   "ties": 19,
+   "share_lower": 0.5291375291375291,
+   "share_higher": 0.47086247086247085,
+   "ci_lower": [
+    0.481854718960949,
+    0.5759031493925444
+   ],
+   "ci_higher": [
+    0.4240968506074555,
+    0.5181452810390509
+   ],
+   "p_vs_50": 0.2465346715416822,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKY",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 443,
+   "ties": 5,
+   "share_lower": 0.4469525959367946,
+   "share_higher": 0.5530474040632054,
+   "ci_lower": [
+    0.4013082578517668,
+    0.49350902226886395
+   ],
+   "ci_higher": [
+    0.506490977731136,
+    0.5986917421482331
+   ],
+   "p_vs_50": 0.028736405492853924,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKY",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "*",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 438,
+   "ties": 10,
+   "share_lower": 0.5228310502283106,
+   "share_higher": 0.4771689497716895,
+   "ci_lower": [
+    0.4760594059015335,
+    0.5692056990314402
+   ],
+   "ci_higher": [
+    0.4307943009685598,
+    0.5239405940984666
+   ],
+   "p_vs_50": 0.36397110562095064,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": null,
+   "tokens": [
+    "AAVE",
+    "APE",
+    "BTC",
+    "CRV",
+    "ENA",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "GRT",
+    "LDO",
+    "LINK",
+    "ONDO",
+    "PEPE",
+    "QNT",
+    "SHIB",
+    "SKY",
+    "STRK",
+    "UNI",
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "deposit",
+    "1h"
+   ],
+   "n": 22,
+   "ties": 1,
+   "share_lower": 0.5454545454545454,
+   "share_higher": 0.45454545454545453,
+   "ci_lower": [
+    0.34659795182499575,
+    0.7307970593927182
+   ],
+   "ci_higher": [
+    0.2692029406072818,
+    0.6534020481750042
+   ],
+   "p_vs_50": 0.8318119049072266,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.4920732732059829,
+    "share_higher": 0.4861912497899277
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "deposit",
+    "24h"
+   ],
+   "n": 23,
+   "ties": 0,
+   "share_lower": 0.30434782608695654,
+   "share_higher": 0.6956521739130435,
+   "ci_lower": [
+    0.1560402436889323,
+    0.5086575642878356
+   ],
+   "ci_higher": [
+    0.4913424357121644,
+    0.8439597563110678
+   ],
+   "p_vs_50": 0.0931396484375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.5038653296734077,
+    "share_higher": 0.49271749481821747
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "deposit",
+    "4h"
+   ],
+   "n": 23,
+   "ties": 0,
+   "share_lower": 0.34782608695652173,
+   "share_higher": 0.6521739130434783,
+   "ci_lower": [
+    0.18811275843801456,
+    0.5510966477661382
+   ],
+   "ci_higher": [
+    0.4489033522338618,
+    0.8118872415619854
+   ],
+   "p_vs_50": 0.21003961563110352,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.4999439807293709,
+    "share_higher": 0.48927230967452806
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 26,
+   "ties": 2,
+   "share_lower": 0.5769230769230769,
+   "share_higher": 0.4230769230769231,
+   "ci_lower": [
+    0.3894861361059128,
+    0.7445555679512275
+   ],
+   "ci_higher": [
+    0.25544443204877254,
+    0.6105138638940871
+   ],
+   "p_vs_50": 0.557197093963623,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.4920732732059829,
+    "share_higher": 0.4861912497899277
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 28,
+   "ties": 0,
+   "share_lower": 0.21428571428571427,
+   "share_higher": 0.7857142857142857,
+   "ci_lower": [
+    0.10212460273388577,
+    0.3953858580886689
+   ],
+   "ci_higher": [
+    0.6046141419113311,
+    0.8978753972661142
+   ],
+   "p_vs_50": 0.0037191659212112427,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.5038653296734077,
+    "share_higher": 0.49271749481821747
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "AAVE",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 28,
+   "ties": 0,
+   "share_lower": 0.42857142857142855,
+   "share_higher": 0.5714285714285714,
+   "ci_lower": [
+    0.2650854701640365,
+    0.6092921450416022
+   ],
+   "ci_higher": [
+    0.39070785495839777,
+    0.7349145298359636
+   ],
+   "p_vs_50": 0.5715881884098053,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35702,
+    "share_lower": 0.4999439807293709,
+    "share_higher": 0.48927230967452806
+   },
+   "tokens": [
+    "AAVE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.49629988242617057,
+    "share_higher": 0.47008783456670583
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.5311570648039283,
+    "share_higher": 0.4624801161906079
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.5026627014316343,
+    "share_higher": 0.480738640293243
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.49629988242617057,
+    "share_higher": 0.47008783456670583
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.5311570648039283,
+    "share_higher": 0.4624801161906079
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "APE",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14459,
+    "share_lower": 0.5026627014316343,
+    "share_higher": 0.480738640293243
+   },
+   "tokens": [
+    "APE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "deposit",
+    "1h"
+   ],
+   "n": 38,
+   "ties": 0,
+   "share_lower": 0.3157894736842105,
+   "share_higher": 0.6842105263157895,
+   "ci_lower": [
+    0.19084603596761648,
+    0.4745576001790598
+   ],
+   "ci_higher": [
+    0.5254423998209402,
+    0.8091539640323836
+   ],
+   "p_vs_50": 0.03355243967962451,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4944128602234856,
+    "share_higher": 0.505391099784356
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "deposit",
+    "24h"
+   ],
+   "n": 38,
+   "ties": 0,
+   "share_lower": 0.23684210526315788,
+   "share_higher": 0.7631578947368421,
+   "ci_lower": [
+    0.1299370695458797,
+    0.39206812494937215
+   ],
+   "ci_higher": [
+    0.607931875050628,
+    0.8700629304541203
+   ],
+   "p_vs_50": 0.0016580525261815637,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4823704035623267,
+    "share_higher": 0.5175735850113423
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "deposit",
+    "4h"
+   ],
+   "n": 38,
+   "ties": 0,
+   "share_lower": 0.4473684210526316,
+   "share_higher": 0.5526315789473685,
+   "ci_lower": [
+    0.3014640089688049,
+    0.6029370299302456
+   ],
+   "ci_higher": [
+    0.39706297006975455,
+    0.6985359910311952
+   ],
+   "p_vs_50": 0.6271025701571489,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.49234043744923967,
+    "share_higher": 0.5075755454112639
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.46153846153846156,
+   "share_higher": 0.5384615384615384,
+   "ci_lower": [
+    0.23206067674961361,
+    0.7085620444143711
+   ],
+   "ci_higher": [
+    0.29143795558562896,
+    0.7679393232503864
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4944128602234856,
+    "share_higher": 0.505391099784356
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.23076923076923078,
+   "share_higher": 0.7692307692307693,
+   "ci_lower": [
+    0.08179528654269594,
+    0.5025637616051964
+   ],
+   "ci_higher": [
+    0.49743623839480355,
+    0.918204713457304
+   ],
+   "p_vs_50": 0.09228515625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.4823704035623267,
+    "share_higher": 0.5175735850113423
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "BTC",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 13,
+   "ties": 0,
+   "share_lower": 0.5384615384615384,
+   "share_higher": 0.46153846153846156,
+   "ci_lower": [
+    0.29143795558562896,
+    0.7679393232503864
+   ],
+   "ci_higher": [
+    0.23206067674961361,
+    0.7085620444143711
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35707,
+    "share_lower": 0.49234043744923967,
+    "share_higher": 0.5075755454112639
+   },
+   "tokens": [
+    "BTC"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "COMP",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.49376328448372303,
+    "share_higher": 0.48696722228437184
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "COMP",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5161651191408435,
+    "share_higher": 0.4805067680948652
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "COMP",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35756,
+    "share_lower": 0.5020416153932207,
+    "share_higher": 0.4878062423089831
+   },
+   "tokens": [
+    "COMP"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "deposit",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.49211918685602896,
+    "share_higher": 0.47872458925090505
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "deposit",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5196324143692564,
+    "share_higher": 0.4747981063770537
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "deposit",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5028961292119187,
+    "share_higher": 0.48175995544416594
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.5769230769230769,
+   "share_higher": 0.4230769230769231,
+   "ci_lower": [
+    0.3894861361059128,
+    0.7445555679512275
+   ],
+   "ci_higher": [
+    0.25544443204877254,
+    0.6105138638940871
+   ],
+   "p_vs_50": 0.557197093963623,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.49211918685602896,
+    "share_higher": 0.47872458925090505
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 26,
+   "ties": 0,
+   "share_lower": 0.3076923076923077,
+   "share_higher": 0.6923076923076923,
+   "ci_lower": [
+    0.16501315511905632,
+    0.4998825847380929
+   ],
+   "ci_higher": [
+    0.500117415261907,
+    0.8349868448809437
+   ],
+   "p_vs_50": 0.07551869750022888,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5196324143692564,
+    "share_higher": 0.4747981063770537
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "CRV",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 25,
+   "ties": 1,
+   "share_lower": 0.48,
+   "share_higher": 0.52,
+   "ci_lower": [
+    0.3003128583305077,
+    0.6650148317799079
+   ],
+   "ci_higher": [
+    0.33498516822009217,
+    0.6996871416694923
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35910,
+    "share_lower": 0.5028961292119187,
+    "share_higher": 0.48175995544416594
+   },
+   "tokens": [
+    "CRV"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "deposit",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.6576197760453506
+   ],
+   "ci_higher": [
+    0.3423802239546494,
+    1.0
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.4998271929218221,
+    "share_higher": 0.46809981336835554
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "deposit",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.5447570332480819,
+    "share_higher": 0.4497822630814958
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "deposit",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.5121310568880901,
+    "share_higher": 0.47349139420750674
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.5614970356393196
+   ],
+   "ci_higher": [
+    0.43850296436068037,
+    1.0
+   ],
+   "p_vs_50": 0.25,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.4998271929218221,
+    "share_higher": 0.46809981336835554
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.43850296436068037,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.5614970356393196
+   ],
+   "p_vs_50": 0.25,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.5447570332480819,
+    "share_higher": 0.4497822630814958
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ENA",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 3,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.5614970356393196
+   ],
+   "ci_higher": [
+    0.43850296436068037,
+    1.0
+   ],
+   "p_vs_50": 0.25,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14467,
+    "share_lower": 0.5121310568880901,
+    "share_higher": 0.47349139420750674
+   },
+   "tokens": [
+    "ENA"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "deposit",
+    "1h"
+   ],
+   "n": 92,
+   "ties": 0,
+   "share_lower": 0.4673913043478261,
+   "share_higher": 0.532608695652174,
+   "ci_lower": [
+    0.36880117859775613,
+    0.5685954337865433
+   ],
+   "ci_higher": [
+    0.4314045662134567,
+    0.6311988214022439
+   ],
+   "p_vs_50": 0.6024122776961509,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "deposit",
+    "24h"
+   ],
+   "n": 92,
+   "ties": 0,
+   "share_lower": 0.45652173913043476,
+   "share_higher": 0.5434782608695652,
+   "ci_lower": [
+    0.3585266714362255,
+    0.5580021450761737
+   ],
+   "ci_higher": [
+    0.44199785492382626,
+    0.6414733285637745
+   ],
+   "p_vs_50": 0.4657074457730625,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "deposit",
+    "4h"
+   ],
+   "n": 92,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.39989831433413386,
+    0.6001016856658661
+   ],
+   "ci_higher": [
+    0.39989831433413386,
+    0.6001016856658661
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 158,
+   "ties": 0,
+   "share_lower": 0.5063291139240507,
+   "share_higher": 0.4936708860759494,
+   "ci_lower": [
+    0.42915255113300266,
+    0.5832052217999942
+   ],
+   "ci_higher": [
+    0.41679477820000577,
+    0.5708474488669973
+   ],
+   "p_vs_50": 0.9366240696485012,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.496494792989586,
+    "share_higher": 0.5029464058928118
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 158,
+   "ties": 0,
+   "share_lower": 0.5506329113924051,
+   "share_higher": 0.44936708860759494,
+   "ci_lower": [
+    0.4727853004878943,
+    0.6260768829760803
+   ],
+   "ci_higher": [
+    0.3739231170239196,
+    0.5272146995121056
+   ],
+   "p_vs_50": 0.23263498900407617,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.49443738887477773,
+    "share_higher": 0.5054356108712218
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ETH",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 158,
+   "ties": 0,
+   "share_lower": 0.5443037974683544,
+   "share_higher": 0.45569620253164556,
+   "ci_lower": [
+    0.4665156371151046,
+    0.6199887734158732
+   ],
+   "ci_higher": [
+    0.3800112265841267,
+    0.5334843628848953
+   ],
+   "p_vs_50": 0.30101553819656734,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 39370,
+    "share_lower": 0.4935483870967742,
+    "share_higher": 0.5061722123444247
+   },
+   "tokens": [
+    "ETH"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FET",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 13,
+   "ties": 2,
+   "share_lower": 0.6153846153846154,
+   "share_higher": 0.38461538461538464,
+   "ci_lower": [
+    0.3552289133643685,
+    0.8229029231436777
+   ],
+   "ci_higher": [
+    0.17709707685632237,
+    0.6447710866356315
+   ],
+   "p_vs_50": 0.5810546875,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.4993578447477674,
+    "share_higher": 0.4683551865237
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FET",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 15,
+   "ties": 0,
+   "share_lower": 0.26666666666666666,
+   "share_higher": 0.7333333333333333,
+   "ci_lower": [
+    0.1089745324961737,
+    0.5195043425155202
+   ],
+   "ci_higher": [
+    0.48049565748447975,
+    0.8910254675038264
+   ],
+   "p_vs_50": 0.11846923828125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5344523759744333,
+    "share_higher": 0.4602013082046534
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FET",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 13,
+   "ties": 2,
+   "share_lower": 0.5384615384615384,
+   "share_higher": 0.46153846153846156,
+   "ci_lower": [
+    0.29143795558562896,
+    0.7679393232503864
+   ],
+   "ci_higher": [
+    0.23206067674961361,
+    0.7085620444143711
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 33481,
+    "share_lower": 0.5119321406170664,
+    "share_higher": 0.47104327827723186
+   },
+   "tokens": [
+    "FET"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "deposit",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.507179345575038,
+    "share_higher": 0.47404390445947814
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "deposit",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.5349993096783101,
+    "share_higher": 0.46189424271710616
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "deposit",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.5180864282755764,
+    "share_higher": 0.4725942289106724
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.507179345575038,
+    "share_higher": 0.47404390445947814
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.5349993096783101,
+    "share_higher": 0.46189424271710616
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "FLOKI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14486,
+    "share_lower": 0.5180864282755764,
+    "share_higher": 0.4725942289106724
+   },
+   "tokens": [
+    "FLOKI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.48648047797693483,
+    "share_higher": 0.4705571766013617
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5218285396693066,
+    "share_higher": 0.4704460191746561
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5019591496456857,
+    "share_higher": 0.4760038905099347
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.48648047797693483,
+    "share_higher": 0.4705571766013617
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5218285396693066,
+    "share_higher": 0.4704460191746561
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "GRT",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35985,
+    "share_lower": 0.5019591496456857,
+    "share_higher": 0.4760038905099347
+   },
+   "tokens": [
+    "GRT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LDO",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 7,
+   "ties": 0,
+   "share_lower": 0.5714285714285714,
+   "share_higher": 0.42857142857142855,
+   "ci_lower": [
+    0.25045836275303557,
+    0.8417801460075546
+   ],
+   "ci_higher": [
+    0.15821985399244537,
+    0.7495416372469643
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.49706936303786214,
+    "share_higher": 0.4760132225895164
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LDO",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 6,
+   "ties": 1,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.09677141021353453,
+    0.7000066870052566
+   ],
+   "ci_higher": [
+    0.29999331299474324,
+    0.9032285897864654
+   ],
+   "p_vs_50": 0.6875,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.5209311369760271,
+    "share_higher": 0.4742631739770549
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LDO",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 7,
+   "ties": 0,
+   "share_lower": 0.42857142857142855,
+   "share_higher": 0.5714285714285714,
+   "ci_lower": [
+    0.15821985399244537,
+    0.7495416372469643
+   ],
+   "ci_higher": [
+    0.25045836275303557,
+    0.8417801460075546
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35999,
+    "share_lower": 0.5069585266257396,
+    "share_higher": 0.4780132781466152
+   },
+   "tokens": [
+    "LDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "deposit",
+    "1h"
+   ],
+   "n": 19,
+   "ties": 0,
+   "share_lower": 0.6842105263157895,
+   "share_higher": 0.3157894736842105,
+   "ci_lower": [
+    0.46010407504696654,
+    0.8463562100152995
+   ],
+   "ci_higher": [
+    0.15364378998470052,
+    0.5398959249530334
+   ],
+   "p_vs_50": 0.1670684814453125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "deposit",
+    "24h"
+   ],
+   "n": 19,
+   "ties": 0,
+   "share_lower": 0.3157894736842105,
+   "share_higher": 0.6842105263157895,
+   "ci_lower": [
+    0.15364378998470052,
+    0.5398959249530334
+   ],
+   "ci_higher": [
+    0.46010407504696654,
+    0.8463562100152995
+   ],
+   "p_vs_50": 0.1670684814453125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "deposit",
+    "4h"
+   ],
+   "n": 18,
+   "ties": 1,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.2903102136885988,
+    0.7096897863114012
+   ],
+   "ci_higher": [
+    0.2903102136885988,
+    0.7096897863114012
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 60,
+   "ties": 2,
+   "share_lower": 0.45,
+   "share_higher": 0.55,
+   "ci_lower": [
+    0.33093654320665966,
+    0.5750806420967631
+   ],
+   "ci_higher": [
+    0.4249193579032369,
+    0.6690634567933404
+   ],
+   "p_vs_50": 0.5189580031896518,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.48808859629546975,
+    "share_higher": 0.4856895782191475
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 61,
+   "ties": 1,
+   "share_lower": 0.4098360655737705,
+   "share_higher": 0.5901639344262295,
+   "ci_lower": [
+    0.29535337350659857,
+    0.5350020782401383
+   ],
+   "ci_higher": [
+    0.46499792175986165,
+    0.7046466264934015
+   ],
+   "p_vs_50": 0.20003136851310316,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.5025106003124302,
+    "share_higher": 0.4931655880383843
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "LINK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 61,
+   "ties": 1,
+   "share_lower": 0.4426229508196721,
+   "share_higher": 0.5573770491803278,
+   "ci_lower": [
+    0.3250780543670947,
+    0.5669663240171925
+   ],
+   "ci_higher": [
+    0.43303367598280756,
+    0.6749219456329054
+   ],
+   "p_vs_50": 0.4426260049464714,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 35848,
+    "share_lower": 0.49380718589600536,
+    "share_higher": 0.4921892434724392
+   },
+   "tokens": [
+    "LINK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5053681512779663,
+    "share_higher": 0.47960102514372793
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5296806815820462,
+    "share_higher": 0.467964258502459
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5117406663434232,
+    "share_higher": 0.48022442335665305
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.36363636363636365,
+   "share_higher": 0.6363636363636364,
+   "ci_lower": [
+    0.15166470989133157,
+    0.6461988273798758
+   ],
+   "ci_higher": [
+    0.35380117262012434,
+    0.8483352901086686
+   ],
+   "p_vs_50": 0.548828125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5053681512779663,
+    "share_higher": 0.47960102514372793
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 11,
+   "ties": 0,
+   "share_lower": 0.5454545454545454,
+   "share_higher": 0.45454545454545453,
+   "ci_lower": [
+    0.2800915357859759,
+    0.7872872851236217
+   ],
+   "ci_higher": [
+    0.21271271487637833,
+    0.7199084642140241
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5296806815820462,
+    "share_higher": 0.467964258502459
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "ONDO",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 10,
+   "ties": 1,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.23659308901147935,
+    0.7634069109885206
+   ],
+   "ci_higher": [
+    0.23659308901147935,
+    0.7634069109885206
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14437,
+    "share_lower": 0.5117406663434232,
+    "share_higher": 0.48022442335665305
+   },
+   "tokens": [
+    "ONDO"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "deposit",
+    "1h"
+   ],
+   "n": 38,
+   "ties": 2,
+   "share_lower": 0.5263157894736842,
+   "share_higher": 0.47368421052631576,
+   "ci_lower": [
+    0.37258971272613683,
+    0.6752097678243378
+   ],
+   "ci_higher": [
+    0.3247902321756621,
+    0.6274102872738632
+   ],
+   "p_vs_50": 0.8714146793645341,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "deposit",
+    "24h"
+   ],
+   "n": 37,
+   "ties": 3,
+   "share_lower": 0.08108108108108109,
+   "share_higher": 0.918918918918919,
+   "ci_lower": [
+    0.02796057388250915,
+    0.21300679483709983
+   ],
+   "ci_higher": [
+    0.7869932051629003,
+    0.972039426117491
+   ],
+   "p_vs_50": 1.233129296451807e-07,
+   "significant_bonferroni": true,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "deposit",
+    "4h"
+   ],
+   "n": 39,
+   "ties": 1,
+   "share_lower": 0.3076923076923077,
+   "share_higher": 0.6923076923076923,
+   "ci_lower": [
+    0.1856593223013319,
+    0.46421254500455034
+   ],
+   "ci_higher": [
+    0.5357874549954498,
+    0.8143406776986681
+   ],
+   "p_vs_50": 0.023702702470473014,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 62,
+   "ties": 5,
+   "share_lower": 0.5483870967741935,
+   "share_higher": 0.45161290322580644,
+   "ci_lower": [
+    0.425325123762919,
+    0.6658028691756526
+   ],
+   "ci_higher": [
+    0.3341971308243473,
+    0.5746748762370809
+   ],
+   "p_vs_50": 0.5257733601756501,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4414758724149016,
+    "share_higher": 0.43908275886702147
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 65,
+   "ties": 2,
+   "share_lower": 0.4153846153846154,
+   "share_higher": 0.5846153846153846,
+   "ci_lower": [
+    0.3036024147754445,
+    0.5366101522044707
+   ],
+   "ci_higher": [
+    0.4633898477955293,
+    0.6963975852245555
+   ],
+   "p_vs_50": 0.21453919400817845,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.502732435618102,
+    "share_higher": 0.4707290066792871
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "PEPE",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 65,
+   "ties": 2,
+   "share_lower": 0.5846153846153846,
+   "share_higher": 0.4153846153846154,
+   "ci_lower": [
+    0.4633898477955293,
+    0.6963975852245555
+   ],
+   "ci_higher": [
+    0.3036024147754445,
+    0.5366101522044707
+   ],
+   "p_vs_50": 0.21453919400817845,
+   "significant_bonferroni": false,
+   "displayable": true,
+   "unconditional": {
+    "n": 27997,
+    "share_lower": 0.4718005500589349,
+    "share_higher": 0.4594063649676751
+   },
+   "tokens": [
+    "PEPE"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5014518805309734,
+    "share_higher": 0.4856886061946903
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5350525442477876,
+    "share_higher": 0.4625967920353982
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5185978982300885,
+    "share_higher": 0.47607853982300885
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.5101091596030786,
+    0.9999999999999999
+   ],
+   "ci_higher": [
+    0.0,
+    0.4898908403969213
+   ],
+   "p_vs_50": 0.125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5014518805309734,
+    "share_higher": 0.4856886061946903
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 3,
+   "ties": 1,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.2076595988078242,
+    0.9385080559790691
+   ],
+   "ci_higher": [
+    0.06149194402093078,
+    0.7923404011921757
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5350525442477876,
+    "share_higher": 0.4625967920353982
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "QNT",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 4,
+   "ties": 0,
+   "share_lower": 0.75,
+   "share_higher": 0.25,
+   "ci_lower": [
+    0.3006418400969081,
+    0.954412739704631
+   ],
+   "ci_higher": [
+    0.04558726029536886,
+    0.6993581599030918
+   ],
+   "p_vs_50": 0.625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14464,
+    "share_lower": 0.5185978982300885,
+    "share_higher": 0.47607853982300885
+   },
+   "tokens": [
+    "QNT"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "deposit",
+    "1h"
+   ],
+   "n": 9,
+   "ties": 3,
+   "share_lower": 0.6666666666666666,
+   "share_higher": 0.3333333333333333,
+   "ci_lower": [
+    0.35420213352505864,
+    0.8794161825659264
+   ],
+   "ci_higher": [
+    0.12058381743407343,
+    0.6457978664749412
+   ],
+   "p_vs_50": 0.5078125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4470831895063859,
+    "share_higher": 0.43417328270624783
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "deposit",
+    "24h"
+   ],
+   "n": 12,
+   "ties": 0,
+   "share_lower": 0.3333333333333333,
+   "share_higher": 0.6666666666666666,
+   "ci_lower": [
+    0.13812009012485987,
+    0.6093779130595061
+   ],
+   "ci_higher": [
+    0.3906220869404939,
+    0.86187990987514
+   ],
+   "p_vs_50": 0.3876953125,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.5244045564376941,
+    "share_higher": 0.4555747324818778
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "deposit",
+    "4h"
+   ],
+   "n": 10,
+   "ties": 2,
+   "share_lower": 0.6,
+   "share_higher": 0.4,
+   "ci_lower": [
+    0.3126737679211953,
+    0.831819671473593
+   ],
+   "ci_higher": [
+    0.1681803285264069,
+    0.6873262320788047
+   ],
+   "p_vs_50": 0.75390625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4848463928201588,
+    "share_higher": 0.45647221263375903
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 21,
+   "ties": 6,
+   "share_lower": 0.6190476190476191,
+   "share_higher": 0.38095238095238093,
+   "ci_lower": [
+    0.4087865362145808,
+    0.7924898873599089
+   ],
+   "ci_higher": [
+    0.20751011264009112,
+    0.5912134637854193
+   ],
+   "p_vs_50": 0.38331031799316406,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4470831895063859,
+    "share_higher": 0.43417328270624783
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 27,
+   "ties": 0,
+   "share_lower": 0.4074074074074074,
+   "share_higher": 0.5925925925925926,
+   "ci_lower": [
+    0.24514756969784102,
+    0.592732991684024
+   ],
+   "ci_higher": [
+    0.4072670083159759,
+    0.7548524303021589
+   ],
+   "p_vs_50": 0.44206833839416504,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.5244045564376941,
+    "share_higher": 0.4555747324818778
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SHIB",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 26,
+   "ties": 1,
+   "share_lower": 0.5769230769230769,
+   "share_higher": 0.4230769230769231,
+   "ci_lower": [
+    0.3894861361059128,
+    0.7445555679512275
+   ],
+   "ci_higher": [
+    0.25544443204877254,
+    0.6105138638940871
+   ],
+   "p_vs_50": 0.557197093963623,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14485,
+    "share_lower": 0.4848463928201588,
+    "share_higher": 0.45647221263375903
+   },
+   "tokens": [
+    "SHIB"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKL",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27999,
+    "share_lower": 0.4871245401621486,
+    "share_higher": 0.46376656309153896
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKL",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27976,
+    "share_lower": 0.5453245639119245,
+    "share_higher": 0.44548899056334
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKL",
+    "deposit",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 27996,
+    "share_lower": 0.5053936276610944,
+    "share_higher": 0.4697813973424775
+   },
+   "tokens": [
+    "SKL"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKY",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4911,
+    "share_lower": 0.5076359193646915,
+    "share_higher": 0.4805538586845856
+   },
+   "tokens": [
+    "SKY"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKY",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4911,
+    "share_lower": 0.5520260639380982,
+    "share_higher": 0.4443086947668499
+   },
+   "tokens": [
+    "SKY"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "SKY",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 1,
+   "ties": 0,
+   "share_lower": 0.0,
+   "share_higher": 1.0,
+   "ci_lower": [
+    0.0,
+    0.7934506882081973
+   ],
+   "ci_higher": [
+    0.2065493117918027,
+    1.0
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4911,
+    "share_lower": 0.5094685400122174,
+    "share_higher": 0.48482997352881285
+   },
+   "tokens": [
+    "SKY"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "deposit",
+    "1h"
+   ],
+   "n": 10,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.23659308901147935,
+    0.7634069109885206
+   ],
+   "ci_higher": [
+    0.23659308901147935,
+    0.7634069109885206
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.47801094258605165,
+    "share_higher": 0.45404806427037886
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "deposit",
+    "24h"
+   ],
+   "n": 10,
+   "ties": 0,
+   "share_lower": 0.9,
+   "share_higher": 0.1,
+   "ci_lower": [
+    0.5958499704752279,
+    0.982123787103926
+   ],
+   "ci_higher": [
+    0.017876212896073995,
+    0.4041500295247722
+   ],
+   "p_vs_50": 0.021484375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5325161022231456,
+    "share_higher": 0.45321698178544223
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "deposit",
+    "4h"
+   ],
+   "n": 10,
+   "ties": 0,
+   "share_lower": 0.2,
+   "share_higher": 0.8,
+   "ci_lower": [
+    0.05668215093776685,
+    0.5098375308778678
+   ],
+   "ci_higher": [
+    0.4901624691221323,
+    0.9433178490622331
+   ],
+   "p_vs_50": 0.109375,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5112542419835169,
+    "share_higher": 0.45307846803795276
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.47801094258605165,
+    "share_higher": 0.45404806427037886
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5325161022231456,
+    "share_higher": 0.45321698178544223
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "STRK",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "ci_higher": [
+    0.09453120463920084,
+    0.9054687953607992
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 14439,
+    "share_lower": 0.5112542419835169,
+    "share_higher": 0.45307846803795276
+   },
+   "tokens": [
+    "STRK"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "deposit",
+    "1h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.5,
+   "share_higher": 0.5,
+   "ci_lower": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "ci_higher": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "deposit",
+    "24h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.25,
+   "share_higher": 0.75,
+   "ci_lower": [
+    0.07147921209795555,
+    0.5907245720727483
+   ],
+   "ci_higher": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "p_vs_50": 0.2890625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "deposit",
+    "4h"
+   ],
+   "n": 8,
+   "ties": 0,
+   "share_lower": 0.625,
+   "share_higher": 0.375,
+   "ci_lower": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "ci_higher": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "p_vs_50": 0.7265625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 16,
+   "ties": 1,
+   "share_lower": 0.5625,
+   "share_higher": 0.4375,
+   "ci_lower": [
+    0.3317855624393811,
+    0.7690134771859434
+   ],
+   "ci_higher": [
+    0.23098652281405668,
+    0.6682144375606189
+   ],
+   "p_vs_50": 0.803619384765625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.49647828274358546,
+    "share_higher": 0.48999385096986975
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 17,
+   "ties": 0,
+   "share_lower": 0.47058823529411764,
+   "share_higher": 0.5294117647058824,
+   "ci_lower": [
+    0.2616510631137911,
+    0.6903676508497769
+   ],
+   "ci_higher": [
+    0.3096323491502231,
+    0.7383489368862088
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.510704902454022,
+    "share_higher": 0.48728268768516964
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "UNI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 16,
+   "ties": 1,
+   "share_lower": 0.5625,
+   "share_higher": 0.4375,
+   "ci_lower": [
+    0.3317855624393811,
+    0.7690134771859434
+   ],
+   "ci_higher": [
+    0.23098652281405668,
+    0.6682144375606189
+   ],
+   "p_vs_50": 0.803619384765625,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 35778,
+    "share_lower": 0.5063167309519817,
+    "share_higher": 0.487338587959081
+   },
+   "tokens": [
+    "UNI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "deposit",
+    "1h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.42807660961695193,
+    "share_higher": 0.39017929910350446
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "deposit",
+    "24h"
+   ],
+   "n": 1,
+   "ties": 1,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.2065493117918027,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.7934506882081973
+   ],
+   "p_vs_50": 1.0,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.5431947840260799,
+    "share_higher": 0.39792176039119803
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "deposit",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.4841075794621027,
+    "share_higher": 0.4070904645476773
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "withdrawal",
+    "1h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.42807660961695193,
+    "share_higher": 0.39017929910350446
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "withdrawal",
+    "24h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.5431947840260799,
+    "share_higher": 0.39792176039119803
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  },
+  {
+   "cell": [
+    "Wintermute",
+    "WLFI",
+    "withdrawal",
+    "4h"
+   ],
+   "n": 2,
+   "ties": 0,
+   "share_lower": 1.0,
+   "share_higher": 0.0,
+   "ci_lower": [
+    0.3423802239546494,
+    1.0
+   ],
+   "ci_higher": [
+    0.0,
+    0.6576197760453506
+   ],
+   "p_vs_50": 0.5,
+   "significant_bonferroni": false,
+   "displayable": false,
+   "unconditional": {
+    "n": 4908,
+    "share_lower": 0.4841075794621027,
+    "share_higher": 0.4070904645476773
+   },
+   "tokens": [
+    "WLFI"
+   ]
+  }
+ ],
+ "displayable_cells": 72
+}
