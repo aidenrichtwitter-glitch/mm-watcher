@@ -183,6 +183,11 @@ class Engine:
         def on_term(*_): self.ctx.stopping = True; log.info("stop requested; finishing current step")
         signal.signal(signal.SIGTERM, on_term); signal.signal(signal.SIGINT, on_term)
         timer = threading.Timer(max(1.0, max_seconds - 30), lambda: (setattr(self.ctx, "stopping", True), log.warning("time budget reached; stopping the poll early")))
+        # Slow upstreams (e.g. Blockscout HTTP 500 after ~20-40 s, retried) used to keep one request/wallet going past the
+        # budget, so the run hit the workflow's "timeout 300" and the step failed (exit 124) although the work had finished.
+        # Now: after the soft budget no failed request is retried, and nothing waits/retries past max_seconds - 5.
+        self.http.should_stop = lambda: self.ctx.stopping
+        self.http.hard_stop_at = deadline - 5
         timer.daemon = True; timer.start()
         n_before = self.state.get("run:count", 0); first_ever = n_before == 0
         log.info("oneshot run #%d starting (%s)", n_before + 1, "VERY FIRST RUN: silent baseline, nothing will be posted" if first_ever else "normal run")
@@ -201,6 +206,7 @@ class Engine:
             sent["digest"] = bool(self.digest.maybe_send())
         finally:
             timer.cancel()
+            self.http.should_stop = None; self.http.hard_stop_at = 0.0
             self.state.set("run:count", n_before + 1); self.state.set("run:last_ts", time.time())
             h = self.write_health(); self.state.db.commit()
         out = {"run": n_before + 1, "first_ever": first_ever, "seconds": round(time.time() - t0, 1), "sent": sent, "pending": h["pending"],
