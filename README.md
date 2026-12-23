@@ -149,3 +149,10 @@ Any other chain (Tron, Hyperliquid, …): subclass `chains.base.Chain`, return `
 
 ## Known gaps (same as v1)
 Address rotation is missed, and an exchange deposit address nobody has tagged shows up as an "unknown wallet" flow (tracked separately, not as an exchange deposit); Solana exchange labels are thin and busy bot wallets are sampled on the public RPC; Blockscout is flaky (retried with per-wallet backoff); Ethereum "large transfer" ignores transfers whose counterparty is a contract (DEX/bridge legs); Bitcoin alerts fire on first sight (including unconfirmed); direction labels (sell/buy) are guesses; BTC "external → Binance wallet" can be Binance's own deposit sweeps (muted by default; enable with `binance_btc_inflow_alerts: true`). Follow-up price = current free-API price (CoinGecko/Jupiter/DefiLlama/mempool.space), so it is approximate and skipped if no price is found; size/dormancy context only counts transfers ≥ $10K the watcher has seen (history starts at first deployment plus the baseline page).
+
+## Related tools & docs
+
+- [OpenGrid](https://opengrid.us) — non-custodial automated grid trading; Solana is live via Jupiter.
+- [How a Solana grid bot works](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
+- [Non-custodial Solana Volume Bot](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [OpenGrid documentation](https://docs.opengrid.us/)
