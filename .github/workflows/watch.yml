@@ -38,9 +38,9 @@ jobs:
         continue-on-error: true
       - name: Check secrets are set (values are never printed)
         run: |
-          [ -n "$OPENGRID_TG_BOT_TOKEN" ] && [ -n "$OPENGRID_TG_CHAT_ID" ] || { echo "::warning::Add OPENGRID_TG_BOT_TOKEN and OPENGRID_TG_CHAT_ID under Settings > Secrets and variables > Actions"; exit 0; }
+          [ -n "$OPENGRID_TG_BOT_TOKEN" ] && [ -n "$OPENGRID_TG_CHAT_ID" ] || { echo "::error::Add OPENGRID_TG_BOT_TOKEN and OPENGRID_TG_CHAT_ID under Settings > Secrets and variables > Actions"; exit 1; }
       - name: Restore state
-        run: scripts/state_sync.sh pull || echo "::warning::state pull failed"
+        run: scripts/state_sync.sh pull
       - name: Research outputs (read-only, optional)
         run: scripts/state_sync.sh pull-research || true
       - name: Poll once

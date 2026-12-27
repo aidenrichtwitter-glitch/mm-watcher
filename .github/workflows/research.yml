@@ -35,7 +35,7 @@ jobs:
       - run: pip install -r requirements.txt
         continue-on-error: true
       - name: Restore previous research outputs
-        run: scripts/state_sync.sh pull-research || echo "::warning::research pull failed"
+        run: scripts/state_sync.sh pull-research
       - name: Wallet discovery (candidates for review only)
         run: timeout 660 python -m research.discover --max-minutes 10 || echo "discovery did not finish"
       - name: Track record (pre-registered study)
